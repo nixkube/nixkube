@@ -1,5 +1,26 @@
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
+const themeToggle = document.getElementById('themeToggle');
+
+const root = document.documentElement;
+const savedTheme = localStorage.getItem('nixkube-theme') || 'dark';
+root.setAttribute('data-theme', savedTheme);
+
+function updateThemeLabel() {
+  if (!themeToggle) return;
+  const mode = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  themeToggle.textContent = `theme: ${mode}`;
+}
+
+if (themeToggle) {
+  updateThemeLabel();
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('nixkube-theme', nextTheme);
+    updateThemeLabel();
+  });
+}
 
 if (navToggle && navLinks) {
   navToggle.addEventListener('click', () => {

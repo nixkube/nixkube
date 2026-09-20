@@ -21,6 +21,37 @@
   --radius: 22px;
   --radius-sm: 14px;
   --container-pad: clamp(1rem, 2vw, 1.5rem);
+  --bg-gradient:
+    radial-gradient(circle at top left, rgba(78, 207, 179, 0.12), transparent 31%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 32%),
+    linear-gradient(180deg, #051018 0%, #091821 18%, #060d16 100%);
+  --header-bg: rgba(5, 16, 24, 0.72);
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f7fb;
+  --bg-elevated: rgba(255, 255, 255, 0.88);
+  --bg-soft: #edf3f9;
+  --panel: rgba(255, 255, 255, 0.98);
+  --panel-strong: #ebf2ff;
+  --panel-alt: #f4f7fb;
+  --line: rgba(15, 23, 42, 0.12);
+  --line-strong: rgba(15, 23, 42, 0.2);
+  --text: #0d1726;
+  --muted: #59677a;
+  --muted-strong: #344152;
+  --cyan: #0c7f78;
+  --cyan-strong: #0c6ec8;
+  --teal: #0f766e;
+  --amber: #c87c10;
+  --amber-strong: #b66a00;
+  --red: #b8544d;
+  --shadow: rgba(15, 23, 42, 0.08);
+  --bg-gradient:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.08), transparent 30%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 28%),
+    linear-gradient(180deg, #f8fafc 0%, #eef4fa 20%, #f3f6fb 100%);
+  --header-bg: rgba(255, 255, 255, 0.75);
 }
 
 * { box-sizing: border-box; }
@@ -32,10 +63,7 @@ html {
 body {
   margin: 0;
   font-family: "Inter", "Segoe UI", sans-serif;
-  background:
-    radial-gradient(circle at top left, rgba(78, 207, 179, 0.12), transparent 31%),
-    radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 32%),
-    linear-gradient(180deg, #051018 0%, #091821 18%, #060d16 100%);
+  background: var(--bg-gradient);
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -66,7 +94,7 @@ button, input, textarea { font: inherit; }
   top: 0;
   z-index: 100;
   backdrop-filter: blur(18px);
-  background: rgba(5, 16, 24, 0.72);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -128,14 +156,26 @@ button, input, textarea { font: inherit; }
   margin-left: 0.5rem;
 }
 
-.nav-toggle {
-  display: none;
+.nav-toggle,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--line-strong);
   background: rgba(255,255,255,0.02);
   color: var(--text);
   border-radius: 12px;
   padding: 0.65rem 0.9rem;
   cursor: pointer;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.theme-toggle {
+  font-size: 0.75rem;
+  min-width: 98px;
 }
 
 .button {
@@ -691,7 +731,7 @@ button, input, textarea { font: inherit; }
     top: 78px;
     left: 0;
     right: 0;
-    background: rgba(5, 16, 24, 0.98);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--line);
     display: none;
     flex-direction: column;
