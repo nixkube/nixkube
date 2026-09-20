@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Debugging CrashLoopBackOff in Kubernetes | NixKube</title>
+    <meta name="description" content="A practical Kubernetes guide to investigating CrashLoopBackOff and pod restarts." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .article-shell { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; }
+      .article-body, .article-sidebar { background: rgba(148,163,184,0.02); border: 1px solid var(--line); border-radius: 22px; }
+      .article-body { padding: clamp(1.5rem, 3vw, 2.5rem); }
+      .article-sidebar { padding: 1.25rem; height: fit-content; position: sticky; top: 100px; }
+      .article-meta { color: var(--muted); font-size: 0.8rem; font-family: "JetBrains Mono", monospace; }
+      .article-body h2 { margin-top: 2rem; font-size: clamp(1.5rem, 2vw, 2rem); letter-spacing: -0.05em; }
+      .article-body p, .article-body li { color: var(--muted-strong); }
+      .article-body code { font-family: "JetBrains Mono", monospace; background: rgba(148,163,184,0.08); padding: 0.12rem 0.35rem; border-radius: 6px; }
+      .article-body pre { background: #091821; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; overflow-x: auto; }
+      .related-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+      .related-list a { color: var(--text); }
+      @media (max-width: 980px) { .article-shell { grid-template-columns: 1fr; } .article-sidebar { position: static; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
+          <a href="../index.html#topics">linux</a>
+          <a href="../index.html#topics">kubernetes</a>
+          <a href="../index.html#topics">devops</a>
+          <a href="../index.html#topics">sre</a>
+          <a href="../docs/index.html">docs</a>
+          <a href="../tools/kubectl-cheatsheet.html">tools</a>
+          <a href="../index.html#labs">labs</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">docs home</a>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container article-shell">
+        <article class="article-body">
+          <span class="section-kicker text-mono">kubernetes</span>
+          <h1>Debugging CrashLoopBackOff in Kubernetes</h1>
+          <div class="article-meta">8 min · intermediate · updated 2026</div>
+
+          <p>A CrashLoopBackOff usually means the container starts, fails, exits, and is restarted by Kubernetes. The right approach is to look at the pod state, then the container logs, then the readiness and startup probes.</p>
+
+          <h2>Start with the pod status</h2>
+          <pre><code>$ kubectl get pods -n production
+NAME                      READY   STATUS             RESTARTS   AGE
+api-7b8f7d9d8f-abcde     0/1     CrashLoopBackOff   7          3m</code></pre>
+          <p>This tells you the pod is not staying healthy. If the restart count is climbing, investigate the application exit path, not the infrastructure alone.</p>
+
+          <h2>Look at the last events</h2>
+          <pre><code>$ kubectl describe pod api-7b8f7d9d8f-abcde -n production</code></pre>
+          <p>Look for failed probes, image pull issues, OOMKills, or readiness failures. Most of the useful clues appear in the events section before the logs do.</p>
+
+          <h2>Follow the logs</h2>
+          <pre><code>$ kubectl logs -n production api-7b8f7d9d8f-abcde --previous
+$ kubectl logs -n production api-7b8f7d9d8f-abcde --tail=200</code></pre>
+          <p>If the app fails during startup, the previous container logs are often more revealing than the current run. The “previous” flag is essential when the restart loop resets state quickly.</p>
+
+          <h2>Check the probes</h2>
+          <p>A container can exit cleanly if the readiness or liveness probe is misconfigured. The pod may be restarting because the app never becomes ready, or because the liveness probe kills it under transient load.</p>
+
+          <pre><code>readinessProbe:
+  httpGet:
+    path: /ready
+    port: 8080
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: 8080
+  initialDelaySeconds: 15
+  periodSeconds: 20</code></pre>
+
+          <h2>Rule of thumb</h2>
+          <ul>
+            <li>Check pod status and events first.</li>
+            <li>Read both current and previous logs.</li>
+            <li>Validate probes and app startup assumptions.</li>
+            <li>Only then dig into resource limits or node-level issues.</li>
+          </ul>
+        </article>
+
+        <aside class="article-sidebar">
+          <h3>Related notes</h3>
+          <ul class="related-list">
+            <li><a href="linux-file-permissions.html">Linux File Permissions</a></li>
+            <li><a href="github-actions-pipeline.html">GitHub Actions Pipeline</a></li>
+            <li><a href="../docs/index.html">Docs index</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <script src="../script.js"></script>
+  </body>
+</html>

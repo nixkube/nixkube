@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docs | NixKube</title>
+    <meta name="description" content="NixKube documentation library for Linux, Kubernetes, DevOps, and SRE." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
+          <a href="../index.html#topics">linux</a>
+          <a href="../index.html#topics">kubernetes</a>
+          <a href="../index.html#topics">devops</a>
+          <a href="../index.html#topics">sre</a>
+          <a href="../docs/index.html">docs</a>
+          <a href="../tools/kubectl-cheatsheet.html">tools</a>
+          <a href="../index.html#labs">labs</a>
+        </nav>
+
+        <a href="../guides/linux-file-permissions.html" class="button button-secondary nav-cta text-mono">read guides</a>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          menu
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" style="padding-bottom: 2rem;">
+        <div class="container">
+          <span class="eyebrow text-mono">docs</span>
+          <h1>Field notes for the systems that keep working.</h1>
+          <p>Operational guides, reference notes, and the kind of breakdowns you wish you had before the incident reached your pager.</p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 1rem;">
+        <div class="container">
+          <div class="guide-grid">
+            <article class="guide-card">
+              <div class="guide-card-header">
+                <span>linux</span>
+                <span class="badge beginner">beginner</span>
+              </div>
+              <div class="guide-card-body">
+                <h3><a href="../guides/linux-file-permissions.html">Linux File Permissions, Properly Explained</a></h3>
+                <p>Understand mode bits, ownership, umask, and ACLs without the confusion that comes from reading the man page too late.</p>
+                <div class="guide-meta text-mono"><span>6 min</span><span>read</span></div>
+              </div>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-header">
+                <span>kubernetes</span>
+                <span class="badge intermediate">intermediate</span>
+              </div>
+              <div class="guide-card-body">
+                <h3><a href="../guides/kubernetes-crashloopbackoff.html">Debugging CrashLoopBackOff in Kubernetes</a></h3>
+                <p>Learn how to validate pod restarts, container exit codes, readiness probes, and the logs that actually reveal the root cause.</p>
+                <div class="guide-meta text-mono"><span>8 min</span><span>read</span></div>
+              </div>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-header">
+                <span>devops</span>
+                <span class="badge beginner">beginner</span>
+              </div>
+              <div class="guide-card-body">
+                <h3><a href="../guides/github-actions-pipeline.html">Your First GitHub Actions Pipeline</a></h3>
+                <p>Turn a commit-triggered workflow into a reliable CI/CD process with tests, linting, and deployment guards.</p>
+                <div class="guide-meta text-mono"><span>10 min</span><span>read</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker text-mono">library</span>
+              <h2>Browse by topic</h2>
+            </div>
+          </div>
+          <div class="topic-grid">
+            <article class="topic-card">
+              <div class="topic-icon text-mono">$_</div>
+              <span class="label text-mono">linux notes</span>
+              <h3>Linux</h3>
+              <p>systemd, networking, permissions, package issues, and shell reliability.</p>
+              <span class="read-more text-mono">12 articles</span>
+            </article>
+            <article class="topic-card">
+              <div class="topic-icon text-mono">⎈</div>
+              <span class="label text-mono">k8s notes</span>
+              <h3>Kubernetes</h3>
+              <p>workloads, ingress, storage, debugging, and cluster operations.</p>
+              <span class="read-more text-mono">15 articles</span>
+            </article>
+            <article class="topic-card">
+              <div class="topic-icon text-mono">∞</div>
+              <span class="label text-mono">devops notes</span>
+              <h3>DevOps</h3>
+              <p>CI/CD, delivery pipelines, automation, and release flow architecture.</p>
+              <span class="read-more text-mono">9 articles</span>
+            </article>
+            <article class="topic-card">
+              <div class="topic-icon text-mono">◎</div>
+              <span class="label text-mono">sre notes</span>
+              <h3>SRE</h3>
+              <p>SLIs, SLOs, alert quality, and incident management playbooks.</p>
+              <span class="read-more text-mono">7 articles</span>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="brand">
+              <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+            </a>
+            <p>Linux · Kubernetes · DevOps · SRE</p>
+          </div>
+          <div class="footer-links">
+            <div class="footer-col">
+              <h4 class="text-mono">topics</h4>
+              <ul>
+                <li><a href="../index.html#topics">Linux</a></li>
+                <li><a href="../index.html#topics">Kubernetes</a></li>
+                <li><a href="../index.html#topics">DevOps</a></li>
+                <li><a href="../index.html#topics">SRE</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4 class="text-mono">links</h4>
+              <ul>
+                <li><a href="../tools/kubectl-cheatsheet.html">Tools</a></li>
+                <li><a href="../guides/linux-file-permissions.html">Guides</a></li>
+                <li><a href="../index.html#labs">Labs</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom text-mono">
+          <span>© 2026 nixkube</span>
+          <span>built for people who read the logs first</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../script.js"></script>
+  </body>
+</html>

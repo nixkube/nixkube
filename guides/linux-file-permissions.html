@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linux File Permissions, Properly Explained | NixKube</title>
+    <meta name="description" content="A practical guide to Linux file permissions, ownership, umask and ACLs." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .article-shell { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; }
+      .article-body, .article-sidebar { background: rgba(148,163,184,0.02); border: 1px solid var(--line); border-radius: 22px; }
+      .article-body { padding: clamp(1.5rem, 3vw, 2.5rem); }
+      .article-sidebar { padding: 1.25rem; height: fit-content; position: sticky; top: 100px; }
+      .article-meta { color: var(--muted); font-size: 0.8rem; font-family: "JetBrains Mono", monospace; }
+      .article-body h2 { margin-top: 2rem; font-size: clamp(1.5rem, 2vw, 2rem); letter-spacing: -0.05em; }
+      .article-body p, .article-body li { color: var(--muted-strong); }
+      .article-body code { font-family: "JetBrains Mono", monospace; background: rgba(148,163,184,0.08); padding: 0.12rem 0.35rem; border-radius: 6px; }
+      .article-body pre { background: #091821; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; overflow-x: auto; }
+      .related-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+      .related-list a { color: var(--text); }
+      @media (max-width: 980px) { .article-shell { grid-template-columns: 1fr; } .article-sidebar { position: static; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
+          <a href="../index.html#topics">linux</a>
+          <a href="../index.html#topics">kubernetes</a>
+          <a href="../index.html#topics">devops</a>
+          <a href="../index.html#topics">sre</a>
+          <a href="../docs/index.html">docs</a>
+          <a href="../tools/kubectl-cheatsheet.html">tools</a>
+          <a href="../index.html#labs">labs</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">docs home</a>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container article-shell">
+        <article class="article-body">
+          <span class="section-kicker text-mono">linux</span>
+          <h1>Linux File Permissions, Properly Explained</h1>
+          <div class="article-meta">6 min · beginner · updated 2026</div>
+
+          <p>Most permission problems are not a security issue; they are a context issue. The file is there, the user is there, and yet the operation fails because the process is trying to read, write, or execute under the wrong owner and mode.</p>
+
+          <h2>Ownership is the starting point</h2>
+          <p>Every Linux file has an owner and group. You can inspect them with <code>ls -l</code>:</p>
+          <pre><code>$ ls -l /var/log/app.log
+-rw-r--r-- 1 app app 1842 Jun 20 12:10 /var/log/app.log</code></pre>
+          <p>The first column is the mode. The next field identifies the owner, and the following field identifies the group.</p>
+
+          <h2>What the mode bits actually mean</h2>
+          <p>Permissions are grouped into three buckets:</p>
+          <ul>
+            <li>user (owner)</li>
+            <li>group</li>
+            <li>others</li>
+          </ul>
+          <p>Each bucket has three bits: read, write, and execute. That is why a typical mode looks like <code>rw-r--r--</code>.</p>
+
+          <h2>Common fixes</h2>
+          <pre><code># make the owner the current user
+$ chown myuser:mygroup app.log
+
+# grant read/write access to owner only
+$ chmod 600 app.log
+
+# allow group reads but keep owner write access
+$ chmod 640 app.log
+
+# make a script executable
+$ chmod +x deploy.sh</code></pre>
+
+          <h2>When umask matters</h2>
+          <p><code>umask</code> defines the default permissions a newly created file or directory receives. It subtracts from the default mask:</p>
+          <pre><code>$ umask 022
+$ touch example.txt
+$ ls -l example.txt</code></pre>
+          <p>That usually results in <code>644</code> for files and <code>755</code> for directories, which is common on many Linux systems.</p>
+
+          <h2>ACLs when the basic model is not enough</h2>
+          <p>ACLs are the escape hatch when a single group is not enough. They let you grant access to specific users or groups without changing the ownership model globally.</p>
+          <pre><code>$ setfacl -m u:devops:rwx /srv/releases
+$ getfacl /srv/releases</code></pre>
+          <p>Use ACLs carefully. They are powerful, but they also make access reviews harder if the team does not document them.</p>
+
+          <h2>Checklist for real incidents</h2>
+          <ul>
+            <li>Check the owner and group of the file.</li>
+            <li>Compare the mode with the process identity.</li>
+            <li>Check whether it is a directory and whether execute is needed.</li>
+            <li>Look for ACLs and umask drift if the behavior is inconsistent.</li>
+          </ul>
+        </article>
+
+        <aside class="article-sidebar">
+          <h3>Related notes</h3>
+          <ul class="related-list">
+            <li><a href="kubernetes-crashloopbackoff.html">Kubernetes CrashLoopBackOff</a></li>
+            <li><a href="github-actions-pipeline.html">GitHub Actions Pipeline</a></li>
+            <li><a href="../docs/index.html">Docs index</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <script src="../script.js"></script>
+  </body>
+</html>

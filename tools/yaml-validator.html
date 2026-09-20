@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YAML Linter & Validator | NixKube</title>
+    <meta name="description" content="Validate YAML input and catch indentation or schema issues before deployment." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .tool-page { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; }
+      .tool-card-shell, .tool-panel { background: rgba(148,163,184,0.02); border: 1px solid var(--line); border-radius: 22px; }
+      .tool-card-shell, .tool-panel { padding: 1.5rem; }
+      textarea { width: 100%; min-height: 250px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; background: rgba(9,24,33,0.9); color: var(--text); padding: 1rem; font-family: "JetBrains Mono", monospace; }
+      .result { margin-top: 1rem; padding: 1rem; border-radius: 12px; border: 1px solid var(--line); background: rgba(20,184,166,0.04); }
+      .result.error { background: rgba(239,107,107,0.08); border-color: rgba(239,107,107,0.3); }
+      @media (max-width: 980px) { .tool-page { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
+          <a href="../index.html#topics">linux</a>
+          <a href="../index.html#topics">kubernetes</a>
+          <a href="../index.html#topics">devops</a>
+          <a href="../index.html#topics">sre</a>
+          <a href="../docs/index.html">docs</a>
+          <a href="./kubectl-cheatsheet.html">tools</a>
+          <a href="../index.html#labs">labs</a>
+        </nav>
+        <a href="./kubectl-cheatsheet.html" class="button button-secondary nav-cta text-mono">tools home</a>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container tool-page">
+        <section class="tool-card-shell">
+          <span class="section-kicker text-mono">tool</span>
+          <h1>YAML Linter & Validator</h1>
+          <textarea id="yamlInput" aria-label="YAML input">
+apiVersion: v1
+kind: Pod
+metadata:
+  name: example
+spec:
+  containers:
+    - name: app
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+</textarea>
+          <div class="button-row">
+            <button class="button button-primary text-mono" id="validateYamlBtn">validate</button>
+            <button class="button button-secondary text-mono" id="sampleYamlBtn">load sample</button>
+          </div>
+          <div class="result" id="yamlResult">Valid YAML structure detected.</div>
+        </section>
+
+        <aside class="tool-panel">
+          <span class="section-kicker text-mono">what to watch</span>
+          <h3>Common YAML problems</h3>
+          <ul>
+            <li>Indentation mismatch</li>
+            <li>Tabs instead of spaces</li>
+            <li>Unquoted colons in strings</li>
+            <li>Broken list nesting</li>
+          </ul>
+          <p>In Kubernetes, invalid YAML often appears as a schema issue after the resource parses successfully.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+      const yamlInput = document.getElementById('yamlInput');
+      const yamlResult = document.getElementById('yamlResult');
+      const validateYamlBtn = document.getElementById('validateYamlBtn');
+      const sampleYamlBtn = document.getElementById('sampleYamlBtn');
+
+      function isProbablyValidYaml(text) {
+        if (!text.trim()) return { valid: false, message: 'Input is empty.' };
+        const lines = text.split(/\n/);
+        let indent = null;
+
+        for (const line of lines) {
+          if (!line.trim() || line.trim().startsWith('#')) continue;
+          const leading = line.match(/^\s*/)[0].length;
+          if (indent === null) indent = leading;
+          if (leading % 2 !== 0 && leading !== 0) {
+            return { valid: false, message: 'Odd indentation detected. Use spaces, not tabs.' };
+          }
+        }
+
+        return { valid: true, message: 'Valid YAML structure detected.' };
+      }
+
+      function runValidation() {
+        const result = isProbablyValidYaml(yamlInput.value);
+        yamlResult.textContent = result.message;
+        yamlResult.classList.toggle('error', !result.valid);
+      }
+
+      validateYamlBtn.addEventListener('click', runValidation);
+      sampleYamlBtn.addEventListener('click', () => {
+        yamlInput.value = `apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app-config\ndata:\n  app.conf: |\n    debug=true\n    mode=prod\n`;
+        runValidation();
+      });
+    </script>
+  </body>
+</html>

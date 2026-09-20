@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your First GitHub Actions Pipeline | NixKube</title>
+    <meta name="description" content="A beginner-friendly guide to setting up your first GitHub Actions CI/CD pipeline." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .article-shell { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; }
+      .article-body, .article-sidebar { background: rgba(148,163,184,0.02); border: 1px solid var(--line); border-radius: 22px; }
+      .article-body { padding: clamp(1.5rem, 3vw, 2.5rem); }
+      .article-sidebar { padding: 1.25rem; height: fit-content; position: sticky; top: 100px; }
+      .article-meta { color: var(--muted); font-size: 0.8rem; font-family: "JetBrains Mono", monospace; }
+      .article-body h2 { margin-top: 2rem; font-size: clamp(1.5rem, 2vw, 2rem); letter-spacing: -0.05em; }
+      .article-body p, .article-body li { color: var(--muted-strong); }
+      .article-body code { font-family: "JetBrains Mono", monospace; background: rgba(148,163,184,0.08); padding: 0.12rem 0.35rem; border-radius: 6px; }
+      .article-body pre { background: #091821; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; overflow-x: auto; }
+      .related-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+      .related-list a { color: var(--text); }
+      @media (max-width: 980px) { .article-shell { grid-template-columns: 1fr; } .article-sidebar { position: static; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
+          <a href="../index.html#topics">linux</a>
+          <a href="../index.html#topics">kubernetes</a>
+          <a href="../index.html#topics">devops</a>
+          <a href="../index.html#topics">sre</a>
+          <a href="../docs/index.html">docs</a>
+          <a href="../tools/kubectl-cheatsheet.html">tools</a>
+          <a href="../index.html#labs">labs</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">docs home</a>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container article-shell">
+        <article class="article-body">
+          <span class="section-kicker text-mono">devops</span>
+          <h1>Your First GitHub Actions Pipeline</h1>
+          <div class="article-meta">10 min · beginner · updated 2026</div>
+
+          <p>GitHub Actions works best when you start small: lint, test, and build on every push. That gives your team a predictable signal without turning CI into a slow, fragile gate.</p>
+
+          <h2>Start with a single workflow</h2>
+          <pre><code>name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test</code></pre>
+
+          <h2>Build around the real contract</h2>
+          <p>Your workflow should answer a simple question: what must be true before we trust this change? Usually that means lint, unit tests, and a build step. Keep it tight and deterministic.</p>
+
+          <h2>Use artifacts when helpful</h2>
+          <p>If a build produces a bundle, coverage report, or container image, store it as an artifact so the team can inspect failures without rerunning the workflow.</p>
+
+          <h2>Add deployment only after validation</h2>
+          <pre><code>deploy:
+  needs: test
+  if: github.ref == 'refs/heads/main'
+  runs-on: ubuntu-latest
+  steps:
+    - uses: actions/checkout@v4
+    - run: echo "deploying to production"</code></pre>
+          <p>Deployment logic belongs after validation, not before it. The cleanest pipelines are boring: test first, deploy second.</p>
+
+          <h2>Useful principles</h2>
+          <ul>
+            <li>Make the pipeline readable to developers, not just to the platform.</li>
+            <li>Cache package dependencies aggressively.</li>
+            <li>Fail early on lint or test errors.</li>
+            <li>Keep secrets in GitHub Actions secrets, never in the repo.</li>
+          </ul>
+        </article>
+
+        <aside class="article-sidebar">
+          <h3>Related notes</h3>
+          <ul class="related-list">
+            <li><a href="linux-file-permissions.html">Linux File Permissions</a></li>
+            <li><a href="kubernetes-crashloopbackoff.html">Kubernetes CrashLoopBackOff</a></li>
+            <li><a href="../docs/index.html">Docs index</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <script src="../script.js"></script>
+  </body>
+</html>
