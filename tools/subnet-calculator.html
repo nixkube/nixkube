@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPv4 / CIDR Subnet Calculator | NixKube</title>
+    <meta name="description" content="Calculate IPv4 CIDR network boundaries, masks, broadcast addresses, and usable hosts." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home"><span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span></a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
+          <a href="../index.html#topics">linux</a><a href="../index.html#topics">kubernetes</a><a href="../index.html#topics">devops</a><a href="../index.html#topics">sre</a>
+          <a href="../docs/index.html">docs</a><a href="./kubectl-cheatsheet.html">tools</a><a href="../index.html#labs">labs</a>
+        </nav>
+        <a href="./slo-calculator.html" class="button button-secondary nav-cta text-mono">next tool</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container calculator-page">
+        <section class="calculator-shell">
+          <span class="section-kicker text-mono">tool / networking</span>
+          <h1>IPv4 / CIDR Subnet Calculator</h1>
+          <p class="section-subtitle">Inspect the network and host boundaries behind an IPv4 address and prefix length.</p>
+          <form class="calculator-form" id="subnetForm">
+            <div class="field">
+              <label for="cidrInput">IPv4 address / prefix</label>
+              <input class="input text-mono" id="cidrInput" value="10.24.8.42/20" placeholder="192.168.1.10/24" autocomplete="off" required />
+              <p class="help-text">Enter an address from 0.0.0.0 to 255.255.255.255 followed by a prefix from /0 to /32.</p>
+            </div>
+            <div class="button-row">
+              <button class="button button-primary text-mono" type="submit">calculate subnet</button>
+              <button class="button button-secondary text-mono" type="button" id="subnetExample">use example</button>
+            </div>
+          </form>
+          <div class="result-panel" aria-live="polite">
+            <div class="result-grid">
+              <div class="result-card"><span>Network address</span><strong class="result-value" id="networkAddress">10.24.0.0</strong></div>
+              <div class="result-card"><span>Broadcast address</span><strong class="result-value" id="broadcastAddress">10.24.15.255</strong></div>
+              <div class="result-card"><span>Subnet mask</span><strong class="result-value" id="subnetMask">255.255.240.0</strong></div>
+              <div class="result-card"><span>Wildcard mask</span><strong class="result-value" id="wildcardMask">0.0.15.255</strong></div>
+              <div class="result-card"><span>Total addresses</span><strong class="result-value" id="totalAddresses">4,096</strong></div>
+              <div class="result-card"><span>Usable host addresses</span><strong class="result-value" id="usableHosts">4,094</strong></div>
+              <div class="result-card"><span>First usable</span><strong class="result-value" id="firstUsable">10.24.0.1</strong></div>
+              <div class="result-card"><span>Last usable</span><strong class="result-value" id="lastUsable">10.24.15.254</strong></div>
+            </div>
+            <p class="result-message" id="subnetResult">The address belongs to the 10.24.0.0/20 network.</p>
+          </div>
+        </section>
+
+        <aside class="calculator-aside">
+          <span class="section-kicker text-mono">quick reference</span>
+          <h2>Read the prefix as a boundary.</h2>
+          <p>The prefix length identifies how many of the 32 IPv4 bits belong to the network. The remaining bits identify addresses inside that network.</p>
+          <ul>
+            <li><code>/24</code> gives 256 total addresses.</li>
+            <li><code>/16</code> gives 65,536 total addresses.</li>
+            <li><code>/31</code> is treated as a point-to-point network.</li>
+            <li><code>/32</code> represents one host address.</li>
+          </ul>
+          <p>For traditional subnetting, network and broadcast addresses are not counted as usable hosts. /31 and /32 use their common point-to-point and host-specific conventions.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-bottom text-mono"><span>© 2026 nixkube</span><span>built for people who read the logs first</span></div></footer>
+    <script src="../script.js"></script>
+    <script>
+      const subnetForm = document.getElementById('subnetForm');
+      const subnetResult = document.getElementById('subnetResult');
+      const outputIds = ['networkAddress', 'broadcastAddress', 'subnetMask', 'wildcardMask', 'totalAddresses', 'usableHosts', 'firstUsable', 'lastUsable'];
+
+      function ipv4ToNumber(octets) {
+        return octets.reduce((value, octet) => (value << 8n) | BigInt(octet), 0n);
+      }
+
+      function numberToIpv4(value) {
+        return [24n, 16n, 8n, 0n].map((shift) => Number((value >> shift) & 255n)).join('.');
+      }
+
+      function parseCidr(value) {
+        const parts = value.trim().split('/');
+        if (parts.length !== 2 || !/^\d+$/.test(parts[1])) throw new Error('Use the format address/prefix, for example 192.168.1.10/24.');
+        const octets = parts[0].split('.');
+        const prefix = Number(parts[1]);
+        if (octets.length !== 4 || octets.some((octet) => !/^\d+$/.test(octet) || Number(octet) > 255) || prefix < 0 || prefix > 32) {
+          throw new Error('Enter a valid IPv4 address and a prefix between /0 and /32.');
+        }
+        return { address: ipv4ToNumber(octets.map(Number)), prefix };
+      }
+
+      function calculateSubnet() {
+        try {
+          const { address, prefix } = parseCidr(document.getElementById('cidrInput').value);
+          const max = 0xffffffffn;
+          const mask = prefix === 0 ? 0n : (max << BigInt(32 - prefix)) & max;
+          const network = address & mask;
+          const broadcast = network | (max ^ mask);
+          const total = 2n ** BigInt(32 - prefix);
+          const usable = prefix === 31 ? 2n : prefix === 32 ? 1n : total > 1n ? total - 2n : 0n;
+          const first = prefix >= 31 ? network : network + 1n;
+          const last = prefix >= 31 ? broadcast : broadcast - 1n;
+          const formatNumber = (number) => number.toLocaleString('en-US');
+          document.getElementById('networkAddress').textContent = numberToIpv4(network);
+          document.getElementById('broadcastAddress').textContent = numberToIpv4(broadcast);
+          document.getElementById('subnetMask').textContent = numberToIpv4(mask);
+          document.getElementById('wildcardMask').textContent = numberToIpv4(max ^ mask);
+          document.getElementById('totalAddresses').textContent = formatNumber(total);
+          document.getElementById('usableHosts').textContent = formatNumber(usable);
+          document.getElementById('firstUsable').textContent = numberToIpv4(first);
+          document.getElementById('lastUsable').textContent = numberToIpv4(last);
+          subnetResult.textContent = `The address belongs to the ${numberToIpv4(network)}/${prefix} network.`;
+          subnetResult.classList.remove('error');
+        } catch (error) {
+          subnetResult.textContent = error.message;
+          subnetResult.classList.add('error');
+          outputIds.forEach((id) => { document.getElementById(id).textContent = '—'; });
+        }
+      }
+
+      subnetForm.addEventListener('submit', (event) => { event.preventDefault(); calculateSubnet(); });
+      document.getElementById('subnetExample').addEventListener('click', () => {
+        document.getElementById('cidrInput').value = '172.16.32.14/21';
+        calculateSubnet();
+      });
+      calculateSubnet();
+    </script>
+  </body>
+</html>

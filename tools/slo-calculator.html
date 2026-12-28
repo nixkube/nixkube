@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SLO / Error Budget Calculator | NixKube</title>
+    <meta name="description" content="Calculate SLO error budgets, allowed downtime, and remaining budget." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home"><span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span></a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
+          <a href="../index.html#topics">linux</a><a href="../index.html#topics">kubernetes</a><a href="../index.html#topics">devops</a><a href="../index.html#topics">sre</a>
+          <a href="../docs/index.html">docs</a><a href="./kubectl-cheatsheet.html">tools</a><a href="../index.html#labs">labs</a>
+        </nav>
+        <a href="./subnet-calculator.html" class="button button-secondary nav-cta text-mono">next tool</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container calculator-page">
+        <section class="calculator-shell">
+          <span class="section-kicker text-mono">tool / sre</span>
+          <h1>SLO / Error Budget Calculator</h1>
+          <p class="section-subtitle">Translate an availability target into the amount of downtime your team can spend in a service period.</p>
+
+          <form class="calculator-form" id="sloForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="sloTarget">Availability target (%)</label>
+                <input class="input" id="sloTarget" type="number" min="0" max="100" step="0.001" value="99.9" required />
+              </div>
+              <div class="field">
+                <label for="sloPeriod">Service period</label>
+                <select class="select" id="sloPeriod">
+                  <option value="7">7 days</option>
+                  <option value="30" selected>30 days</option>
+                  <option value="90">90 days</option>
+                  <option value="365">365 days</option>
+                  <option value="custom">Custom period</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" id="customPeriodField" hidden>
+              <label for="customPeriod">Custom period (days)</label>
+              <input class="input" id="customPeriod" type="number" min="0.001" step="0.001" value="30" />
+            </div>
+            <div class="field">
+              <label for="observedDowntime">Observed downtime (minutes, optional)</label>
+              <input class="input" id="observedDowntime" type="number" min="0" step="0.01" value="0" />
+              <p class="help-text">Use this to see how much of the calculated budget remains.</p>
+            </div>
+            <div class="button-row">
+              <button class="button button-primary text-mono" type="submit">calculate budget</button>
+              <button class="button button-secondary text-mono" type="button" id="sloExample">use example</button>
+            </div>
+          </form>
+
+          <div class="result-panel" aria-live="polite">
+            <div class="result-grid">
+              <div class="result-card"><span>Error budget</span><strong class="result-value" id="budgetPercent">0.100%</strong></div>
+              <div class="result-card"><span>Allowed downtime</span><strong class="result-value" id="allowedDowntime">43m 12s</strong></div>
+              <div class="result-card"><span>Remaining budget</span><strong class="result-value" id="remainingDowntime">43m 12s</strong></div>
+              <div class="result-card"><span>Budget consumed</span><strong class="result-value" id="budgetConsumed">0%</strong></div>
+            </div>
+            <p class="result-message" id="sloResult">Your service can be unavailable for 43m 12s during this period.</p>
+          </div>
+        </section>
+
+        <aside class="calculator-aside">
+          <span class="section-kicker text-mono">how it works</span>
+          <h2>Availability becomes a finite budget.</h2>
+          <p>An SLO of 99.9% leaves a 0.1% error budget. The calculator applies that percentage to the selected service period.</p>
+          <ul>
+            <li>Availability target: the reliability promise.</li>
+            <li>Error budget: 100% minus the target.</li>
+            <li>Allowed downtime: error budget multiplied by period length.</li>
+            <li>Remaining budget: allowed downtime minus observed downtime.</li>
+          </ul>
+          <p>Downtime is shown in minutes, hours, and days as appropriate. This calculator does not account for maintenance windows or multi-window burn-rate policies.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-bottom text-mono"><span>© 2026 nixkube</span><span>built for people who read the logs first</span></div></footer>
+    <script src="../script.js"></script>
+    <script>
+      const sloForm = document.getElementById('sloForm');
+      const sloPeriod = document.getElementById('sloPeriod');
+      const customPeriodField = document.getElementById('customPeriodField');
+      const customPeriod = document.getElementById('customPeriod');
+      const sloResult = document.getElementById('sloResult');
+      const budgetPercent = document.getElementById('budgetPercent');
+      const allowedDowntime = document.getElementById('allowedDowntime');
+      const remainingDowntime = document.getElementById('remainingDowntime');
+      const budgetConsumed = document.getElementById('budgetConsumed');
+
+      function formatDuration(minutes) {
+        const totalSeconds = Math.round(Math.max(0, minutes) * 60);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        const parts = [];
+        if (days) parts.push(`${days}d`);
+        if (hours || days) parts.push(`${hours}h`);
+        if (mins || hours || days) parts.push(`${mins}m`);
+        if (!parts.length || seconds) parts.push(`${seconds}s`);
+        return parts.join(' ');
+      }
+
+      function calculateSlo() {
+        const target = Number(document.getElementById('sloTarget').value);
+        const days = sloPeriod.value === 'custom' ? Number(customPeriod.value) : Number(sloPeriod.value);
+        const observed = Number(document.getElementById('observedDowntime').value);
+        if (!Number.isFinite(target) || target < 0 || target > 100 || !Number.isFinite(days) || days <= 0 || !Number.isFinite(observed) || observed < 0) {
+          sloResult.textContent = 'Enter a target from 0 to 100, a positive period, and a non-negative downtime value.';
+          sloResult.classList.add('error');
+          return;
+        }
+        const budget = 100 - target;
+        const periodMinutes = days * 24 * 60;
+        const allowed = periodMinutes * (budget / 100);
+        const remaining = Math.max(0, allowed - observed);
+        const consumed = allowed === 0 ? (observed ? Infinity : 0) : (observed / allowed) * 100;
+        budgetPercent.textContent = `${budget.toFixed(3)}%`;
+        allowedDowntime.textContent = formatDuration(allowed);
+        remainingDowntime.textContent = formatDuration(remaining);
+        budgetConsumed.textContent = Number.isFinite(consumed) ? `${Math.min(consumed, 9999).toFixed(1)}%` : 'over budget';
+        sloResult.textContent = observed > allowed
+          ? `The observed downtime exceeds the budget by ${formatDuration(observed - allowed)}.`
+          : `Your service can spend ${formatDuration(remaining)} more downtime in this period.`;
+        sloResult.classList.remove('error');
+      }
+
+      sloPeriod.addEventListener('change', () => {
+        customPeriodField.hidden = sloPeriod.value !== 'custom';
+        calculateSlo();
+      });
+      sloForm.addEventListener('submit', (event) => { event.preventDefault(); calculateSlo(); });
+      document.getElementById('sloExample').addEventListener('click', () => {
+        document.getElementById('sloTarget').value = '99.95';
+        sloPeriod.value = '30';
+        customPeriodField.hidden = true;
+        document.getElementById('observedDowntime').value = '18';
+        calculateSlo();
+      });
+      calculateSlo();
+    </script>
+  </body>
+</html>

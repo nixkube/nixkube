@@ -19,10 +19,11 @@
         </a>
 
         <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
-          <a href="#topics">linux</a>
-          <a href="#topics">kubernetes</a>
-          <a href="#topics">devops</a>
-          <a href="#topics">sre</a>
+          <a href="docs/index.html#linux">linux</a>
+          <a href="docs/index.html#kubernetes">kubernetes</a>
+          <a href="docs/index.html#devops">devops</a>
+          <a href="docs/index.html#sre">sre</a>
+          <a href="docs/index.html">docs</a>
           <a href="#guides">guides</a>
           <a href="#tools">tools</a>
           <a href="#labs">labs</a>
@@ -50,7 +51,7 @@
 
             <div class="hero-actions">
               <a href="#guides" class="button button-primary text-mono">browse guides</a>
-              <a href="#tools" class="button button-secondary text-mono">open kubectl cheat sheet</a>
+              <a href="tools/kubectl-cheatsheet.html" class="button button-secondary text-mono">open kubectl cheat sheet</a>
             </div>
 
             <ul class="hero-metrics" aria-label="Highlights">
@@ -96,7 +97,7 @@
               <span class="label text-mono">cd linux/</span>
               <h3>Linux</h3>
               <p>Filesystems, permissions, systemd, networking, and the shell commands you’ll actually reach for at 3AM.</p>
-              <span class="read-more text-mono">explore linux guides</span>
+              <a href="docs/index.html#linux" class="read-more text-mono">explore linux guides →</a>
             </article>
 
             <article class="topic-card">
@@ -104,7 +105,7 @@
               <span class="label text-mono">cd kubernetes/</span>
               <h3>Kubernetes</h3>
               <p>Pods, scheduling, networking, storage, and debugging clusters that broke somewhere between staging and prod.</p>
-              <span class="read-more text-mono">explore kubernetes guides</span>
+              <a href="docs/index.html#kubernetes" class="read-more text-mono">explore kubernetes guides →</a>
             </article>
 
             <article class="topic-card">
@@ -112,7 +113,7 @@
               <span class="label text-mono">cd devops/</span>
               <h3>DevOps</h3>
               <p>CI/CD pipelines, infrastructure as code, containers, and the automation that keeps deploys boring.</p>
-              <span class="read-more text-mono">explore devops guides</span>
+              <a href="docs/index.html#devops" class="read-more text-mono">explore devops guides →</a>
             </article>
 
             <article class="topic-card">
@@ -120,7 +121,7 @@
               <span class="label text-mono">cd sre/</span>
               <h3>SRE</h3>
               <p>Monitoring, on-call, SLOs and error budgets, with practices that turn incidents into postmortems, not panic.</p>
-              <span class="read-more text-mono">explore sre guides</span>
+              <a href="docs/index.html#sre" class="read-more text-mono">explore sre guides →</a>
             </article>
           </div>
 
@@ -153,7 +154,7 @@
               <h2>Recently published</h2>
               <p class="section-subtitle">Real troubleshooting steps and working configs, not theory.</p>
             </div>
-            <a href="#" class="link-arrow text-mono">ls -la /guides</a>
+            <a href="docs/index.html" class="link-arrow text-mono">ls -la /guides →</a>
           </div>
 
           <div class="guide-grid">
@@ -163,7 +164,7 @@
                 <span class="badge intermediate">intermediate</span>
               </div>
               <div class="guide-card-body">
-                <h3>Debugging CrashLoopBackOff in Kubernetes</h3>
+                <h3><a href="guides/kubernetes-crashloopbackoff.html">Debugging CrashLoopBackOff in Kubernetes</a></h3>
                 <p>Pod status, exit codes, and where to actually look first when the cluster is failing behind the scenes.</p>
                 <div class="guide-meta text-mono">
                   <span>8 min</span>
@@ -178,7 +179,7 @@
                 <span class="badge beginner">beginner</span>
               </div>
               <div class="guide-card-body">
-                <h3>Linux File Permissions, Properly Explained</h3>
+                <h3><a href="guides/linux-file-permissions.html">Linux File Permissions, Properly Explained</a></h3>
                 <p>chmod, chown, umask, and ACLs without the confusion that turns a simple fix into a late-night rabbit hole.</p>
                 <div class="guide-meta text-mono">
                   <span>6 min</span>
@@ -193,7 +194,7 @@
                 <span class="badge beginner">beginner</span>
               </div>
               <div class="guide-card-body">
-                <h3>Your First GitHub Actions Pipeline</h3>
+                <h3><a href="guides/github-actions-pipeline.html">Your First GitHub Actions Pipeline</a></h3>
                 <p>Build, test, and deploy on every push without adding more ceremony than the team can maintain.</p>
                 <div class="guide-meta text-mono">
                   <span>10 min</span>
@@ -221,7 +222,7 @@
               <div class="tool-body">
                 <h3>kubectl Cheat Sheet</h3>
                 <p>Searchable reference for the commands you use weekly, plus the flags you always forget.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
+                <a href="tools/kubectl-cheatsheet.html" class="tool-link text-mono">open tool →</a>
               </div>
             </article>
 
@@ -230,7 +231,7 @@
               <div class="tool-body">
                 <h3>Cron Expression Builder</h3>
                 <p>Build and validate cron schedules in plain English, both ways.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
+                <a href="tools/cron-builder.html" class="tool-link text-mono">open tool →</a>
               </div>
             </article>
 
@@ -239,25 +240,16 @@
               <div class="tool-body">
                 <h3>YAML Linter & Validator</h3>
                 <p>Catch indentation mistakes and schema issues before your cluster does.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
+                <a href="tools/yaml-validator.html" class="tool-link text-mono">open tool →</a>
               </div>
             </article>
 
             <article class="tool-card">
-              <div class="tool-header text-mono">linux-ref.sh</div>
+              <div class="tool-header text-mono">subnet-calc.sh</div>
               <div class="tool-body">
-                <h3>Linux Command Reference</h3>
-                <p>man-page-style lookup for flags, examples, and common gotchas.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
-              </div>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-header text-mono">dockerfile-check.sh</div>
-              <div class="tool-body">
-                <h3>Dockerfile Best-Practice Checker</h3>
-                <p>Paste a Dockerfile and get flagged layers, caching issues, and security notes.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
+                <h3>IPv4 / CIDR Subnet Calculator</h3>
+                <p>Calculate network boundaries, usable hosts, masks, and broadcast addresses instantly.</p>
+                <a href="tools/subnet-calculator.html" class="tool-link text-mono">open tool →</a>
               </div>
             </article>
 
@@ -266,7 +258,7 @@
               <div class="tool-body">
                 <h3>SLO / Error Budget Calculator</h3>
                 <p>Turn an availability target into a monthly error budget without math pain.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
+                <a href="tools/slo-calculator.html" class="tool-link text-mono">open tool →</a>
               </div>
             </article>
           </div>
@@ -306,7 +298,7 @@
               <h2>Build better systems.</h2>
               <p>Learn from real incidents, operational patterns, and the kind of guidance that survives a production page at 2:16 AM.</p>
             </div>
-            <a href="#" class="button button-primary text-mono">start a lab</a>
+            <a href="docs/index.html" class="button button-primary text-mono">browse field notes</a>
           </div>
         </div>
       </section>
@@ -326,10 +318,10 @@
             <div class="footer-col">
               <h4 class="text-mono">topics</h4>
               <ul>
-                <li><a href="#topics">Linux</a></li>
-                <li><a href="#topics">Kubernetes</a></li>
-                <li><a href="#topics">DevOps</a></li>
-                <li><a href="#topics">SRE</a></li>
+                <li><a href="docs/index.html#linux">Linux</a></li>
+                <li><a href="docs/index.html#kubernetes">Kubernetes</a></li>
+                <li><a href="docs/index.html#devops">DevOps</a></li>
+                <li><a href="docs/index.html#sre">SRE</a></li>
               </ul>
             </div>
 
@@ -337,6 +329,7 @@
               <h4 class="text-mono">site</h4>
               <ul>
                 <li><a href="#guides">Guides</a></li>
+                <li><a href="docs/index.html">Docs</a></li>
                 <li><a href="#tools">Tools</a></li>
                 <li><a href="#labs">Labs</a></li>
               </ul>
