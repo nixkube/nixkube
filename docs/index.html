@@ -17,17 +17,15 @@
           <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
         </a>
 
-        <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
-          <a href="../index.html#topics">linux</a>
-          <a href="../index.html#topics">kubernetes</a>
-          <a href="../index.html#topics">devops</a>
-          <a href="../index.html#topics">sre</a>
-          <a href="../docs/index.html">docs</a>
-          <a href="../tools/kubectl-cheatsheet.html">tools</a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html" aria-current="page">learn</a>
+          <a href="../index.html#tools">tools</a>
           <a href="../index.html#labs">labs</a>
+          <a href="../ai-infrastructure.html">ai infrastructure</a>
+          <a href="../about.html">about</a>
         </nav>
 
-        <a href="../guides/linux-file-permissions.html" class="button button-secondary nav-cta text-mono">read guides</a>
+        <a href="../index.html#tools" class="button button-secondary nav-cta text-mono">open tools</a>
         <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle theme">theme: dark</button>
         <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
           menu
@@ -95,33 +93,40 @@
             </div>
           </div>
           <div class="topic-grid">
-            <article class="topic-card">
+            <article class="topic-card" id="linux">
               <div class="topic-icon text-mono">$_</div>
               <span class="label text-mono">linux notes</span>
               <h3>Linux</h3>
               <p>systemd, networking, permissions, package issues, and shell reliability.</p>
               <span class="read-more text-mono">12 articles</span>
             </article>
-            <article class="topic-card">
+            <article class="topic-card" id="kubernetes">
               <div class="topic-icon text-mono">⎈</div>
               <span class="label text-mono">k8s notes</span>
               <h3>Kubernetes</h3>
               <p>workloads, ingress, storage, debugging, and cluster operations.</p>
               <span class="read-more text-mono">15 articles</span>
             </article>
-            <article class="topic-card">
+            <article class="topic-card" id="devops">
               <div class="topic-icon text-mono">∞</div>
               <span class="label text-mono">devops notes</span>
               <h3>DevOps</h3>
               <p>CI/CD, delivery pipelines, automation, and release flow architecture.</p>
               <span class="read-more text-mono">9 articles</span>
             </article>
-            <article class="topic-card">
+            <article class="topic-card" id="sre">
               <div class="topic-icon text-mono">◎</div>
               <span class="label text-mono">sre notes</span>
               <h3>SRE</h3>
               <p>SLIs, SLOs, alert quality, and incident management playbooks.</p>
               <span class="read-more text-mono">7 articles</span>
+            </article>
+            <article class="topic-card" id="cybersecurity">
+              <div class="topic-icon text-mono">⌁</div>
+              <span class="label text-mono">security notes</span>
+              <h3>Cybersecurity</h3>
+              <p>Infrastructure security fundamentals, threat modeling, and platform defense.</p>
+              <span class="status-badge planned text-mono">planned learning path</span>
             </article>
           </div>
         </div>
@@ -141,10 +146,10 @@
             <div class="footer-col">
               <h4 class="text-mono">topics</h4>
               <ul>
-                <li><a href="../index.html#topics">Linux</a></li>
-                <li><a href="../index.html#topics">Kubernetes</a></li>
-                <li><a href="../index.html#topics">DevOps</a></li>
-                <li><a href="../index.html#topics">SRE</a></li>
+                <li><a href="../index.html#domains">Linux</a></li>
+                <li><a href="../index.html#domains">Kubernetes</a></li>
+                <li><a href="../index.html#domains">DevOps</a></li>
+                <li><a href="../index.html#domains">SRE</a></li>
               </ul>
             </div>
             <div class="footer-col">

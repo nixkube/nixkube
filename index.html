@@ -3,353 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="NixKube helps engineers navigate Linux, Kubernetes, DevOps, and SRE with practical guides, tools, and hands-on labs." />
-    <title>NixKube | Linux, Kubernetes, DevOps & SRE</title>
+    <meta name="description" content="NixKube is a practical infrastructure engineering platform for Linux, Kubernetes, DevOps, SRE, cybersecurity, and AI infrastructure." />
     <meta name="theme-color" content="#071018" />
+    <meta property="og:title" content="NixKube | Infrastructure engineering, made practical" />
+    <meta property="og:description" content="Learn the systems, use the tools, and build the operational judgment behind reliable infrastructure." />
+    <meta property="og:type" content="website" />
+    <title>NixKube | Infrastructure engineering, made practical</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="container nav">
-        <a href="#top" class="brand" aria-label="NixKube home">
-          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
-        </a>
-
-        <nav class="nav-links text-mono" id="navLinks" aria-label="Main navigation">
-          <a href="#topics">linux</a>
-          <a href="#topics">kubernetes</a>
-          <a href="#topics">devops</a>
-          <a href="#topics">sre</a>
-          <a href="#guides">guides</a>
-          <a href="#tools">tools</a>
-          <a href="#labs">labs</a>
+        <a href="#top" class="brand" aria-label="NixKube home"><span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span></a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="docs/index.html">learn</a><a href="#tools">tools</a><a href="#labs">labs</a><a href="ai-infrastructure.html">ai infrastructure</a><a href="about.html">about</a>
         </nav>
-
-        <a href="#guides" class="button button-secondary nav-cta text-mono">read guides</a>
-        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle theme">theme: dark</button>
-
-        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-          menu
-        </button>
+        <a href="docs/index.html" class="button button-secondary nav-cta text-mono">start learning</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
       </div>
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="hero hero-modern" id="main-content">
         <div class="container hero-grid">
-          <div>
-            <span class="eyebrow text-mono">nixkube</span>
-            <h1>Infrastructure, explained by people who’ve paged themselves.</h1>
-            <p>
-              Tutorials, troubleshooting guides, command references, and hands-on labs for Linux,
-              Kubernetes, DevOps, and SRE — written the way you’d explain it to the engineer sitting next to you.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#guides" class="button button-primary text-mono">browse guides</a>
-              <a href="#tools" class="button button-secondary text-mono">open kubectl cheat sheet</a>
-            </div>
-
-            <ul class="hero-metrics" aria-label="Highlights">
-              <li>
-                <strong>4</strong>
-                <span>core disciplines</span>
-              </li>
-              <li>
-                <strong>40+</strong>
-                <span>reference topics</span>
-              </li>
-              <li>
-                <strong>∞</strong>
-                <span>production reality</span>
-              </li>
-            </ul>
+          <div class="hero-copy">
+            <span class="eyebrow text-mono">infrastructure engineering / field guide</span>
+            <h1>Build systems that stay understandable under pressure.</h1>
+            <p class="hero-lede">NixKube connects the fundamentals, tools, and operational judgment behind reliable infrastructure—from Linux and Kubernetes to AI systems in production.</p>
+            <div class="hero-actions"><a href="docs/index.html" class="button button-primary text-mono">explore the learning paths</a><a href="#tools" class="button button-secondary text-mono">open the toolkit</a></div>
+            <div class="hero-proof" aria-label="NixKube platform highlights"><div><strong>05</strong><span>learning domains</span></div><div><strong>05</strong><span>working utilities</span></div><div><strong>24/7</strong><span>production mindset</span></div></div>
           </div>
-
-          <div class="panel" aria-label="Terminal preview">
-            <div class="panel-header">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-              <span class="panel-title text-mono">nixkube — production</span>
-            </div>
-            <div class="terminal" id="terminal" aria-live="polite"></div>
+          <div class="hero-terminal panel" aria-label="Infrastructure workflow preview">
+            <div class="panel-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="panel-title text-mono">nixkube / operator-console</span></div>
+            <div class="terminal terminal-modern" id="terminal" aria-live="polite"></div>
+            <div class="terminal-footer text-mono"><span><i class="status-dot"></i> systems thinking enabled</span><span>v2.0</span></div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="topics">
+      <section class="section section-tight" id="platform">
         <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker text-mono">topics</span>
-              <h2>Four areas, one job: keep systems running.</h2>
-            </div>
-          </div>
-
-          <div class="topic-grid">
-            <article class="topic-card">
-              <div class="topic-icon text-mono">$_</div>
-              <span class="label text-mono">cd linux/</span>
-              <h3>Linux</h3>
-              <p>Filesystems, permissions, systemd, networking, and the shell commands you’ll actually reach for at 3AM.</p>
-              <span class="read-more text-mono">explore linux guides</span>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-icon text-mono">⎈</div>
-              <span class="label text-mono">cd kubernetes/</span>
-              <h3>Kubernetes</h3>
-              <p>Pods, scheduling, networking, storage, and debugging clusters that broke somewhere between staging and prod.</p>
-              <span class="read-more text-mono">explore kubernetes guides</span>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-icon text-mono">∞</div>
-              <span class="label text-mono">cd devops/</span>
-              <h3>DevOps</h3>
-              <p>CI/CD pipelines, infrastructure as code, containers, and the automation that keeps deploys boring.</p>
-              <span class="read-more text-mono">explore devops guides</span>
-            </article>
-
-            <article class="topic-card">
-              <div class="topic-icon text-mono">◎</div>
-              <span class="label text-mono">cd sre/</span>
-              <h3>SRE</h3>
-              <p>Monitoring, on-call, SLOs and error budgets, with practices that turn incidents into postmortems, not panic.</p>
-              <span class="read-more text-mono">explore sre guides</span>
-            </article>
-          </div>
-
-          <div class="trust-bar" aria-label="Project metrics">
-            <div class="trust-pill">
-              <strong>99.9%</strong>
-              <span>ops mindset</span>
-            </div>
-            <div class="trust-pill">
-              <strong>3x</strong>
-              <span>faster diagnosis</span>
-            </div>
-            <div class="trust-pill">
-              <strong>24/7</strong>
-              <span>real-world examples</span>
-            </div>
-            <div class="trust-pill">
-              <strong>0</strong>
-              <span>fluff, just signal</span>
-            </div>
+          <div class="section-header"><div><span class="section-kicker text-mono">the platform</span><h2>One place to sharpen the whole systems stack.</h2></div><p class="section-subtitle">Move from fundamentals to production patterns without losing the thread between them.</p></div>
+          <div class="platform-grid">
+            <article class="platform-card platform-card-featured"><span class="platform-number text-mono">01</span><span class="platform-icon text-mono">learn/</span><h3>Learning paths</h3><p>Structured field notes for Linux, Kubernetes, DevOps, SRE, and cybersecurity.</p><a href="docs/index.html" class="tool-link text-mono">browse the curriculum →</a></article>
+            <article class="platform-card"><span class="platform-number text-mono">02</span><span class="platform-icon text-mono">tools/</span><h3>Operator tools</h3><p>Focused utilities for the calculations and command lookups that slow down real work.</p><a href="#tools" class="tool-link text-mono">open the toolkit →</a></article>
+            <article class="platform-card"><span class="platform-number text-mono">03</span><span class="platform-icon text-mono">labs/</span><h3>Hands-on labs</h3><p>Incident-shaped practice that turns concepts into repeatable troubleshooting instincts.</p><a href="#labs" class="tool-link text-mono">see the lab model →</a></article>
+            <article class="platform-card"><span class="platform-number text-mono">04</span><span class="platform-icon text-mono">ai/</span><h3>AI infrastructure</h3><p>Practical patterns for serving, retrieving, observing, and operating modern AI workloads.</p><a href="ai-infrastructure.html" class="tool-link text-mono">visit AI infrastructure →</a></article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="guides">
+      <section class="section section-dark" id="domains">
         <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker text-mono">guides</span>
-              <h2>Recently published</h2>
-              <p class="section-subtitle">Real troubleshooting steps and working configs, not theory.</p>
-            </div>
-            <a href="#" class="link-arrow text-mono">ls -la /guides</a>
-          </div>
-
-          <div class="guide-grid">
-            <article class="guide-card">
-              <div class="guide-card-header">
-                <span>kubernetes</span>
-                <span class="badge intermediate">intermediate</span>
-              </div>
-              <div class="guide-card-body">
-                <h3>Debugging CrashLoopBackOff in Kubernetes</h3>
-                <p>Pod status, exit codes, and where to actually look first when the cluster is failing behind the scenes.</p>
-                <div class="guide-meta text-mono">
-                  <span>8 min</span>
-                  <span>read</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="guide-card">
-              <div class="guide-card-header">
-                <span>linux</span>
-                <span class="badge beginner">beginner</span>
-              </div>
-              <div class="guide-card-body">
-                <h3>Linux File Permissions, Properly Explained</h3>
-                <p>chmod, chown, umask, and ACLs without the confusion that turns a simple fix into a late-night rabbit hole.</p>
-                <div class="guide-meta text-mono">
-                  <span>6 min</span>
-                  <span>read</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="guide-card">
-              <div class="guide-card-header">
-                <span>devops</span>
-                <span class="badge beginner">beginner</span>
-              </div>
-              <div class="guide-card-body">
-                <h3>Your First GitHub Actions Pipeline</h3>
-                <p>Build, test, and deploy on every push without adding more ceremony than the team can maintain.</p>
-                <div class="guide-meta text-mono">
-                  <span>10 min</span>
-                  <span>read</span>
-                </div>
-              </div>
-            </article>
+          <div class="section-header"><div><span class="section-kicker text-mono">learn / domains</span><h2>Learn the layers. See the system.</h2></div><a href="docs/index.html" class="link-arrow text-mono">open learning hub →</a></div>
+          <div class="domain-grid">
+            <a class="domain-card" href="docs/index.html#linux"><span class="domain-icon text-mono">$_</span><span class="domain-label text-mono">01 / foundations</span><h3>Linux</h3><p>Processes, permissions, networking, storage, and the shell.</p><span class="read-more text-mono">3 guides →</span></a>
+            <a class="domain-card" href="docs/index.html#kubernetes"><span class="domain-icon text-mono">⎈</span><span class="domain-label text-mono">02 / orchestration</span><h3>Kubernetes</h3><p>Workloads, scheduling, networking, storage, and debugging.</p><span class="read-more text-mono">1 guide →</span></a>
+            <a class="domain-card" href="docs/index.html#devops"><span class="domain-icon text-mono">∞</span><span class="domain-label text-mono">03 / delivery</span><h3>DevOps</h3><p>CI/CD, automation, containers, and release engineering.</p><span class="read-more text-mono">1 guide →</span></a>
+            <a class="domain-card" href="docs/index.html#sre"><span class="domain-icon text-mono">◎</span><span class="domain-label text-mono">04 / reliability</span><h3>SRE</h3><p>SLIs, SLOs, error budgets, incidents, and on-call practice.</p><span class="read-more text-mono">tools available →</span></a>
+            <div class="domain-card domain-card-planned"><span class="domain-icon text-mono">⌁</span><span class="domain-label text-mono">05 / defense</span><h3>Cybersecurity</h3><p>Security fundamentals for infrastructure engineers and platform teams.</p><span class="status-badge planned text-mono">planned learning path</span></div>
           </div>
         </div>
       </section>
 
       <section class="section" id="tools">
         <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker text-mono">tools</span>
-              <h2>Interactive tools</h2>
-              <p class="section-subtitle">Small utilities that save you a search-engine trip.</p>
-            </div>
-          </div>
-
-          <div class="tool-grid">
-            <article class="tool-card">
-              <div class="tool-header text-mono">kubectl-cheatsheet.sh</div>
-              <div class="tool-body">
-                <h3>kubectl Cheat Sheet</h3>
-                <p>Searchable reference for the commands you use weekly, plus the flags you always forget.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
-              </div>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-header text-mono">cron-builder.sh</div>
-              <div class="tool-body">
-                <h3>Cron Expression Builder</h3>
-                <p>Build and validate cron schedules in plain English, both ways.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
-              </div>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-header text-mono">yaml-lint.sh</div>
-              <div class="tool-body">
-                <h3>YAML Linter & Validator</h3>
-                <p>Catch indentation mistakes and schema issues before your cluster does.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
-              </div>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-header text-mono">linux-ref.sh</div>
-              <div class="tool-body">
-                <h3>Linux Command Reference</h3>
-                <p>man-page-style lookup for flags, examples, and common gotchas.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
-              </div>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-header text-mono">dockerfile-check.sh</div>
-              <div class="tool-body">
-                <h3>Dockerfile Best-Practice Checker</h3>
-                <p>Paste a Dockerfile and get flagged layers, caching issues, and security notes.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
-              </div>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-header text-mono">slo-calc.sh</div>
-              <div class="tool-body">
-                <h3>SLO / Error Budget Calculator</h3>
-                <p>Turn an availability target into a monthly error budget without math pain.</p>
-                <a href="#" class="tool-link text-mono">open tool</a>
-              </div>
-            </article>
+          <div class="section-header"><div><span class="section-kicker text-mono">tools / functional</span><h2>Small tools. Clearer decisions.</h2><p class="section-subtitle">The current toolkit is functional and runs entirely in your browser.</p></div><span class="status-badge functional text-mono">05 available now</span></div>
+          <div class="tool-grid tool-grid-modern">
+            <article class="tool-card"><div class="tool-header text-mono">kubectl-cheatsheet.sh <span class="status-badge functional">functional</span></div><div class="tool-body"><h3>kubectl Cheat Sheet</h3><p>Search common Kubernetes commands and the flags you always forget.</p><a href="tools/kubectl-cheatsheet.html" class="tool-link text-mono">open tool →</a></div></article>
+            <article class="tool-card"><div class="tool-header text-mono">cron-builder.sh <span class="status-badge functional">functional</span></div><div class="tool-body"><h3>Cron Expression Builder</h3><p>Parse five-field cron schedules into readable timing.</p><a href="tools/cron-builder.html" class="tool-link text-mono">open tool →</a></div></article>
+            <article class="tool-card"><div class="tool-header text-mono">yaml-lint.sh <span class="status-badge functional">functional</span></div><div class="tool-body"><h3>YAML Linter</h3><p>Catch common indentation and structure mistakes before deployment.</p><a href="tools/yaml-validator.html" class="tool-link text-mono">open tool →</a></div></article>
+            <article class="tool-card"><div class="tool-header text-mono">subnet-calc.sh <span class="status-badge functional">functional</span></div><div class="tool-body"><h3>IPv4 / CIDR Calculator</h3><p>Calculate network boundaries, masks, broadcasts, and usable hosts.</p><a href="tools/subnet-calculator.html" class="tool-link text-mono">open tool →</a></div></article>
+            <article class="tool-card"><div class="tool-header text-mono">slo-calc.sh <span class="status-badge functional">functional</span></div><div class="tool-body"><h3>SLO / Error Budget</h3><p>Translate availability targets into an actionable downtime budget.</p><a href="tools/slo-calculator.html" class="tool-link text-mono">open tool →</a></div></article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="labs">
+      <section class="section section-dark" id="labs">
         <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker text-mono">labs</span>
-              <h2>Hands-on labs</h2>
-              <p class="section-subtitle">Spin up real environments, break them, and fix them with deliberate practice.</p>
-            </div>
-          </div>
-
-          <div class="process-grid">
-            <article class="process-card">
-              <span class="process-no text-mono">01</span>
-              <h3>Reproduce the failure</h3>
-              <p>Start from a real-world issue: a crashing pod, a broken pipeline, or a misconfigured service.</p>
-            </article>
-            <article class="process-card">
-              <span class="process-no text-mono">02</span>
-              <h3>Trace the root cause</h3>
-              <p>Inspect logs, metrics, config drift, and dependency health until the signal becomes clear.</p>
-            </article>
-            <article class="process-card">
-              <span class="process-no text-mono">03</span>
-              <h3>Ship the fix</h3>
-              <p>Apply the smallest correct change, validate it, and capture the lesson so it sticks.</p>
-            </article>
-          </div>
-
-          <div class="cta-panel" style="margin-top: 2rem;">
-            <div>
-              <h2>Build better systems.</h2>
-              <p>Learn from real incidents, operational patterns, and the kind of guidance that survives a production page at 2:16 AM.</p>
-            </div>
-            <a href="#" class="button button-primary text-mono">start a lab</a>
-          </div>
+          <div class="section-header"><div><span class="section-kicker text-mono">labs / planned</span><h2>Practice the incident before it is yours.</h2><p class="section-subtitle">Labs are being designed around the failures infrastructure engineers actually meet.</p></div><span class="status-badge planned text-mono">coming in a future milestone</span></div>
+          <div class="process-grid process-grid-modern"><article class="process-card"><span class="process-no text-mono">01</span><span class="status-badge planned text-mono">planned</span><h3>Reproduce the failure</h3><p>Start from a crashing pod, broken pipeline, or misconfigured service.</p></article><article class="process-card"><span class="process-no text-mono">02</span><span class="status-badge planned text-mono">planned</span><h3>Trace the root cause</h3><p>Inspect logs, metrics, configuration drift, and dependency health.</p></article><article class="process-card"><span class="process-no text-mono">03</span><span class="status-badge planned text-mono">planned</span><h3>Ship the fix</h3><p>Apply the smallest correct change, validate it, and capture the lesson.</p></article></div>
         </div>
       </section>
+
+      <section class="section cta-section"><div class="container cta-panel cta-panel-modern"><div><span class="section-kicker text-mono">nixkube / 2.0</span><h2>Operational clarity is a technical advantage.</h2><p>Build the mental models and practical habits that make complex systems easier to operate.</p></div><a href="about.html" class="button button-primary text-mono">about NixKube →</a></div></section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a href="#top" class="brand" aria-label="NixKube home">
-              <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
-            </a>
-            <p>Linux · Kubernetes · DevOps · SRE</p>
-          </div>
-
-          <div class="footer-links">
-            <div class="footer-col">
-              <h4 class="text-mono">topics</h4>
-              <ul>
-                <li><a href="#topics">Linux</a></li>
-                <li><a href="#topics">Kubernetes</a></li>
-                <li><a href="#topics">DevOps</a></li>
-                <li><a href="#topics">SRE</a></li>
-              </ul>
-            </div>
-
-            <div class="footer-col">
-              <h4 class="text-mono">site</h4>
-              <ul>
-                <li><a href="#guides">Guides</a></li>
-                <li><a href="#tools">Tools</a></li>
-                <li><a href="#labs">Labs</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="footer-bottom text-mono">
-          <span>© 2026 nixkube</span>
-          <span>built for people who read the logs first</span>
-        </div>
-      </div>
-    </footer>
-
+    <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="#top" class="brand" aria-label="NixKube home"><span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span></a><p>Infrastructure engineering, made practical.</p></div><div class="footer-links"><div class="footer-col"><h4 class="text-mono">explore</h4><ul><li><a href="docs/index.html">Learn</a></li><li><a href="#tools">Tools</a></li><li><a href="#labs">Labs</a></li></ul></div><div class="footer-col"><h4 class="text-mono">platform</h4><ul><li><a href="ai-infrastructure.html">AI Infrastructure</a></li><li><a href="about.html">About</a></li><li><a href="docs/index.html#sre">SRE</a></li></ul></div></div></div><div class="footer-bottom text-mono"><span>© 2026 nixkube</span><span>built for people who read the logs first</span></div></div></footer>
     <script src="script.js"></script>
   </body>
+</html>
