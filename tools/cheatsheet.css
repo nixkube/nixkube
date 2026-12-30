@@ -150,13 +150,6 @@
 }
 .release-note { margin: .65rem 0; }
 .sheet :is(.release-note, .references) a { text-decoration: underline; color: var(--cyan-strong); }
-.directory { max-width: 1120px; margin-block: 3rem; font-size: 1rem; }
-.reference-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,25rem),1fr)); margin: 2rem 0; }
-.reference-grid a { display: flex; flex-direction: column; padding: 1.4rem; border: 1px solid var(--line-strong); background: var(--row); border-radius: 10px; }
-.reference-grid a:hover { border-color: var(--cyan-strong); }
-.reference-grid span { color: var(--cyan-strong); font-size: .8rem; }
-.reference-grid strong { margin-top: auto; color: var(--cyan); }
-.directory h2 { font-size: 1.25rem; margin-top: .75rem; padding: 0; color: var(--text); background: none; }
 @media print {
   .release-tabs, .references, .release-note a { display: none; }
   .release-note { margin: 3pt 0; }

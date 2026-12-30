@@ -1117,8 +1117,8 @@ option { background: var(--panel-alt); color: var(--text); }
 .status-badge.functional { color: var(--cyan); border-color: var(--accent-line); background: var(--highlight); }
 .status-badge.planned { color: var(--amber); border-color: var(--warning-line); background: var(--warning-bg); }
 .section-header > .status-badge { align-self: center; }
-.tool-grid-modern { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.tool-grid-modern .tool-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.tool-grid-modern { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tool-grid-modern .tool-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .tool-grid-modern .tool-header .status-badge { font-family: "JetBrains Mono", monospace; }
 .tool-grid-modern .tool-body p { min-height: 72px; font-size: 0.9rem; }
 .tool-card-link { color: inherit; text-decoration: none; }
@@ -1132,7 +1132,8 @@ option { background: var(--panel-alt); color: var(--text); }
 
 @media (max-width: 1120px) {
   .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .domain-grid, .tool-grid-modern { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .domain-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tool-grid-modern { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -1543,33 +1544,4 @@ option { background: var(--panel-alt); color: var(--text); }
   .library-controls label:first-child { grid-column: 1 / -1; }
   .library-group li > a:not(.button) { grid-template-columns: auto minmax(0,1fr); gap: .65rem; padding: .95rem; }
   .library-group .badge { grid-column: 2; justify-self: start; }
-}
-
-.nav-tools { display: inline-flex; align-items: center; position: relative; }
-.nav-tools button {
-  font: 1rem/1 system-ui;
-  width: 24px;
-  height: 26px;
-  padding: 0 0 5px;
-  border: 0;
-  background: transparent;
-  color: var(--muted-strong);
-  cursor: pointer;
-}
-.nav-tools button:hover, .nav-tools button[aria-expanded=true] { color: var(--cyan); }
-#cheatSheetsLink {
-  position: absolute;
-  top: calc(100% + .4rem);
-  left: 0;
-  padding: .7rem 1rem;
-  background: var(--bg-soft);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  white-space: nowrap;
-  color: var(--text);
-}
-#cheatSheetsLink:hover { color: var(--cyan); }
-@media (max-width: 980px) {
-  .nav-tools { flex-wrap: wrap; }
-  #cheatSheetsLink { position: static; margin-left: .6rem; }
 }
