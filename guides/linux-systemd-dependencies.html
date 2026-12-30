@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explain a systemd dependency that starts too early | NixKube</title>
+    <meta name="description" content="An application starts before a supporting service is usable even though its unit lists that service as a dependency. Activation requirements and ordering constraints are separate parts of the dependency graph." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="container field-layout" id="main-content">
+      <article class="field-guide">
+        <a class="link-arrow" href="../docs/linux.html">← Linux articles</a>
+        <div class="field-meta text-mono"><span>Linux / 49 of 50</span><span class="badge expert">Expert</span></div>
+        <h1>Explain a systemd dependency that starts too early</h1>
+        <p>An application starts before a supporting service is usable even though its unit lists that service as a dependency. Activation requirements and ordering constraints are separate parts of the dependency graph.</p>
+        <h2>What to check</h2>
+        <p>Use a Linux shell with the listed utilities installed. Replace uppercase names such as PID and GROUP with values from your system.</p>
+        <pre tabindex="0" aria-label="Command examples"><code>systemctl show APP.service -p Requires -p Wants -p After -p Type
+systemctl list-dependencies APP.service
+systemd-analyze critical-chain APP.service</code></pre>
+        <h2>How to read the output</h2>
+        <p>Replace APP with the affected unit. Wants and Requires pull units into a transaction with different failure behavior. After orders jobs when both are present. The service type affects when startup is considered complete.</p>
+        <h2>Worked example</h2>
+        <p>A dependency with Type=simple can be considered started before it accepts network traffic. Even correct ordering can therefore expose a readiness race on slower machines.</p>
+        <h2>Follow-up</h2>
+        <p>Compare journal timestamps for process launch, actual readiness and the first dependency error. Evaluate application retry behavior and supported readiness notification in staging before changing ordering.</p>
+        <p><a href="https://man7.org/linux/man-pages/">Linux manual pages</a></p>
+      </article>
+      <aside>
+          <nav class="reading-nav" aria-label="Linux articles">
+            <a href="../docs/linux.html">All 50 Linux articles</a>
+            <a href="linux-zombies.html"><span>Previous</span>Diagnose zombie accumulation and PID limits</a>
+            <a href="linux-memory-maps.html"><span>Next</span>Find the mappings behind unexpected resident memory</a>
+          </nav>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

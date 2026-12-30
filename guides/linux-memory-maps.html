@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find the mappings behind unexpected resident memory | NixKube</title>
+    <meta name="description" content="A process reports a modest managed heap while its resident set keeps increasing. Native allocations, mapped files and shared regions can sit outside the runtime’s heap accounting." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="container field-layout" id="main-content">
+      <article class="field-guide">
+        <a class="link-arrow" href="../docs/linux.html">← Linux articles</a>
+        <div class="field-meta text-mono"><span>Linux / 50 of 50</span><span class="badge expert">Expert</span></div>
+        <h1>Find the mappings behind unexpected resident memory</h1>
+        <p>A process reports a modest managed heap while its resident set keeps increasing. Native allocations, mapped files and shared regions can sit outside the runtime’s heap accounting.</p>
+        <h2>What to check</h2>
+        <p>Use a Linux shell with the listed utilities installed. Replace uppercase names such as PID and GROUP with values from your system.</p>
+        <pre tabindex="0" aria-label="Command examples"><code>pmap -x PID | tail -20
+grep -E &#x27;^(Rss|Pss|Anonymous|Private_Dirty|Swap):&#x27; /proc/PID/smaps_rollup</code></pre>
+        <h2>How to read the output</h2>
+        <p>Replace PID with a process you are authorized to inspect. The extended mapping view separates virtual size from resident and dirty pages. The rollup summarizes all mappings. Large address reservations may consume almost no RAM.</p>
+        <h2>Worked example</h2>
+        <p>Growth in anonymous private pages alongside a flat managed heap suggests native buffers, thread stacks or allocator retention. File-backed growth may instead track a dataset being read through memory mappings.</p>
+        <h2>Follow-up</h2>
+        <p>Compare full mapping summaries at equivalent workload points. Reading mapping statistics can be expensive on processes with many regions. Limit sampling frequency and keep internal paths and addresses private.</p>
+        <p><a href="https://man7.org/linux/man-pages/">Linux manual pages</a></p>
+      </article>
+      <aside>
+          <nav class="reading-nav" aria-label="Linux articles">
+            <a href="../docs/linux.html">All 50 Linux articles</a>
+            <a href="linux-systemd-dependencies.html"><span>Previous</span>Explain a systemd dependency that starts too early</a>
+          </nav>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

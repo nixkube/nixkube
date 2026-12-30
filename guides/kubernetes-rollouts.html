@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Read Deployment rollout progress | NixKube</title>
+    <meta name="description" content="A release dashboard says an update started, but clients still reach the previous version. Compare the controller’s observed state with the amount of traffic-ready capacity." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="container field-layout" id="main-content">
+      <article class="field-guide">
+        <a class="link-arrow" href="../docs/kubernetes.html">← Kubernetes articles</a>
+        <div class="field-meta text-mono"><span>Kubernetes / 20 of 50</span><span class="badge intermediate">Intermediate</span></div>
+        <h1>Read Deployment rollout progress</h1>
+        <p>A release dashboard says an update started, but clients still reach the previous version. Compare the controller’s observed state with the amount of traffic-ready capacity.</p>
+        <h2>What to check</h2>
+        <p>Use kubectl with an authorized context. Substitute the actual namespace for NS and resource names for placeholders such as POD and APP.</p>
+        <pre tabindex="0" aria-label="Command examples"><code>kubectl rollout status deployment/APP -n NS --timeout=15s
+kubectl get replicasets -n NS
+kubectl describe deployment APP -n NS</code></pre>
+        <h2>How to read the output</h2>
+        <p>The rollout status command waits for progress up to the specified client timeout. Updated replicas use the new template. Available replicas also meet the Deployment’s readiness and availability criteria.</p>
+        <h2>Worked example</h2>
+        <p>If updated replicas rise while available replicas stay flat, inspect the new pods. If no new ReplicaSet appears, verify the pod template actually changed and the Deployment is not paused.</p>
+        <h2>Follow-up</h2>
+        <p>Compare revision history, readiness failures and surge capacity. A client timeout alone does not establish rollout failure. Check controller conditions before recommending a rollback.</p>
+        <p><a href="https://kubernetes.io/docs/reference/kubectl/">kubectl reference</a></p>
+      </article>
+      <aside>
+          <nav class="reading-nav" aria-label="Kubernetes articles">
+            <a href="../docs/kubernetes.html">All 50 Kubernetes articles</a>
+            <a href="kubernetes-init-containers.html"><span>Previous</span>Find the initialization step blocking startup</a>
+            <a href="kubernetes-service-endpoints.html"><span>Next</span>Explain an empty Service backend set</a>
+          </nav>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

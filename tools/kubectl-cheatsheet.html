@@ -3,6 +3,11 @@
   <head>
     <meta name="referrer" content="no-referrer" />
     <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Searchable kubectl cheat sheet with more than 100 practical Kubernetes commands, explanations, copy buttons, graphics, and a NixKube download." />
     <meta property="og:title" content="kubectl Cheat Sheet | NixKube" />
@@ -13,7 +18,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css" />
     <style>
-      .kubectl-hero { padding-bottom: 2.5rem; }
+      .kubectl-hero { padding-block: 2rem 1rem; }
+      .kubectl-hero h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+      #catalog-heading { scroll-margin-top: 100px; }
+      .kubectl-controls[hidden] { display: none; }
+      .kubectl-main { min-width: 0; }
+      .command-item strong { overflow-wrap: anywhere; }
       .kubectl-hero h1 { max-width: 800px; }
       .kubectl-hero .hero-lede { max-width: 760px; }
       .kubectl-stats { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; }
@@ -44,7 +54,7 @@
       .command-item strong { display: block; margin-bottom: 0.35rem; font-size: 0.9rem; }
       .command-category { display: block; margin-bottom: 0.45rem; color: var(--amber); font-family: "JetBrains Mono", monospace; font-size: 0.64rem; text-transform: lowercase; }
       .command-item p { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
-      .command-item code { display: block; overflow-x: auto; color: var(--cyan); font-family: "JetBrains Mono", monospace; font-size: 0.74rem; white-space: nowrap; }
+      .command-item code { display: block; overflow-wrap: anywhere; color: var(--cyan); font-family: "JetBrains Mono", monospace; font-size: 0.74rem; white-space: pre-wrap; }
       .copy-command { flex: 0 0 auto; padding: 0.3rem 0.45rem; border: 1px solid var(--line-strong); border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; font-family: "JetBrains Mono", monospace; font-size: 0.62rem; }
       .copy-command:hover, .copy-command:focus-visible { border-color: var(--cyan); color: var(--cyan); }
       .kubectl-sidebar { position: sticky; top: 96px; }
@@ -74,11 +84,603 @@
     </header>
 
     <main id="main-content">
-      <section class="hero subpage-hero kubectl-hero"><div class="container"><span class="eyebrow text-mono">tools / kubernetes / reference</span><h1>kubectl commands you can reach for under pressure.</h1><p class="hero-lede">A searchable, practical reference organized around the Kubernetes workflows operators actually use: inspect, change, debug, connect, secure, and maintain.</p><div class="kubectl-stats text-mono"><span class="kubectl-stat"><strong id="commandTotal">118</strong> commands</span><span class="kubectl-stat"><strong>10</strong> workflows</span><span class="kubectl-stat"><strong>1</strong> downloadable sheet</span></div></div></section>
+      <section class="hero subpage-hero kubectl-hero"><div class="container"><span class="eyebrow text-mono">tools / kubernetes / reference</span><h1>kubectl Cheat Sheet</h1><p class="hero-lede">Find a command by task, resource or flag.</p><div class="kubectl-stats text-mono"><a class="kubectl-stat" href="#catalog-heading"><strong id="commandTotal">118</strong> commands ↓</a><span class="kubectl-stat"><strong>10</strong> workflows</span><span class="kubectl-stat"><strong>1</strong> downloadable sheet</span></div></div></section>
 
+      <section class="section section-tight"><div class="container kubectl-workspace"><section class="kubectl-main" aria-labelledby="catalog-heading"><div class="section-header"><div><span class="section-kicker text-mono">command catalog</span><h2 id="catalog-heading"><span id="catalogTotal">118</span> commands</h2></div><span class="status-badge functional text-mono">functional</span></div><div class="kubectl-controls" hidden><input id="kubectlSearch" class="search-box text-mono" type="search" placeholder="Search by task, resource, or flag..." aria-label="Search kubectl commands" /><select id="kubectlCategory" class="category-select text-mono" aria-label="Filter by command category"><option value="all">all workflows</option></select><button id="downloadCheatsheet" class="button button-primary text-mono" type="button">download HTML</button><button id="clearSearch" class="button button-secondary text-mono" type="button">Show all</button></div><p class="command-count" id="commandCount" aria-live="polite"></p><div class="command-grid" id="commandGrid">
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>Show kubectl client and server versions</strong></div>
+                <code>kubectl version --short</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>Show the active context</strong></div>
+                <code>kubectl config current-context</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>List all kubeconfig contexts</strong></div>
+                <code>kubectl config get-contexts</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>Switch to a context</strong></div>
+                <code>kubectl config use-context staging</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>Set the default namespace for a context</strong></div>
+                <code>kubectl config set-context --current --namespace=production</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>List kubeconfig clusters</strong></div>
+                <code>kubectl config get-clusters</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>Set a cluster endpoint</strong></div>
+                <code>kubectl config set-cluster prod --server=https://api.example.com</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>Set credentials for a user</strong></div>
+                <code>kubectl config set-credentials deployer --token="$TOKEN"</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>View the merged kubeconfig</strong></div>
+                <code>kubectl config view</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">context &amp; cluster</span>
+                <div class="command-item-header"><strong>View kubeconfig without secrets</strong></div>
+                <code>kubectl config view --minify --raw=false</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>List every namespace</strong></div>
+                <code>kubectl get namespaces</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>List all resource types</strong></div>
+                <code>kubectl api-resources</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>List API versions</strong></div>
+                <code>kubectl api-versions</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>List pods in one namespace</strong></div>
+                <code>kubectl get pods -n production</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>List pods across namespaces</strong></div>
+                <code>kubectl get pods -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>Show pods with node placement</strong></div>
+                <code>kubectl get pods -A -o wide</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>Filter resources by label</strong></div>
+                <code>kubectl get pods -l app=api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>Watch resources as they change</strong></div>
+                <code>kubectl get pods --watch</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>Show resources as YAML</strong></div>
+                <code>kubectl get deploy api -o yaml</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>Show resources as JSON</strong></div>
+                <code>kubectl get pod api-0 -o json</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>Print one field with JSONPath</strong></div>
+                <code>kubectl get pod api-0 -o jsonpath="{.status.podIP}"</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>List deployments</strong></div>
+                <code>kubectl get deployments -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>List services</strong></div>
+                <code>kubectl get services -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>List ingresses</strong></div>
+                <code>kubectl get ingress -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">inspect &amp; query</span>
+                <div class="command-item-header"><strong>List events sorted by time</strong></div>
+                <code>kubectl get events --sort-by=.lastTimestamp</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Apply a manifest</strong></div>
+                <code>kubectl apply -f deployment.yaml</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Apply every manifest in a directory</strong></div>
+                <code>kubectl apply -f ./manifests/</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Preview an apply without changing the cluster</strong></div>
+                <code>kubectl apply -f deployment.yaml --dry-run=server</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Create a namespace declaratively</strong></div>
+                <code>kubectl create namespace observability</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Delete a resource by manifest</strong></div>
+                <code>kubectl delete -f deployment.yaml</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Delete a pod</strong></div>
+                <code>kubectl delete pod api-0 -n production</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Delete resources by label</strong></div>
+                <code>kubectl delete pods -l app=worker</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Edit a live resource</strong></div>
+                <code>kubectl edit deployment api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Patch a replica count</strong></div>
+                <code>kubectl patch deployment api -p '{"spec":{"replicas":3}}'</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Replace a resource from a file</strong></div>
+                <code>kubectl replace -f deployment.yaml</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Force replace a resource</strong></div>
+                <code>kubectl replace --force -f pod.yaml</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Create a secret from literals</strong></div>
+                <code>kubectl create secret generic db --from-literal=password="$DB_PASSWORD"</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Create a config map from a file</strong></div>
+                <code>kubectl create configmap app-config --from-file=app.conf</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Label a resource</strong></div>
+                <code>kubectl label pod api-0 tier=backend</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Annotate a resource</strong></div>
+                <code>kubectl annotate deployment api owner=platform</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">apply &amp; manage</span>
+                <div class="command-item-header"><strong>Mark a resource for server-side apply</strong></div>
+                <code>kubectl apply --server-side -f deployment.yaml</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Scale a deployment</strong></div>
+                <code>kubectl scale deployment api --replicas=5</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Scale a stateful set</strong></div>
+                <code>kubectl scale statefulset database --replicas=3</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Set an image on a deployment</strong></div>
+                <code>kubectl set image deployment/api api=registry.example.com/api:v2</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Set environment variables</strong></div>
+                <code>kubectl set env deployment/api LOG_LEVEL=info</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Set resource requests and limits</strong></div>
+                <code>kubectl set resources deployment/api --requests=cpu=100m,memory=128Mi</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Show rollout status</strong></div>
+                <code>kubectl rollout status deployment/api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Show rollout history</strong></div>
+                <code>kubectl rollout history deployment/api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Undo the latest rollout</strong></div>
+                <code>kubectl rollout undo deployment/api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Undo to a specific revision</strong></div>
+                <code>kubectl rollout undo deployment/api --to-revision=2</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Pause a rollout</strong></div>
+                <code>kubectl rollout pause deployment/api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Resume a rollout</strong></div>
+                <code>kubectl rollout resume deployment/api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Restart a deployment</strong></div>
+                <code>kubectl rollout restart deployment/api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Wait for a deployment condition</strong></div>
+                <code>kubectl wait --for=condition=available deployment/api --timeout=120s</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Run a temporary debug pod</strong></div>
+                <code>kubectl run tmp-shell --rm -it --image=busybox -- /bin/sh</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Run a one-off job</strong></div>
+                <code>kubectl create job smoke --image=curlimages/curl -- curl https://api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">workloads &amp; rollout</span>
+                <div class="command-item-header"><strong>Expose a deployment as a service</strong></div>
+                <code>kubectl expose deployment api --port=8080 --target-port=8080</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Describe a pod and its events</strong></div>
+                <code>kubectl describe pod api-0 -n production</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Read current container logs</strong></div>
+                <code>kubectl logs pod/api-0 -n production</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Follow live logs</strong></div>
+                <code>kubectl logs -f pod/api-0 -n production</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Read logs from the previous container</strong></div>
+                <code>kubectl logs pod/api-0 --previous</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Read logs from a deployment</strong></div>
+                <code>kubectl logs deployment/api --all-containers=true</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Read logs from every matching pod</strong></div>
+                <code>kubectl logs -l app=api --all-containers=true --prefix</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Limit logs to the last 100 lines</strong></div>
+                <code>kubectl logs pod/api-0 --tail=100</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Limit logs to a time window</strong></div>
+                <code>kubectl logs pod/api-0 --since=1h</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Execute a shell in a container</strong></div>
+                <code>kubectl exec -it pod/api-0 -- /bin/sh</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Execute in a named container</strong></div>
+                <code>kubectl exec -it pod/api-0 -c sidecar -- /bin/sh</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Copy a file from a pod</strong></div>
+                <code>kubectl cp production/api-0:/tmp/report.json ./report.json</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Copy a file into a pod</strong></div>
+                <code>kubectl cp ./config.json production/api-0:/tmp/config.json</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Show pod termination reasons</strong></div>
+                <code>kubectl get pods -o custom-columns=NAME:.metadata.name,REASON:.status.reason</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Show failed events</strong></div>
+                <code>kubectl get events --field-selector=type=Warning</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">logs &amp; debugging</span>
+                <div class="command-item-header"><strong>Explain a resource field</strong></div>
+                <code>kubectl explain deployment.spec.template.spec.containers</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>List services with endpoints</strong></div>
+                <code>kubectl get svc,endpoints -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>Describe a service</strong></div>
+                <code>kubectl describe service api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>List endpoint slices</strong></div>
+                <code>kubectl get endpointslices -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>List ingresses with hosts</strong></div>
+                <code>kubectl get ingress -A -o wide</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>Port-forward a pod</strong></div>
+                <code>kubectl port-forward pod/api-0 8080:8080</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>Port-forward a service</strong></div>
+                <code>kubectl port-forward service/api 8080:80</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>Proxy the Kubernetes API locally</strong></div>
+                <code>kubectl proxy --port=8001</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>Run a DNS lookup from a pod</strong></div>
+                <code>kubectl run dns --rm -it --image=busybox -- nslookup kubernetes.default</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>Inspect network policies</strong></div>
+                <code>kubectl get networkpolicy -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">networking</span>
+                <div class="command-item-header"><strong>Describe a network policy</strong></div>
+                <code>kubectl describe networkpolicy allow-api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>List config maps</strong></div>
+                <code>kubectl get configmaps -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>Read a config map as YAML</strong></div>
+                <code>kubectl get configmap app-config -o yaml</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>List secrets without values</strong></div>
+                <code>kubectl get secrets -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>Decode a secret key</strong></div>
+                <code>kubectl get secret db -o jsonpath="{.data.password}" | base64 --decode</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>Create a TLS secret</strong></div>
+                <code>kubectl create secret tls ingress-tls --cert=tls.crt --key=tls.key</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>Create a Docker registry secret</strong></div>
+                <code>kubectl create secret docker-registry regcred --docker-server=registry.example.com</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>Generate a config map from env</strong></div>
+                <code>kubectl create configmap app-env --from-env-file=.env</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>Apply a secret manifest</strong></div>
+                <code>kubectl apply -f secret.yaml</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>Remove a label from a resource</strong></div>
+                <code>kubectl label pod api-0 tier-</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">config &amp; secrets</span>
+                <div class="command-item-header"><strong>Check a resource schema</strong></div>
+                <code>kubectl explain secret.data</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">storage</span>
+                <div class="command-item-header"><strong>List persistent volume claims</strong></div>
+                <code>kubectl get pvc -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">storage</span>
+                <div class="command-item-header"><strong>List persistent volumes</strong></div>
+                <code>kubectl get pv</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">storage</span>
+                <div class="command-item-header"><strong>Describe a volume claim</strong></div>
+                <code>kubectl describe pvc data-api-0</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">storage</span>
+                <div class="command-item-header"><strong>List storage classes</strong></div>
+                <code>kubectl get storageclass</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">storage</span>
+                <div class="command-item-header"><strong>Show volume attachments</strong></div>
+                <code>kubectl get volumeattachments</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">storage</span>
+                <div class="command-item-header"><strong>Create a claim from a manifest</strong></div>
+                <code>kubectl apply -f pvc.yaml</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">storage</span>
+                <div class="command-item-header"><strong>Find pods using a claim</strong></div>
+                <code>kubectl get pods -A -o json | grep data-api</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">storage</span>
+                <div class="command-item-header"><strong>Delete a persistent volume claim</strong></div>
+                <code>kubectl delete pvc data-api-0</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">rbac &amp; security</span>
+                <div class="command-item-header"><strong>List service accounts</strong></div>
+                <code>kubectl get serviceaccounts -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">rbac &amp; security</span>
+                <div class="command-item-header"><strong>List roles in a namespace</strong></div>
+                <code>kubectl get roles -n production</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">rbac &amp; security</span>
+                <div class="command-item-header"><strong>List cluster roles</strong></div>
+                <code>kubectl get clusterroles</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">rbac &amp; security</span>
+                <div class="command-item-header"><strong>List role bindings</strong></div>
+                <code>kubectl get rolebindings -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">rbac &amp; security</span>
+                <div class="command-item-header"><strong>Check your permissions</strong></div>
+                <code>kubectl auth can-i --list -n production</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">rbac &amp; security</span>
+                <div class="command-item-header"><strong>Check a specific permission</strong></div>
+                <code>kubectl auth can-i get pods --as=user@example.com</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">rbac &amp; security</span>
+                <div class="command-item-header"><strong>Create a role binding</strong></div>
+                <code>kubectl create rolebinding read-pods --role=view --user=alice</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">rbac &amp; security</span>
+                <div class="command-item-header"><strong>Create a service account token</strong></div>
+                <code>kubectl create token deployer</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>List cluster nodes</strong></div>
+                <code>kubectl get nodes</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>Show node details</strong></div>
+                <code>kubectl get nodes -o wide</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>Describe a node</strong></div>
+                <code>kubectl describe node worker-01</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>Show node resource usage</strong></div>
+                <code>kubectl top nodes</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>Show pod resource usage</strong></div>
+                <code>kubectl top pods -A</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>Cordon a node</strong></div>
+                <code>kubectl cordon worker-01</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>Drain a node safely</strong></div>
+                <code>kubectl drain worker-01 --ignore-daemonsets --delete-emptydir-data</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>Uncordon a node</strong></div>
+                <code>kubectl uncordon worker-01</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>Show cluster control-plane info</strong></div>
+                <code>kubectl cluster-info</code>
+              </article>
+              <article class="command-item">
+                <span class="command-category">nodes &amp; maintenance</span>
+                <div class="command-item-header"><strong>Check readiness conditions</strong></div>
+                <code>kubectl get nodes -o custom-columns=NAME:.metadata.name,READY:.status.conditions[-1].status</code>
+              </article>
+            </div>
+          </section><aside class="kubectl-sidebar"><span class="section-kicker text-mono">quick usage</span><h2>Use the sheet well.</h2><p>Search for the outcome you want, not only the command you remember.</p><h3>Common scope flags</h3><ul><li><code>-n prod</code> targets one namespace.</li><li><code>-A</code> checks every namespace.</li><li><code>-l app=api</code> filters by label.</li><li><code>--field-selector</code> filters fields.</li><li><code>-o wide</code> adds placement detail.</li><li><code>-o jsonpath=...</code> extracts one value.</li></ul><h3>Workflow tip</h3><p>When a pod is unhealthy: <code>get</code> status, <code>describe</code> events, inspect <code>logs</code>, then verify probes and rollout state.</p><div class="download-box"><p><strong>Take it offline</strong><br />Download a branded HTML reference with all commands and the NixKube visual guide.</p><button hidden id="downloadSidebar" class="button button-secondary text-mono" type="button">download cheatsheet</button></div></aside></div></section>
       <section class="section section-tight"><div class="container"><div class="kubectl-visual-grid"><div class="kubectl-visual"><span class="section-kicker text-mono">operator loop</span><h2>From intent to signal.</h2><p>Most Kubernetes work follows this loop. Pick the command family that matches the signal you need next.</p><div class="kubectl-flow"><div class="flow-node text-mono">inspect<br /><small>get / describe</small></div><div class="flow-node text-mono">change<br /><small>apply / patch</small></div><div class="flow-node text-mono">observe<br /><small>logs / events</small></div><div class="flow-node text-mono">verify<br /><small>rollout / wait</small></div></div></div><div class="kubectl-visual"><span class="section-kicker text-mono">command anatomy</span><h2>Read the command.</h2><p>Start broad, then narrow with a resource, selector, namespace, or output format.</p><div class="kubectl-anatomy"><span>kubectl</span><b>→</b><span>verb</span><b>→</b><span>resource</span><b>→</b><span>scope / output</span></div><p class="help-text">Example: <code>kubectl get pods -n production -o wide</code></p></div></div></div></section>
 
-      <section class="section section-tight"><div class="container kubectl-workspace"><section class="kubectl-main" aria-labelledby="catalog-heading"><div class="section-header"><div><span class="section-kicker text-mono">command catalog</span><h2 id="catalog-heading">Search <span id="catalogTotal">118</span> commands</h2></div><span class="status-badge functional text-mono">functional</span></div><div class="kubectl-controls"><input id="kubectlSearch" class="search-box text-mono" type="search" placeholder="Search by task, resource, or flag..." aria-label="Search kubectl commands" /><select id="kubectlCategory" class="category-select text-mono" aria-label="Filter by command category"><option value="all">all workflows</option></select><button id="downloadCheatsheet" class="button button-primary text-mono" type="button">download HTML</button><button id="clearSearch" class="button button-secondary text-mono" type="button">clear</button></div><p class="command-count" id="commandCount" aria-live="polite"></p><div class="command-grid" id="commandGrid"></div></section><aside class="kubectl-sidebar"><span class="section-kicker text-mono">quick usage</span><h2>Use the sheet well.</h2><p>Search for the outcome you want, not only the command you remember.</p><h3>Common scope flags</h3><ul><li><code>-n prod</code> targets one namespace.</li><li><code>-A</code> checks every namespace.</li><li><code>-l app=api</code> filters by label.</li><li><code>--field-selector</code> filters fields.</li><li><code>-o wide</code> adds placement detail.</li><li><code>-o jsonpath=...</code> extracts one value.</li></ul><h3>Workflow tip</h3><p>When a pod is unhealthy: <code>get</code> status, <code>describe</code> events, inspect <code>logs</code>, then verify probes and rollout state.</p><div class="download-box"><p><strong>Take it offline</strong><br />Download a branded HTML reference with all commands and the NixKube visual guide.</p><button id="downloadSidebar" class="button button-secondary text-mono" type="button">download cheatsheet</button></div></aside></div></section>
     </main>
 
     <footer class="site-footer"><div class="container footer-bottom text-mono"><span>© 2026 nixkube</span><span>built for people who read the logs first</span></div></footer>
@@ -89,131 +691,26 @@
     <script defer src="../analytics.js"></script>
     <script src="../script.js?v=2"></script>
     <script>
-      const commands = [
-        { c: 'context & cluster', t: 'Show kubectl client and server versions', x: 'kubectl version --short' },
-        { c: 'context & cluster', t: 'Show the active context', x: 'kubectl config current-context' },
-        { c: 'context & cluster', t: 'List all kubeconfig contexts', x: 'kubectl config get-contexts' },
-        { c: 'context & cluster', t: 'Switch to a context', x: 'kubectl config use-context staging' },
-        { c: 'context & cluster', t: 'Set the default namespace for a context', x: 'kubectl config set-context --current --namespace=production' },
-        { c: 'context & cluster', t: 'List kubeconfig clusters', x: 'kubectl config get-clusters' },
-        { c: 'context & cluster', t: 'Set a cluster endpoint', x: 'kubectl config set-cluster prod --server=https://api.example.com' },
-        { c: 'context & cluster', t: 'Set credentials for a user', x: 'kubectl config set-credentials deployer --token="$TOKEN"' },
-        { c: 'context & cluster', t: 'View the merged kubeconfig', x: 'kubectl config view' },
-        { c: 'context & cluster', t: 'View kubeconfig without secrets', x: 'kubectl config view --minify --raw=false' },
-        { c: 'inspect & query', t: 'List every namespace', x: 'kubectl get namespaces' },
-        { c: 'inspect & query', t: 'List all resource types', x: 'kubectl api-resources' },
-        { c: 'inspect & query', t: 'List API versions', x: 'kubectl api-versions' },
-        { c: 'inspect & query', t: 'List pods in one namespace', x: 'kubectl get pods -n production' },
-        { c: 'inspect & query', t: 'List pods across namespaces', x: 'kubectl get pods -A' },
-        { c: 'inspect & query', t: 'Show pods with node placement', x: 'kubectl get pods -A -o wide' },
-        { c: 'inspect & query', t: 'Filter resources by label', x: 'kubectl get pods -l app=api' },
-        { c: 'inspect & query', t: 'Watch resources as they change', x: 'kubectl get pods --watch' },
-        { c: 'inspect & query', t: 'Show resources as YAML', x: 'kubectl get deploy api -o yaml' },
-        { c: 'inspect & query', t: 'Show resources as JSON', x: 'kubectl get pod api-0 -o json' },
-        { c: 'inspect & query', t: 'Print one field with JSONPath', x: 'kubectl get pod api-0 -o jsonpath="{.status.podIP}"' },
-        { c: 'inspect & query', t: 'List deployments', x: 'kubectl get deployments -A' },
-        { c: 'inspect & query', t: 'List services', x: 'kubectl get services -A' },
-        { c: 'inspect & query', t: 'List ingresses', x: 'kubectl get ingress -A' },
-        { c: 'inspect & query', t: 'List events sorted by time', x: 'kubectl get events --sort-by=.lastTimestamp' },
-        { c: 'apply & manage', t: 'Apply a manifest', x: 'kubectl apply -f deployment.yaml' },
-        { c: 'apply & manage', t: 'Apply every manifest in a directory', x: 'kubectl apply -f ./manifests/' },
-        { c: 'apply & manage', t: 'Preview an apply without changing the cluster', x: 'kubectl apply -f deployment.yaml --dry-run=server' },
-        { c: 'apply & manage', t: 'Create a namespace declaratively', x: 'kubectl create namespace observability' },
-        { c: 'apply & manage', t: 'Delete a resource by manifest', x: 'kubectl delete -f deployment.yaml' },
-        { c: 'apply & manage', t: 'Delete a pod', x: 'kubectl delete pod api-0 -n production' },
-        { c: 'apply & manage', t: 'Delete resources by label', x: 'kubectl delete pods -l app=worker' },
-        { c: 'apply & manage', t: 'Edit a live resource', x: 'kubectl edit deployment api' },
-        { c: 'apply & manage', t: 'Patch a replica count', x: 'kubectl patch deployment api -p \'{"spec":{"replicas":3}}\'' },
-        { c: 'apply & manage', t: 'Replace a resource from a file', x: 'kubectl replace -f deployment.yaml' },
-        { c: 'apply & manage', t: 'Force replace a resource', x: 'kubectl replace --force -f pod.yaml' },
-        { c: 'apply & manage', t: 'Create a secret from literals', x: 'kubectl create secret generic db --from-literal=password="$DB_PASSWORD"' },
-        { c: 'apply & manage', t: 'Create a config map from a file', x: 'kubectl create configmap app-config --from-file=app.conf' },
-        { c: 'apply & manage', t: 'Label a resource', x: 'kubectl label pod api-0 tier=backend' },
-        { c: 'apply & manage', t: 'Annotate a resource', x: 'kubectl annotate deployment api owner=platform' },
-        { c: 'apply & manage', t: 'Mark a resource for server-side apply', x: 'kubectl apply --server-side -f deployment.yaml' },
-        { c: 'workloads & rollout', t: 'Scale a deployment', x: 'kubectl scale deployment api --replicas=5' },
-        { c: 'workloads & rollout', t: 'Scale a stateful set', x: 'kubectl scale statefulset database --replicas=3' },
-        { c: 'workloads & rollout', t: 'Set an image on a deployment', x: 'kubectl set image deployment/api api=registry.example.com/api:v2' },
-        { c: 'workloads & rollout', t: 'Set environment variables', x: 'kubectl set env deployment/api LOG_LEVEL=info' },
-        { c: 'workloads & rollout', t: 'Set resource requests and limits', x: 'kubectl set resources deployment/api --requests=cpu=100m,memory=128Mi' },
-        { c: 'workloads & rollout', t: 'Show rollout status', x: 'kubectl rollout status deployment/api' },
-        { c: 'workloads & rollout', t: 'Show rollout history', x: 'kubectl rollout history deployment/api' },
-        { c: 'workloads & rollout', t: 'Undo the latest rollout', x: 'kubectl rollout undo deployment/api' },
-        { c: 'workloads & rollout', t: 'Undo to a specific revision', x: 'kubectl rollout undo deployment/api --to-revision=2' },
-        { c: 'workloads & rollout', t: 'Pause a rollout', x: 'kubectl rollout pause deployment/api' },
-        { c: 'workloads & rollout', t: 'Resume a rollout', x: 'kubectl rollout resume deployment/api' },
-        { c: 'workloads & rollout', t: 'Restart a deployment', x: 'kubectl rollout restart deployment/api' },
-        { c: 'workloads & rollout', t: 'Wait for a deployment condition', x: 'kubectl wait --for=condition=available deployment/api --timeout=120s' },
-        { c: 'workloads & rollout', t: 'Run a temporary debug pod', x: 'kubectl run tmp-shell --rm -it --image=busybox -- /bin/sh' },
-        { c: 'workloads & rollout', t: 'Run a one-off job', x: 'kubectl create job smoke --image=curlimages/curl -- curl https://api' },
-        { c: 'workloads & rollout', t: 'Expose a deployment as a service', x: 'kubectl expose deployment api --port=8080 --target-port=8080' },
-        { c: 'logs & debugging', t: 'Describe a pod and its events', x: 'kubectl describe pod api-0 -n production' },
-        { c: 'logs & debugging', t: 'Read current container logs', x: 'kubectl logs pod/api-0 -n production' },
-        { c: 'logs & debugging', t: 'Follow live logs', x: 'kubectl logs -f pod/api-0 -n production' },
-        { c: 'logs & debugging', t: 'Read logs from the previous container', x: 'kubectl logs pod/api-0 --previous' },
-        { c: 'logs & debugging', t: 'Read logs from a deployment', x: 'kubectl logs deployment/api --all-containers=true' },
-        { c: 'logs & debugging', t: 'Read logs from every matching pod', x: 'kubectl logs -l app=api --all-containers=true --prefix' },
-        { c: 'logs & debugging', t: 'Limit logs to the last 100 lines', x: 'kubectl logs pod/api-0 --tail=100' },
-        { c: 'logs & debugging', t: 'Limit logs to a time window', x: 'kubectl logs pod/api-0 --since=1h' },
-        { c: 'logs & debugging', t: 'Execute a shell in a container', x: 'kubectl exec -it pod/api-0 -- /bin/sh' },
-        { c: 'logs & debugging', t: 'Execute in a named container', x: 'kubectl exec -it pod/api-0 -c sidecar -- /bin/sh' },
-        { c: 'logs & debugging', t: 'Copy a file from a pod', x: 'kubectl cp production/api-0:/tmp/report.json ./report.json' },
-        { c: 'logs & debugging', t: 'Copy a file into a pod', x: 'kubectl cp ./config.json production/api-0:/tmp/config.json' },
-        { c: 'logs & debugging', t: 'Show pod termination reasons', x: 'kubectl get pods -o custom-columns=NAME:.metadata.name,REASON:.status.reason' },
-        { c: 'logs & debugging', t: 'Show failed events', x: 'kubectl get events --field-selector=type=Warning' },
-        { c: 'logs & debugging', t: 'Explain a resource field', x: 'kubectl explain deployment.spec.template.spec.containers' },
-        { c: 'networking', t: 'List services with endpoints', x: 'kubectl get svc,endpoints -A' },
-        { c: 'networking', t: 'Describe a service', x: 'kubectl describe service api' },
-        { c: 'networking', t: 'List endpoint slices', x: 'kubectl get endpointslices -A' },
-        { c: 'networking', t: 'List ingresses with hosts', x: 'kubectl get ingress -A -o wide' },
-        { c: 'networking', t: 'Port-forward a pod', x: 'kubectl port-forward pod/api-0 8080:8080' },
-        { c: 'networking', t: 'Port-forward a service', x: 'kubectl port-forward service/api 8080:80' },
-        { c: 'networking', t: 'Proxy the Kubernetes API locally', x: 'kubectl proxy --port=8001' },
-        { c: 'networking', t: 'Run a DNS lookup from a pod', x: 'kubectl run dns --rm -it --image=busybox -- nslookup kubernetes.default' },
-        { c: 'networking', t: 'Inspect network policies', x: 'kubectl get networkpolicy -A' },
-        { c: 'networking', t: 'Describe a network policy', x: 'kubectl describe networkpolicy allow-api' },
-        { c: 'config & secrets', t: 'List config maps', x: 'kubectl get configmaps -A' },
-        { c: 'config & secrets', t: 'Read a config map as YAML', x: 'kubectl get configmap app-config -o yaml' },
-        { c: 'config & secrets', t: 'List secrets without values', x: 'kubectl get secrets -A' },
-        { c: 'config & secrets', t: 'Decode a secret key', x: 'kubectl get secret db -o jsonpath="{.data.password}" | base64 --decode' },
-        { c: 'config & secrets', t: 'Create a TLS secret', x: 'kubectl create secret tls ingress-tls --cert=tls.crt --key=tls.key' },
-        { c: 'config & secrets', t: 'Create a Docker registry secret', x: 'kubectl create secret docker-registry regcred --docker-server=registry.example.com' },
-        { c: 'config & secrets', t: 'Generate a config map from env', x: 'kubectl create configmap app-env --from-env-file=.env' },
-        { c: 'config & secrets', t: 'Apply a secret manifest', x: 'kubectl apply -f secret.yaml' },
-        { c: 'config & secrets', t: 'Remove a label from a resource', x: 'kubectl label pod api-0 tier-' },
-        { c: 'config & secrets', t: 'Check a resource schema', x: 'kubectl explain secret.data' },
-        { c: 'storage', t: 'List persistent volume claims', x: 'kubectl get pvc -A' },
-        { c: 'storage', t: 'List persistent volumes', x: 'kubectl get pv' },
-        { c: 'storage', t: 'Describe a volume claim', x: 'kubectl describe pvc data-api-0' },
-        { c: 'storage', t: 'List storage classes', x: 'kubectl get storageclass' },
-        { c: 'storage', t: 'Show volume attachments', x: 'kubectl get volumeattachments' },
-        { c: 'storage', t: 'Create a claim from a manifest', x: 'kubectl apply -f pvc.yaml' },
-        { c: 'storage', t: 'Find pods using a claim', x: 'kubectl get pods -A -o json | grep data-api' },
-        { c: 'storage', t: 'Delete a persistent volume claim', x: 'kubectl delete pvc data-api-0' },
-        { c: 'rbac & security', t: 'List service accounts', x: 'kubectl get serviceaccounts -A' },
-        { c: 'rbac & security', t: 'List roles in a namespace', x: 'kubectl get roles -n production' },
-        { c: 'rbac & security', t: 'List cluster roles', x: 'kubectl get clusterroles' },
-        { c: 'rbac & security', t: 'List role bindings', x: 'kubectl get rolebindings -A' },
-        { c: 'rbac & security', t: 'Check your permissions', x: 'kubectl auth can-i --list -n production' },
-        { c: 'rbac & security', t: 'Check a specific permission', x: 'kubectl auth can-i get pods --as=user@example.com' },
-        { c: 'rbac & security', t: 'Create a role binding', x: 'kubectl create rolebinding read-pods --role=view --user=alice' },
-        { c: 'rbac & security', t: 'Create a service account token', x: 'kubectl create token deployer' },
-        { c: 'nodes & maintenance', t: 'List cluster nodes', x: 'kubectl get nodes' },
-        { c: 'nodes & maintenance', t: 'Show node details', x: 'kubectl get nodes -o wide' },
-        { c: 'nodes & maintenance', t: 'Describe a node', x: 'kubectl describe node worker-01' },
-        { c: 'nodes & maintenance', t: 'Show node resource usage', x: 'kubectl top nodes' },
-        { c: 'nodes & maintenance', t: 'Show pod resource usage', x: 'kubectl top pods -A' },
-        { c: 'nodes & maintenance', t: 'Cordon a node', x: 'kubectl cordon worker-01' },
-        { c: 'nodes & maintenance', t: 'Drain a node safely', x: 'kubectl drain worker-01 --ignore-daemonsets --delete-emptydir-data' },
-        { c: 'nodes & maintenance', t: 'Uncordon a node', x: 'kubectl uncordon worker-01' },
-        { c: 'nodes & maintenance', t: 'Show cluster control-plane info', x: 'kubectl cluster-info' },
-        { c: 'nodes & maintenance', t: 'Check readiness conditions', x: 'kubectl get nodes -o custom-columns=NAME:.metadata.name,READY:.status.conditions[-1].status' }
-      ];
-
       const search = document.getElementById('kubectlSearch');
       const category = document.getElementById('kubectlCategory');
       const grid = document.getElementById('commandGrid');
       const count = document.getElementById('commandCount');
+      // The HTML catalog is also the source for search, copying and offline export.
+      const commands = Array.from(grid.querySelectorAll('.command-item'), card => {
+        const title = card.querySelector('strong');
+        const copy = document.createElement('button');
+        copy.className = 'copy-command';
+        copy.type = 'button';
+        copy.textContent = 'copy';
+        copy.setAttribute('aria-label', 'Copy ' + title.textContent);
+        title.after(copy);
+        return {
+          card,
+          c: card.querySelector('.command-category').textContent,
+          t: title.textContent,
+          x: card.querySelector('code').textContent
+        };
+      });
       const categories = [...new Set(commands.map((item) => item.c))];
       document.getElementById('commandTotal').textContent = commands.length;
       document.getElementById('catalogTotal').textContent = commands.length;
@@ -228,20 +725,29 @@
       function renderCommands() {
         const term = search.value.trim().toLowerCase();
         const selected = category.value;
-        const visible = commands.filter((item) => {
-          const matchesTerm = !term || `${item.t} ${item.x} ${item.c}`.toLowerCase().includes(term);
-          return matchesTerm && (selected === 'all' || item.c === selected);
-        });
-        grid.innerHTML = visible.length ? visible.map((item) => `<article class="command-item" data-category="${item.c}"><span class="command-category">${item.c}</span><div class="command-item-header"><strong>${item.t}</strong><button class="copy-command" type="button" data-command="${encodeURIComponent(item.x)}" aria-label="Copy ${item.t}">copy</button></div><code>${item.x}</code><p>${item.t}. Use the namespace and selector flags when you need to narrow the result.</p></article>`).join('') : '<div class="empty-state">No commands match that search. Try a resource, verb, flag, or workflow.</div>';
-        count.textContent = `Showing ${visible.length} of ${commands.length} commands`;
+        let visible = 0;
+        for (const item of commands) {
+          const matchesTerm = !term || [item.t, item.x, item.c].join(' ').toLowerCase().includes(term);
+          item.card.hidden = !matchesTerm || (selected !== 'all' && selected !== item.c);
+          if (!item.card.hidden) visible++;
+        }
+        count.textContent = visible
+          ? 'Showing ' + visible + ' of ' + commands.length + ' commands'
+          : 'No matches. Select Show all to clear both filters.';
       }
 
       function downloadCheatsheet() {
-        const commandMarkup = commands.map((item) => `<section class="command"><div class="category">${item.c}</div><h3>${item.t}</h3><code>${item.x}</code><p>${item.t}. Use namespace and selector flags to narrow the result.</p></section>`).join('');
+        const commandMarkup = commands.map(({ card }) => {
+          const section = document.createElement('section');
+          section.className = 'command';
+          section.append(card.querySelector('.command-category').cloneNode(true),
+            card.querySelector('strong').cloneNode(true), card.querySelector('code').cloneNode(true));
+          return section.outerHTML;
+        }).join('');
         // Freeze the selected palette into the standalone offline copy.
         const palette = getComputedStyle(document.documentElement);
         const theme = name => palette.getPropertyValue('--' + name).trim();
-        const downloaded = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NixKube kubectl Cheat Sheet</title><style>body{margin:0;padding:32px;background:${theme('bg')};color:${theme('text')};font-family:Inter,Arial,sans-serif;line-height:1.5}.sheet{max-width:1050px;margin:auto}.logo{font-size:24px;font-weight:800;letter-spacing:-1px}.logo b{color:${theme('cyan')}}.logo i{display:inline-block;width:8px;height:18px;margin-left:5px;background:${theme('amber')};vertical-align:-2px}.meta{color:${theme('muted')};margin:8px 0 28px}.flow{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 30px}.flow span{padding:10px 14px;border:1px solid ${theme('accent-line')};border-radius:9px;color:${theme('cyan')};background:${theme('panel-alt')}}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.command{padding:14px;border:1px solid ${theme('line-strong')};border-radius:10px;background:${theme('bg-soft')};break-inside:avoid}.command .category{color:${theme('amber')};font:12px monospace;text-transform:lowercase}.command h3{font-size:15px;margin:6px 0}.command code{display:block;color:${theme('cyan')};font:12px monospace;overflow-wrap:anywhere}.command p{color:${theme('muted')};font-size:12px;margin:8px 0 0}@media print{body{background:#fff;color:#111}.command{border-color:#ccc;background:#fff}.command code,.logo b{color:#075e57}.command .category{color:#824600}.command p,.meta{color:#555}.flow span{border-color:#aaa;background:#f4f7fb;color:#075e57}}@media(max-width:680px){.grid{grid-template-columns:1fr}}</style></head><body><main class="sheet"><div class="logo"><b>nix</b>kube<i></i></div><h1>kubectl Cheat Sheet</h1><p class="meta">NixKube · ${commands.length} practical Kubernetes commands · downloaded from nixkube.com</p><div class="flow"><span>inspect</span><span>change</span><span>observe</span><span>verify</span></div><div class="grid">${commandMarkup}</div></main></body></html>`;
+        const downloaded = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NixKube kubectl Cheat Sheet</title><style>body{margin:0;padding:32px;background:${theme('bg')};color:${theme('text')};font-family:Inter,Arial,sans-serif;line-height:1.5}.sheet{max-width:1050px;margin:auto}.logo{font-size:24px;font-weight:800;letter-spacing:-1px}.logo b{color:${theme('cyan')}}.logo i{display:inline-block;width:8px;height:18px;margin-left:5px;background:${theme('amber')};vertical-align:-2px}.meta{color:${theme('muted')};margin:8px 0 28px}.flow{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 30px}.flow span{padding:10px 14px;border:1px solid ${theme('accent-line')};border-radius:9px;color:${theme('cyan')};background:${theme('panel-alt')}}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.command{padding:14px;border:1px solid ${theme('line-strong')};border-radius:10px;background:${theme('bg-soft')};break-inside:avoid}.command .command-category{color:${theme('amber')};font:12px monospace;text-transform:lowercase}.command strong{display:block;font-size:15px;margin:6px 0}.command code{display:block;color:${theme('cyan')};font:12px monospace;overflow-wrap:anywhere}.command p{color:${theme('muted')};font-size:12px;margin:8px 0 0}@media print{body{background:#fff;color:#111}.command{border-color:#ccc;background:#fff}.command code,.logo b{color:#075e57}.command .command-category{color:#824600}.command p,.meta{color:#555}.flow span{border-color:#aaa;background:#f4f7fb;color:#075e57}}@media(max-width:680px){.grid{grid-template-columns:1fr}}</style></head><body><main class="sheet"><div class="logo"><b>nix</b>kube<i></i></div><h1>kubectl Cheat Sheet</h1><p class="meta">NixKube · ${commands.length} practical Kubernetes commands · downloaded from nixkube.com</p><div class="flow"><span>inspect</span><span>change</span><span>observe</span><span>verify</span></div><div class="grid">${commandMarkup}</div></main></body></html>`;
         const blob = new Blob([downloaded], { type: 'text/html' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
@@ -255,7 +761,7 @@
       grid.addEventListener('click', async (event) => {
         const button = event.target.closest('.copy-command');
         if (!button) return;
-        const command = decodeURIComponent(button.dataset.command);
+        const command = button.closest('.command-item').querySelector('code').textContent;
         try { await navigator.clipboard.writeText(command); window.nixkubeAnalytics?.track('command_copied'); button.textContent = 'copied'; setTimeout(() => { button.textContent = 'copy'; }, 1200); } catch { button.textContent = 'select'; }
       });
       search.addEventListener('input', renderCommands);
@@ -263,6 +769,8 @@
       document.getElementById('clearSearch').addEventListener('click', () => { search.value = ''; category.value = 'all'; renderCommands(); search.focus(); });
       document.getElementById('downloadCheatsheet').addEventListener('click', downloadCheatsheet);
       document.getElementById('downloadSidebar').addEventListener('click', downloadCheatsheet);
+      document.querySelector('.kubectl-controls').hidden = false;
+      document.getElementById('downloadSidebar').hidden = false;
       renderCommands();
     </script>
   </body>

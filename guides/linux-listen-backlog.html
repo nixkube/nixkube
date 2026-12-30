@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Identify TCP accept queue pressure | NixKube</title>
+    <meta name="description" content="During bursts, new clients fail while established connections remain healthy. A listening socket queues completed connections until the application accepts them. This queue is distinct from incomplete TCP handshakes." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="container field-layout" id="main-content">
+      <article class="field-guide">
+        <a class="link-arrow" href="../docs/linux.html">← Linux articles</a>
+        <div class="field-meta text-mono"><span>Linux / 43 of 50</span><span class="badge expert">Expert</span></div>
+        <h1>Identify TCP accept queue pressure</h1>
+        <p>During bursts, new clients fail while established connections remain healthy. A listening socket queues completed connections until the application accepts them. This queue is distinct from incomplete TCP handshakes.</p>
+        <h2>What to check</h2>
+        <p>Use a Linux shell with the listed utilities installed. Replace uppercase names such as PID and GROUP with values from your system.</p>
+        <pre tabindex="0" aria-label="Command examples"><code>ss -lnt &#x27;sport = :443&#x27;
+nstat -az TcpExtListenOverflows TcpExtListenDrops
+cat /proc/sys/net/core/somaxconn</code></pre>
+        <h2>How to read the output</h2>
+        <p>For a listening TCP socket, Recv-Q shows queued connections and Send-Q shows its backlog limit on Linux. The system maximum constrains the application’s requested backlog. The counters cover the network namespace.</p>
+        <h2>Worked example</h2>
+        <p>Repeated samples with Recv-Q near Send-Q and increasing overflow counters suggest workers are falling behind. One sample after the burst may show an empty queue despite earlier failures.</p>
+        <h2>Follow-up</h2>
+        <p>Correlate accept rate with worker pauses, descriptor pressure and downstream stalls. Increasing a backlog may absorb bursts while increasing wait time, so validate latency as well as connection success.</p>
+        <p><a href="https://man7.org/linux/man-pages/">Linux manual pages</a></p>
+      </article>
+      <aside>
+          <nav class="reading-nav" aria-label="Linux articles">
+            <a href="../docs/linux.html">All 50 Linux articles</a>
+            <a href="linux-tcp-retransmits.html"><span>Previous</span>Separate TCP retransmissions from application delay</a>
+            <a href="linux-policy-routing.html"><span>Next</span>Explain unexpected routes with policy routing rules</a>
+          </nav>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>
