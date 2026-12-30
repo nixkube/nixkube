@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071018" />
+    <title>AI Copilot · NixKube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="index.html" class="brand" aria-label="NixKube home"><span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span></a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="docs/index.html">learn</a><a href="index.html#tools">tools</a><a href="index.html#labs">labs</a><a href="ai-infrastructure.html">ai infrastructure</a><a href="ai-copilot.html">AI Copilot</a><a href="incident-analyzer.html">Incident Analyzer</a><a href="about.html">about</a>
+        </nav>
+        <a href="docs/index.html" class="button button-secondary nav-cta text-mono">start learning</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+    <main class="container copilot" id="main-content">
+      <div class="cp-row">
+        <div>
+          <span class="eyebrow text-mono">operator tools / local inference</span>
+          <h1>AI Copilot</h1>
+        </div>
+        <div class="cp-row text-mono">
+          <span id="health" role="status">Checking backend…</span>
+          <button id="refresh" type="button" disabled>Reconnect</button>
+        </div>
+      </div>
+      <aside id="localOnly" class="local-only">
+        <strong>AI inference is currently available only in the local development environment.</strong>
+        <p>This page cannot submit requests on the public site. You can still use the <a href="index.html#tools">engineering tools</a> and <a href="docs/index.html">guides</a>.</p>
+      </aside>
+      <p id="notice" role="alert"></p>
+      <form id="chat" class="cp-panel" autocomplete="off">
+        <fieldset id="settings" disabled>
+          <label>Model<select id="model"></select></label>
+          <label>Response mode
+            <select id="mode">
+              <option value="quick">Quick · 128 tokens</option>
+              <option value="standard">Standard · 256 tokens</option>
+              <option value="detailed">Detailed · 1024 tokens</option>
+            </select>
+          </label>
+          <label><input id="stream" type="checkbox" checked /> Stream answer</label>
+        </fieldset>
+        <div class="cp-row cp-knowledge">
+          <label><input id="rag" type="checkbox" role="switch" aria-describedby="kbStatus" disabled /> Use Knowledge Base (RAG)</label>
+          <span id="kbStatus" role="status">Checking knowledge base…</span>
+        </div>
+        <section id="history" aria-label="Conversation" tabindex="0">
+          <div id="welcome">
+            <h2>What are you troubleshooting?</h2>
+            <p>Choose a starting point or describe the symptoms below.</p>
+            <div class="cp-row">
+              <button type="button">Debug a CrashLoopBackOff</button>
+              <button type="button">Trace high disk I/O</button>
+              <button type="button">Explain a 502 from NGINX</button>
+            </div>
+          </div>
+        </section>
+        <div class="cp-compose">
+          <textarea id="question" required maxlength="4000" rows="3" aria-label="Question" placeholder="Ask an infrastructure question…"></textarea>
+          <div class="cp-row">
+            <span id="progress" role="status">Each question is independent. Remove secrets before sending.</span>
+            <button class="button button-primary" id="send" disabled>Send ↑</button>
+            <button id="stop" type="button" hidden>Stop</button>
+          </div>
+        </div>
+      </form>
+      <p>Review generated commands before running them.</p>
+    </main>
+    <div class="container privacy-controls">
+      <a href="privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="analytics.js"></script>
+    <script src="script.js"></script>
+    <script src="ai-copilot.js"></script>
+  </body>
+</html>

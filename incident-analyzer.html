@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071018" />
+    <title>Incident Analyzer · NixKube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="index.html" class="brand" aria-label="NixKube home"><span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span></a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="docs/index.html">learn</a><a href="index.html#tools">tools</a><a href="index.html#labs">labs</a><a href="ai-infrastructure.html">ai infrastructure</a><a href="ai-copilot.html">AI Copilot</a><a href="incident-analyzer.html">Incident Analyzer</a><a href="about.html">about</a>
+        </nav>
+        <a href="docs/index.html" class="button button-secondary nav-cta text-mono">start learning</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+    <main class="container incident" id="main-content">
+      <div class="ia-row">
+        <div>
+          <span class="eyebrow text-mono">operations / incident response</span>
+          <h1>Incident Analyzer</h1>
+        </div>
+        <span id="connection" class="text-mono" role="status">Checking local backend…</span>
+      </div>
+      <aside id="localOnly" class="local-only">
+        <strong>AI inference is currently available only in the local development environment.</strong>
+        <p>This page cannot submit requests on the public site. You can still use the <a href="index.html#tools">engineering tools</a> and <a href="docs/index.html">guides</a>.</p>
+      </aside>
+      <div class="ia-layout">
+        <form id="incidentForm" class="ia-panel" autocomplete="off">
+          <fieldset id="inputs" disabled>
+            <div class="ia-row"><h2>Incident details</h2><button type="reset" class="ia-link">Clear</button></div>
+            <label>Synthetic example
+              <select id="example">
+                <option value="">Start with a sample…</option>
+                <option value="oom">Kubernetes · OOMKilled</option>
+                <option value="disk">Linux · Disk full</option>
+                <option value="cpu">Linux · High CPU</option>
+                <option value="dns">DNS failure</option>
+                <option value="nginx">NGINX · 502 Bad Gateway</option>
+              </select>
+            </label>
+            <p class="ia-warning" id="privacy">Remove secrets, credentials, personal data and confidential information from every field before submitting.</p>
+            <label>Incident description *
+              <textarea id="description" rows="4" required minlength="10" maxlength="12000" placeholder="What changed, when did it start and who is affected?"></textarea>
+            </label>
+            <label>Infrastructure type *
+              <input id="infra" required minlength="2" maxlength="120" list="infraTypes" placeholder="e.g. Kubernetes">
+            </label>
+            <datalist id="infraTypes"><option>Kubernetes</option><option>Linux</option><option>DNS</option><option>NGINX</option></datalist>
+            <div class="ia-fields">
+              <label>Service<input id="service" maxlength="200" placeholder="checkout-api"></label>
+              <label>Environment<input id="environment" placeholder="staging"></label>
+            </div>
+            <label>Sanitized logs
+              <textarea id="logs" class="text-mono" rows="5" maxlength="30000" spellcheck="false" aria-describedby="privacy" placeholder="Paste relevant log lines or errors…"></textarea>
+            </label>
+            <div class="ia-actions">
+              <button type="submit" class="button button-primary" value="analyze">Analyze incident</button>
+              <button type="submit" class="button button-secondary" value="postmortem">Draft postmortem</button>
+            </div>
+          </fieldset>
+          <div class="ia-row">
+            <span role="status" id="state">* Required fields</span>
+            <button id="cancel" type="button" class="ia-link" hidden>Cancel</button>
+          </div>
+          <p id="problem" role="alert"></p>
+        </form>
+        <section class="ia-panel ia-output" id="output" aria-labelledby="resultTitle">
+          <div class="ia-row"><h2 id="resultTitle" tabindex="-1">Incident analysis</h2><span class="text-mono" id="phase">Awaiting input</span></div>
+          <div id="empty">
+            <p>Choose an example or enter incident details. Review the analysis before taking action.</p>
+            <ol>
+              <li><b>Assess impact</b><p>Separate observed evidence from possible causes.</p></li>
+              <li><b>Investigate</b><p>Review diagnostic commands and the documentation retrieved for this incident.</p></li>
+              <li><b>Plan recovery</b><p>Weigh remediation risks, validate recovery and export a Markdown postmortem.</p></li>
+            </ol>
+            <p>Commands are never executed by this page.</p>
+          </div>
+          <div id="results"></div>
+        </section>
+      </div>
+    </main>
+    <div class="container privacy-controls">
+      <a href="privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="analytics.js"></script>
+    <script src="script.js"></script>
+    <script src="incident-analyzer.js"></script>
+  </body>
+</html>

@@ -1,12 +1,16 @@
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 const themeToggle = document.getElementById('themeToggle');
+const primaryNav = document.getElementById('navLinks');
 
 const root = document.documentElement;
-const savedTheme = localStorage.getItem('nixkube-theme') || 'dark';
+let savedTheme = 'dark';
+try { savedTheme = localStorage.getItem('nixkube-theme') || 'dark'; } catch { /* Storage blocked. */ }
 root.setAttribute('data-theme', savedTheme);
 
 function updateThemeLabel() {
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
   if (!themeToggle) return;
   const mode = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   themeToggle.textContent = `theme: ${mode}`;
@@ -17,7 +21,8 @@ if (themeToggle) {
   themeToggle.addEventListener('click', () => {
     const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', nextTheme);
-    localStorage.setItem('nixkube-theme', nextTheme);
+    try { localStorage.setItem('nixkube-theme', nextTheme); } catch { /* Use the page theme. */ }
+    window.nixkubeAnalytics?.track('theme_changed');
     updateThemeLabel();
   });
 }
@@ -35,6 +40,34 @@ if (navToggle && navLinks) {
     });
   });
 }
+
+function updateActiveNavigation() {
+  if (!primaryNav) return;
+
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const file = path.split('/').pop() || 'index.html';
+  const hash = window.location.hash;
+  const isHome = file === 'index.html' && !path.includes('/docs/') && !path.includes('/guides/') && !path.includes('/tools/');
+
+  primaryNav.querySelectorAll('a').forEach((link) => {
+    const label = link.textContent.trim().toLowerCase();
+    let active = false;
+
+    if (label === 'learn') active = path.includes('/docs/') || path.includes('/guides/');
+    if (label === 'tools') active = path.includes('/tools/') || (isHome && hash === '#tools');
+    if (label === 'labs') active = isHome && hash === '#labs';
+    if (label === 'ai infrastructure') active = file === 'ai-infrastructure.html';
+    if (label === 'incident analyzer') active = file === 'incident-analyzer.html';
+    if (label === 'about') active = file === 'about.html';
+
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+updateActiveNavigation();
+window.addEventListener('hashchange', updateActiveNavigation);
 
 const terminalScript = [
   { className: 'terminal-prompt', text: '$ kubectl get pods -n production' },
