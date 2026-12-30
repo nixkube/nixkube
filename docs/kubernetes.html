@@ -36,7 +36,16 @@
       <a class="link-arrow" href="index.html#topics">← Browse by topic</a>
       <h1>Top 50 Kubernetes articles</h1>
       <p>Explore 50 practical Kubernetes articles, from first steps to advanced troubleshooting.</p>
-      <a class="button button-secondary" href="../learn/kubernetes-architecture.html">Visual Architecture →</a>
+      <div class="topic-resources">
+        <a href="../learn/kubernetes-architecture.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></svg>
+          <span>Visual Architecture</span>
+        </a>
+        <a href="../tools/kubectl-cheatsheet.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>
+          <span>Kubectl Cheat Sheet</span>
+        </a>
+      </div>
       <div class="library-controls" hidden>
         <label>Search articles<input type="search" id="articleQuery" placeholder="Search titles and descriptions" autocomplete="off"></label>
         <label>Difficulty<select id="articleLevel">
@@ -46,7 +55,6 @@
         <button type="button" class="button button-secondary" id="articleClear">Show all</button>
       </div>
       <p class="text-mono" id="articleCount" role="status">50 articles · 15 beginner · 20 intermediate · 15 expert</p>
-      <a class="link-arrow" href="../tools/kubectl-cheatsheet.html">Open the kubectl cheat sheet →</a>
       <section class="library-group" id="beginner" data-level="Beginner">
         <h2>Beginner</h2>
         <ol start="1">

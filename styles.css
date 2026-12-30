@@ -1545,3 +1545,44 @@ option { background: var(--panel-alt); color: var(--text); }
   .library-group li > a:not(.button) { grid-template-columns: auto minmax(0,1fr); gap: .65rem; padding: .95rem; }
   .library-group .badge { grid-column: 2; justify-self: start; }
 }
+
+/* Reference links shared by topic cards and article libraries. */
+.resource-card { display: flex; flex-direction: column; }
+.resource-card .topic-card-link { flex: 1; border-radius: 6px; }
+.topic-resources {
+  display: grid;
+  gap: .2rem;
+  border-top: 1px solid var(--line-strong);
+  margin-top: 1rem;
+  padding-top: .6rem;
+}
+.topic-resources a {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .35rem .45rem;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.topic-resources svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.topic-resources a::after { content: '→'; margin-left: auto; color: var(--cyan); }
+.topic-resources small { display: block; font-weight: 400; color: var(--muted-strong); }
+.topic-resources a:is(:hover,:focus-visible) { background: var(--highlight); color: var(--cyan); }
+.topic-resources a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.library .topic-resources { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .35rem 1.3rem; }
+@media (min-width: 656px) {
+  .resource-card .topic-resources { min-height: 6.5rem; align-content: start; }
+}
