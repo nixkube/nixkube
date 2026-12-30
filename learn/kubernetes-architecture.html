@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kubernetes Architecture Explorer | NixKube</title>
-    <meta name="description" content="Explore Kubernetes architecture through 14 interactive diagrams, from kubectl apply to traffic routing and recovery." />
+    <meta name="description" content="Explore Kubernetes architecture with 19 beginner chapters and 14 advanced scenes. Follow a three-replica NGINX Deployment from API request to application traffic." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,6 +34,50 @@
     </header>
 
     <main id="main-content">
+      <nav class="mode-switch container" aria-label="Architecture learning mode">
+        <a href="kubernetes-architecture.html" id="basic-mode">Architecture Fundamentals</a>
+        <a href="?mode=advanced" id="advanced-mode">Advanced Architecture</a>
+      </nav>
+      <div id="basic">
+        <div class="container basic-title">
+          <h1>Kubernetes Architecture Explorer</h1>
+          <a href="../docs/kubernetes.html" class="link-arrow">Kubernetes library ↗</a>
+        </div>
+        <div class="journey container">
+          <div class="stage">
+            <div class="console">
+              <div class="map-row">
+                <label for="chapter-menu" class="map-kicker" id="counter"></label>
+                <select id="chapter-menu" aria-label="Jump to chapter"></select>
+                <button id="enlarge" aria-label="Enlarge diagram" title="Enlarge diagram">⤢</button>
+                <button id="motion">Pause</button>
+              </div>
+              <progress id="progress" max="19" value="1" aria-label="Chapter progress"></progress>
+              <div class="flow-key" aria-label="Connection legend">
+                <span>Management</span><span>App traffic</span><span>DNS</span><span>Runtime</span><span>Recovery</span>
+              </div>
+              <div class="atlas">
+                <svg viewBox="0 0 720 544" id="cluster" role="img" aria-labelledby="scene-title scene-desc"></svg>
+              </div>
+              <div class="map-row controls">
+                <button id="back-step" aria-label="Previous chapter">←</button>
+                <span id="signal"></span>
+                <button id="next-step" aria-label="Next chapter">→</button>
+              </div>
+            </div>
+          </div>
+          <div class="chapters" id="lessons"></div>
+        </div>
+        <dialog id="magnified" aria-label="Enlarged architecture diagram">
+          <div class="map-row"><span>Scroll to inspect the diagram</span><button id="close-map">Close</button></div>
+          <div class="pan" tabindex="0" aria-label="Scrollable diagram"></div>
+        </dialog>
+        <div class="container finish">
+          <a class="button button-secondary" href="#fundamentals-1">Replay Fundamentals ↑</a>
+          <a class="button button-primary" href="?mode=advanced">Advanced Architecture →</a>
+        </div>
+      </div>
+      <template id="advanced-content">
       <section class="opening">
         <div class="container intro-grid">
           <div class="intro-copy">
@@ -219,9 +263,11 @@
         <a class="button button-secondary" href="#step-1">Replay from start ↑</a>
         <a class="button button-primary" href="../docs/index.html#kubernetes">Back to Kubernetes →</a>
       </div>
-    </main>
     <dialog id="overview" aria-label="Full Kubernetes architecture"></dialog>
-    <script defer src="architecture.js"></script>
+      </template>
+    </main>
+    <script src="architecture-art.js"></script>
+    <script src="explorer.js"></script>
     <footer class="site-footer">
       <div class="container footer-bottom text-mono">
         <span>© 2026 nixkube</span>
