@@ -117,6 +117,7 @@
     '/guides/linux-zombies.html',
     '/guides/github-actions-pipeline.html', '/guides/kubernetes-crashloopbackoff.html',
     '/guides/linux-file-permissions.html', '/tools/cron-builder.html',
+    '/cheatsheets/', '/cheatsheets/index.html', '/tools/rhel-cheatsheet.html',
     '/tools/kubectl-cheatsheet.html', '/tools/slo-calculator.html',
     '/tools/subnet-calculator.html', '/tools/yaml-validator.html'
   ]);

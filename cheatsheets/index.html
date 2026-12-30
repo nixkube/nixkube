@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Searchable, printable command references for Red Hat Enterprise Linux and Kubernetes." />
+    <title>Cheat Sheets | NixKube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../tools/cheatsheet.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home"><span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span></a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation"><a href="../docs/index.html">learn</a><a href="../index.html#tools" aria-current="page">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a></nav>
+        <a href="../index.html#tools" class="button button-secondary nav-cta text-mono">all tools</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="sheet directory">
+      <div class="sheet-title">
+        <img src="../assets/brand/logo.svg" alt="NixKube" width="38" height="38">
+        <h1>Cheat Sheets</h1>
+      </div>
+      <p>Search by task, copy a command or save the full reference as a PDF.</p>
+      <div class="reference-grid">
+        <a href="../tools/rhel-cheatsheet.html">
+          <span class="text-mono">linux / rhel 6–9</span>
+          <h2>Red Hat Enterprise Linux Cheat Sheet</h2>
+          <p>Choose a release to check service, storage, network and troubleshooting commands.</p>
+          <strong>Open RHEL reference →</strong>
+        </a>
+        <a href="../tools/kubectl-cheatsheet.html">
+          <span class="text-mono">kubernetes / cli</span>
+          <h2>Kubectl Cheat Sheet</h2>
+          <p>Inspect workloads, follow logs, check cluster health and manage rollouts.</p>
+          <strong>Open Kubectl reference →</strong>
+        </a>
+      </div>
+      <h2>Planned references</h2>
+      <p>Docker · Git · Helm · Terraform · Ansible · OpenShift · Networking · Prometheus · Python · Bash</p>
+    </main>
+    <footer class="site-footer"><div class="container footer-bottom text-mono"><span>© 2026 nixkube</span><span>built for people who read the logs first</span></div></footer>
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

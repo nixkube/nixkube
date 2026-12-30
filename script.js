@@ -27,6 +27,41 @@ if (themeToggle) {
   });
 }
 
+// Keep the original Tools anchor and add a separate keyboard-operable disclosure.
+const toolsLink = primaryNav?.querySelector('a[href$="#tools"]');
+if (toolsLink) {
+  const group = document.createElement('span');
+  group.className = 'nav-tools';
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.textContent = '⌄';
+  trigger.setAttribute('aria-label', 'More tools');
+  const directory = document.createElement('a');
+  directory.href = new URL('cheatsheets/index.html', toolsLink.href).href;
+  directory.id = 'cheatSheetsLink';
+  directory.textContent = 'cheat sheets';
+  trigger.setAttribute('aria-controls', directory.id);
+  const setOpen = open => {
+    directory.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+  };
+  setOpen(false);
+  toolsLink.replaceWith(group);
+  group.append(toolsLink, trigger, directory);
+  trigger.onclick = () => setOpen(directory.hidden);
+  group.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !directory.hidden) {
+      setOpen(false);
+      trigger.focus();
+    }
+  });
+  for (const type of ['click', 'focusin']) {
+    document.addEventListener(type, event => {
+      if (!group.contains(event.target) || event.target === toolsLink) setOpen(false);
+    });
+  }
+}
+
 if (navToggle && navLinks) {
   navToggle.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('is-open');
@@ -54,7 +89,7 @@ function updateActiveNavigation() {
     let active = false;
 
     if (label === 'learn') active = path.includes('/learn/') || path.includes('/docs/') || path.includes('/guides/');
-    if (label === 'tools') active = path.includes('/tools/') || (isHome && hash === '#tools');
+    if (label === 'tools') active = path.includes('/tools/') || path.includes('/cheatsheets/') || (isHome && hash === '#tools');
     if (label === 'labs') active = isHome && hash === '#labs';
     if (label === 'ai infrastructure') active = file === 'ai-infrastructure.html';
     if (label === 'incident analyzer') active = file === 'incident-analyzer.html';
