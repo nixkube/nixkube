@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Follow a volume mount to a persistent claim | NixKube</title>
+    <meta name="description" content="A workload stores files under /data. Determine whether that path is backed by a persistent claim, an ephemeral volume or the writable container layer." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="container field-layout" id="main-content">
+      <article class="field-guide">
+        <a class="link-arrow" href="../docs/kubernetes.html">← Kubernetes articles</a>
+        <div class="field-meta text-mono"><span>Kubernetes / 13 of 50</span><span class="badge beginner">Beginner</span></div>
+        <h1>Follow a volume mount to a persistent claim</h1>
+        <p>A workload stores files under /data. Determine whether that path is backed by a persistent claim, an ephemeral volume or the writable container layer.</p>
+        <h2>What to check</h2>
+        <p>Use kubectl with an authorized context. Substitute the actual namespace for NS and resource names for placeholders such as POD and APP.</p>
+        <pre tabindex="0" aria-label="Command examples"><code>kubectl get pod POD -n NS -o jsonpath=&#x27;{.spec.containers[*].volumeMounts}&#x27;
+kubectl get pod POD -n NS -o jsonpath=&#x27;{.spec.volumes}&#x27;
+kubectl get pvc -n NS</code></pre>
+        <h2>How to read the output</h2>
+        <p>Start with mountPath and follow the volume name to the pod volume definition. A persistentVolumeClaim references a claim in the same namespace. A Bound claim identifies a provisioned volume.</p>
+        <h2>Worked example</h2>
+        <p>An emptyDir generally survives container restarts within the same pod but disappears when that pod is removed. Data written outside any mounted path can disappear when a container is recreated.</p>
+        <h2>Follow-up</h2>
+        <p>Trace the exact path the application uses, including subdirectories. Verify backup and recovery expectations separately because a persistent volume does not automatically provide a backup.</p>
+        <p><a href="https://kubernetes.io/docs/reference/kubectl/">kubectl reference</a></p>
+      </article>
+      <aside>
+          <nav class="reading-nav" aria-label="Kubernetes articles">
+            <a href="../docs/kubernetes.html">All 50 Kubernetes articles</a>
+            <a href="kubernetes-probes.html"><span>Previous</span>Distinguish readiness, liveness and startup probes</a>
+            <a href="kubernetes-jobs.html"><span>Next</span>Read Job completion and failure status</a>
+          </nav>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

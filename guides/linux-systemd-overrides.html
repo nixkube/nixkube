@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find the effective settings of a systemd unit | NixKube</title>
+    <meta name="description" content="The packaged unit file lists one restart policy but the running service behaves differently. Systemd combines the base unit with drop-ins, and its loaded configuration may lag behind files on disk." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="container field-layout" id="main-content">
+      <article class="field-guide">
+        <a class="link-arrow" href="../docs/linux.html">← Linux articles</a>
+        <div class="field-meta text-mono"><span>Linux / 22 of 50</span><span class="badge intermediate">Intermediate</span></div>
+        <h1>Find the effective settings of a systemd unit</h1>
+        <p>The packaged unit file lists one restart policy but the running service behaves differently. Systemd combines the base unit with drop-ins, and its loaded configuration may lag behind files on disk.</p>
+        <h2>What to check</h2>
+        <p>Use a Linux shell with the listed utilities installed. Replace uppercase names such as PID and GROUP with values from your system.</p>
+        <pre tabindex="0" aria-label="Command examples"><code>systemctl show systemd-journald.service -p FragmentPath -p DropInPaths
+systemctl show systemd-journald.service -p Restart -p RestartUSec
+systemctl cat systemd-journald.service</code></pre>
+        <h2>How to read the output</h2>
+        <p>The first query identifies configuration sources. The second reads properties known to the manager. The final command shows file contents in load order. Review unit files privately because they may include sensitive settings.</p>
+        <h2>Worked example</h2>
+        <p>A later drop-in can override a scalar setting. Some list settings accumulate instead, so reading the last matching line alone can give the wrong answer.</p>
+        <h2>Follow-up</h2>
+        <p>Compare manager properties and files with the deployment record. If they disagree, establish whether a reload and service restart are authorized and needed for that specific setting.</p>
+        <p><a href="https://man7.org/linux/man-pages/">Linux manual pages</a></p>
+      </article>
+      <aside>
+          <nav class="reading-nav" aria-label="Linux articles">
+            <a href="../docs/linux.html">All 50 Linux articles</a>
+            <a href="linux-listening-ports.html"><span>Previous</span>Find a listener that clients cannot reach</a>
+            <a href="linux-timers.html"><span>Next</span>Investigate a missed systemd timer</a>
+          </nav>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

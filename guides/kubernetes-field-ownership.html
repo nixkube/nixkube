@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Read server-side apply ownership conflicts | NixKube</title>
+    <meta name="description" content="A declarative deployment tool refuses to change a field that another controller manages. Server-side apply records ownership so incompatible changes can be surfaced instead of silently overwriting another writer." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="container field-layout" id="main-content">
+      <article class="field-guide">
+        <a class="link-arrow" href="../docs/kubernetes.html">← Kubernetes articles</a>
+        <div class="field-meta text-mono"><span>Kubernetes / 42 of 50</span><span class="badge expert">Expert</span></div>
+        <h1>Read server-side apply ownership conflicts</h1>
+        <p>A declarative deployment tool refuses to change a field that another controller manages. Server-side apply records ownership so incompatible changes can be surfaced instead of silently overwriting another writer.</p>
+        <h2>What to check</h2>
+        <p>Use kubectl with an authorized context. Substitute the actual namespace for NS and resource names for placeholders such as POD and APP.</p>
+        <pre tabindex="0" aria-label="Command examples"><code>kubectl get deployment APP -n NS --show-managed-fields -o yaml
+kubectl get deployment APP -n NS -o jsonpath=&#x27;{.metadata.managedFields[*].manager}&#x27;</code></pre>
+        <h2>How to read the output</h2>
+        <p>Inspect the conflict path and the relevant fieldsV1 subtree. Manager names describe clients or workflows and are not authenticated user identities. Entries can represent Apply or Update operations.</p>
+        <h2>Worked example</h2>
+        <p>If an autoscaler manages replicas while a delivery pipeline continually declares a fixed replica count, forcing ownership can create repeated scaling reversals. First decide which system should own the field.</p>
+        <h2>Follow-up</h2>
+        <p>Review the intended manifest privately because workload YAML can contain sensitive literal values. Coordinate an ownership handoff in staging and observe several reconciliation cycles for drift.</p>
+        <p><a href="https://kubernetes.io/docs/reference/kubectl/">kubectl reference</a></p>
+      </article>
+      <aside>
+          <nav class="reading-nav" aria-label="Kubernetes articles">
+            <a href="../docs/kubernetes.html">All 50 Kubernetes articles</a>
+            <a href="kubernetes-admission.html"><span>Previous</span>Diagnose a failing admission webhook</a>
+            <a href="kubernetes-custom-resources.html"><span>Next</span>Diagnose a custom resource that never reconciles</a>
+          </nav>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

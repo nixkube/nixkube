@@ -3,6 +3,11 @@
   <head>
     <meta name="referrer" content="no-referrer" />
     <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Docs | NixKube</title>
     <meta name="description" content="NixKube documentation library for Linux, Kubernetes, DevOps, and SRE." />
@@ -35,15 +40,97 @@
     </header>
 
     <main>
-      <section class="hero" style="padding-bottom: 2rem;">
+      <section class="section" id="topics">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker text-mono">library</span>
+              <h1>Browse by topic</h1>
+            </div>
+          </div>
+          <section class="topic-group">
+            <h2>Operating systems and orchestration</h2>
+            <div class="topic-grid">
+              <a class="topic-card topic-card-link" href="linux.html">
+                <div class="topic-icon text-mono">$_</div>
+                <span class="label text-mono">linux notes</span>
+                <h3>Linux</h3>
+                <p>From the shell and file permissions to cgroups, storage and performance.</p>
+                <span class="read-more text-mono">50 articles →</span>
+              </a>
+              <a class="topic-card topic-card-link" href="kubernetes.html">
+                <div class="topic-icon text-mono">⎈</div>
+                <span class="label text-mono">k8s notes</span>
+                <h3>Kubernetes</h3>
+                <p>From your first pod to scheduling, controller failures and safe recovery.</p>
+                <span class="read-more text-mono">50 articles →</span>
+              </a>
+            </div>
+          </section>
+          <section class="topic-group">
+            <h2>Delivery, reliability and security</h2>
+            <div class="topic-grid">
+              <a class="topic-card topic-card-link" href="#devops">
+                <div class="topic-icon text-mono">∞</div>
+                <span class="label text-mono">devops notes</span>
+                <h3>DevOps</h3>
+                <p>Build a GitHub Actions pipeline and validate its YAML.</p>
+                <span class="read-more text-mono">1 article · 1 tool →</span>
+              </a>
+              <a class="topic-card topic-card-link" href="#sre">
+                <div class="topic-icon text-mono">◎</div>
+                <span class="label text-mono">sre notes</span>
+                <h3>SRE</h3>
+                <p>Calculate error budgets and investigate incidents.</p>
+                <span class="read-more text-mono">2 tools →</span>
+              </a>
+              <article class="topic-card" id="cybersecurity">
+                <div class="topic-icon text-mono">⌁</div>
+                <span class="label text-mono">security notes</span>
+                <h3>Cybersecurity</h3>
+                <p>Infrastructure security fundamentals, threat modeling, and platform defense.</p>
+                <span class="status-badge planned text-mono">planned learning path</span>
+              </article>
+            </div>
+          </section>
+          <section class="topic-list" id="linux" tabindex="-1" aria-labelledby="linux-heading">
+            <h2 id="linux-heading">Linux</h2>
+            <p><a href="linux.html">Browse all 50 Linux articles by difficulty →</a></p>
+            <a class="link-arrow" href="#topics">← All topics</a>
+          </section>
+          <section class="topic-list" id="kubernetes" tabindex="-1" aria-labelledby="kubernetes-heading">
+            <h2 id="kubernetes-heading">Kubernetes</h2>
+            <p><a href="kubernetes.html">Browse all 50 Kubernetes articles by difficulty →</a></p>
+            <a class="link-arrow" href="#topics">← All topics</a>
+          </section>
+          <section class="topic-list" id="devops" tabindex="-1" aria-labelledby="devops-heading">
+            <h2 id="devops-heading">DevOps</h2>
+            <ul>
+                <li><span class="text-mono">article</span> <a href="../guides/github-actions-pipeline.html">Your First GitHub Actions Pipeline</a></li>
+                <li><span class="text-mono">tool</span> <a href="../tools/yaml-validator.html">YAML Validator</a></li>
+            </ul>
+            <a class="link-arrow" href="#topics">← All topics</a>
+          </section>
+          <section class="topic-list" id="sre" tabindex="-1" aria-labelledby="sre-heading">
+            <h2 id="sre-heading">SRE</h2>
+            <ul>
+                <li><span class="text-mono">tool</span> <a href="../tools/slo-calculator.html">SLO and Error Budget Calculator</a></li>
+                <li><span class="text-mono">local tool</span> <a href="../incident-analyzer.html">Incident Analyzer</a></li>
+            </ul>
+            <a class="link-arrow" href="#topics">← All topics</a>
+          </section>
+        </div>
+      </section>
+
+      <section class="hero" style="padding: 0 0 2rem;">
         <div class="container">
           <span class="eyebrow text-mono">docs</span>
-          <h1>Field notes for the systems that keep working.</h1>
+          <h2>Field notes for the systems that keep working.</h2>
           <p>Operational guides, reference notes, and the kind of breakdowns you wish you had before the incident reached your pager.</p>
         </div>
       </section>
 
-      <section class="section" style="padding-top: 1rem;">
+      <section class="section" id="guides" style="padding-top: 1rem;">
         <div class="container">
           <div class="guide-grid">
             <a class="guide-card guide-card-link" href="../guides/linux-file-permissions.html">
@@ -96,54 +183,6 @@
           </div>
         </div>
       </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker text-mono">library</span>
-              <h2>Browse by topic</h2>
-            </div>
-          </div>
-          <div class="topic-grid">
-            <a class="topic-card topic-card-link" id="linux" href="../guides/linux-file-permissions.html">
-              <div class="topic-icon text-mono">$_</div>
-              <span class="label text-mono">linux notes</span>
-              <h3>Linux</h3>
-              <p>systemd, networking, permissions, package issues, and shell reliability.</p>
-              <span class="read-more text-mono">12 articles</span>
-            </a>
-            <a class="topic-card topic-card-link" id="kubernetes" href="../guides/kubernetes-crashloopbackoff.html">
-              <div class="topic-icon text-mono">⎈</div>
-              <span class="label text-mono">k8s notes</span>
-              <h3>Kubernetes</h3>
-              <p>workloads, ingress, storage, debugging, and cluster operations.</p>
-              <span class="read-more text-mono">15 articles</span>
-            </a>
-            <a class="topic-card topic-card-link" id="devops" href="../guides/github-actions-pipeline.html">
-              <div class="topic-icon text-mono">∞</div>
-              <span class="label text-mono">devops notes</span>
-              <h3>DevOps</h3>
-              <p>CI/CD, delivery pipelines, automation, and release flow architecture.</p>
-              <span class="read-more text-mono">9 articles</span>
-            </a>
-            <a class="topic-card topic-card-link" id="sre" href="../tools/slo-calculator.html">
-              <div class="topic-icon text-mono">◎</div>
-              <span class="label text-mono">sre notes</span>
-              <h3>SRE</h3>
-              <p>SLIs, SLOs, alert quality, and incident management playbooks.</p>
-              <span class="read-more text-mono">7 articles</span>
-            </a>
-            <article class="topic-card" id="cybersecurity">
-              <div class="topic-icon text-mono">⌁</div>
-              <span class="label text-mono">security notes</span>
-              <h3>Cybersecurity</h3>
-              <p>Infrastructure security fundamentals, threat modeling, and platform defense.</p>
-              <span class="status-badge planned text-mono">planned learning path</span>
-            </article>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -159,17 +198,17 @@
             <div class="footer-col">
               <h4 class="text-mono">topics</h4>
               <ul>
-                <li><a href="../index.html#domains">Linux</a></li>
-                <li><a href="../index.html#domains">Kubernetes</a></li>
-                <li><a href="../index.html#domains">DevOps</a></li>
-                <li><a href="../index.html#domains">SRE</a></li>
+                <li><a href="linux.html">Linux</a></li>
+                <li><a href="kubernetes.html">Kubernetes</a></li>
+                <li><a href="#devops">DevOps</a></li>
+                <li><a href="#sre">SRE</a></li>
               </ul>
             </div>
             <div class="footer-col">
               <h4 class="text-mono">links</h4>
               <ul>
-                <li><a href="../tools/kubectl-cheatsheet.html">Tools</a></li>
-                <li><a href="../guides/linux-file-permissions.html">Guides</a></li>
+                <li><a href="../index.html#tools">Tools</a></li>
+                <li><a href="#guides">Guides</a></li>
                 <li><a href="../index.html#labs">Labs</a></li>
               </ul>
             </div>

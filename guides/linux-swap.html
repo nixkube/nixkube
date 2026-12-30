@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Distinguish old swap usage from active thrashing | NixKube</title>
+    <meta name="description" content="Swap remains half full after a busy overnight job. Allocated swap can persist long after memory pressure has passed, particularly for pages that the application rarely touches." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="container field-layout" id="main-content">
+      <article class="field-guide">
+        <a class="link-arrow" href="../docs/linux.html">← Linux articles</a>
+        <div class="field-meta text-mono"><span>Linux / 35 of 50</span><span class="badge intermediate">Intermediate</span></div>
+        <h1>Distinguish old swap usage from active thrashing</h1>
+        <p>Swap remains half full after a busy overnight job. Allocated swap can persist long after memory pressure has passed, particularly for pages that the application rarely touches.</p>
+        <h2>What to check</h2>
+        <p>Use a Linux shell with the listed utilities installed. Replace uppercase names such as PID and GROUP with values from your system.</p>
+        <pre tabindex="0" aria-label="Command examples"><code>swapon --show
+vmstat 1 10
+cat /proc/pressure/memory</code></pre>
+        <h2>How to read the output</h2>
+        <p>Observe the interval swap-in and swap-out columns and compare them with memory stall time. Pressure files require kernel support. The amount of swap in use describes a stock while interval rates describe current activity.</p>
+        <h2>Worked example</h2>
+        <p>Stable swap allocation with negligible I/O and low pressure suggests old cold pages. Repeated reads and writes accompanied by growing full stalls and latency make working-set pressure more plausible.</p>
+        <h2>Follow-up</h2>
+        <p>Capture data across a complete workload cycle. Identify the processes or control groups responsible for growth and compare demand with their memory budgets before changing swap policy.</p>
+        <p><a href="https://man7.org/linux/man-pages/">Linux manual pages</a></p>
+      </article>
+      <aside>
+          <nav class="reading-nav" aria-label="Linux articles">
+            <a href="../docs/linux.html">All 50 Linux articles</a>
+            <a href="linux-socket-states.html"><span>Previous</span>Interpret accumulating TCP socket states</a>
+            <a href="linux-pressure-stalls.html"><span>Next</span>Measure contention with Linux pressure stall information</a>
+          </nav>
+      </aside>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

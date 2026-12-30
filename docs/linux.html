@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top 50 Linux articles | NixKube</title>
+    <meta name="description" content="Explore 50 practical Linux articles, from first steps to advanced troubleshooting." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main class="container library" id="main-content">
+      <a class="link-arrow" href="index.html#topics">← Browse by topic</a>
+      <h1>Top 50 Linux articles</h1>
+      <p>Explore 50 practical Linux articles, from first steps to advanced troubleshooting.</p>
+      <div class="library-controls" hidden>
+        <label>Search articles<input type="search" id="articleQuery" placeholder="Search titles and descriptions" autocomplete="off"></label>
+        <label>Difficulty<select id="articleLevel">
+          <option value="">All levels</option>
+          <option>Beginner</option><option>Intermediate</option><option>Expert</option>
+        </select></label>
+        <button type="button" class="button button-secondary" id="articleClear">Show all</button>
+      </div>
+      <p class="text-mono" id="articleCount" role="status">50 articles · 15 beginner · 20 intermediate · 15 expert</p>
+      <section class="library-group" id="beginner" data-level="Beginner">
+        <h2>Beginner</h2>
+        <ol start="1">
+          <li><a href="../guides/linux-file-permissions.html">
+            <span class="library-number text-mono">01</span>
+            <span><strong>Linux File Permissions, Properly Explained</strong><span class="library-summary">Understand mode bits, ownership, umask and ACLs.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-paths.html">
+            <span class="library-number text-mono">02</span>
+            <span><strong>Navigate Linux paths without losing your place</strong><span class="library-summary">A script can open a file in your terminal but fails when a scheduler starts it. Relative paths begin at the working directory of the process. The location of the script itself does not set that directory.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-list-files.html">
+            <span class="library-number text-mono">03</span>
+            <span><strong>Read a directory listing like an operator</strong><span class="library-summary">A deployment appears to be missing its configuration. Before copying anything, establish whether the directory contains hidden entries or symbolic links and whether you are looking at the intended target.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-read-files.html">
+            <span class="library-number text-mono">04</span>
+            <span><strong>Inspect large text files with less, head and tail</strong><span class="library-summary">Opening a multi-gigabyte text file in an editor can consume memory and make the terminal unresponsive. Start with a bounded sample to identify the format and the time range.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-find-files.html">
+            <span class="library-number text-mono">05</span>
+            <span><strong>Find files by name, type and age</strong><span class="library-summary">You know an application writes configuration somewhere below a directory but do not know the filename. Limit the search to the smallest relevant tree to reduce disk activity and unrelated results.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-grep.html">
+            <span class="library-number text-mono">06</span>
+            <span><strong>Search logs with grep and keep the surrounding evidence</strong><span class="library-summary">A failure line often describes only the final symptom. Adjacent lines may identify the request, dependency or earlier exception that explains it. Practice with a short synthetic event stream.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-pipes.html">
+            <span class="library-number text-mono">07</span>
+            <span><strong>Build a pipeline that counts repeated events</strong><span class="library-summary">Suppose a status display lists one HTTP result per line. You want a count per status rather than a page of repeated numbers. A pipeline lets you inspect each transformation individually.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-identity.html">
+            <span class="library-number text-mono">08</span>
+            <span><strong>Check users, groups and effective access</strong><span class="library-summary">A user was added to a group but an existing shell still cannot read a shared file. Group membership is part of a running process’s credentials and can differ from the current account database.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-processes.html">
+            <span class="library-number text-mono">09</span>
+            <span><strong>Identify a process and its parent with ps</strong><span class="library-summary">Several processes share the same program name. Before attributing a spike to one of them, establish which instance belongs to the affected workload and when it started.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-disk-space.html">
+            <span class="library-number text-mono">10</span>
+            <span><strong>Check disk capacity and inode availability</strong><span class="library-summary">An application reports no space left even though the server has plenty of free storage overall. Linux allocates space on the filesystem that contains the specific path being written.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-memory-basics.html">
+            <span class="library-number text-mono">11</span>
+            <span><strong>Read free and distinguish cache from memory pressure</strong><span class="library-summary">A dashboard shows almost no free RAM. Linux uses otherwise idle memory for caches, so a low free column can be perfectly normal on a healthy file server.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-services.html">
+            <span class="library-number text-mono">12</span>
+            <span><strong>Check a systemd service without restarting it</strong><span class="library-summary">A browser reports an unavailable application. On a systemd host, first establish whether the unit is loaded, whether it is active and what happened during its latest start.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-journal.html">
+            <span class="library-number text-mono">13</span>
+            <span><strong>Build a timeline with journalctl</strong><span class="library-summary">A machine rebooted during an incident. A search of the current boot alone misses the shutdown sequence and may lead you to blame a harmless startup warning.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-network-basics.html">
+            <span class="library-number text-mono">14</span>
+            <span><strong>Map interfaces, addresses and default routes</strong><span class="library-summary">A host has several network interfaces. The address you expect clients to use may differ from the source address the kernel chooses for outbound traffic.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/linux-packages.html">
+            <span class="library-number text-mono">15</span>
+            <span><strong>Identify the package that owns an executable</strong><span class="library-summary">A command behaves differently across two machines. Determine the executable actually selected by the shell before comparing package versions or considering an upgrade.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+        </ol>
+      </section>
+      <section class="library-group" id="intermediate" data-level="Intermediate">
+        <h2>Intermediate</h2>
+        <ol start="16">
+          <li><a href="../guides/linux-cpu-saturation.html">
+            <span class="library-number text-mono">16</span>
+            <span><strong>Diagnose high CPU and long run queues</strong><span class="library-summary">A four-core server reports load average 12. Determine whether threads are competing for CPU or stuck waiting for resources before increasing capacity.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-memory-growth.html">
+            <span class="library-number text-mono">17</span>
+            <span><strong>Separate a process leak from shared memory growth</strong><span class="library-summary">A worker’s resident set grows throughout the day. Summing resident sets across all workers double-counts shared libraries and shared mappings, which can exaggerate the apparent footprint.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-deleted-files.html">
+            <span class="library-number text-mono">18</span>
+            <span><strong>Explain why df and du disagree</strong><span class="library-summary">A large log was removed yet the filesystem is still full. A running writer can keep the underlying file alive after its last directory entry disappears.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-disk-latency.html">
+            <span class="library-number text-mono">19</span>
+            <span><strong>Read iostat during a storage slowdown</strong><span class="library-summary">An API slows down while CPU usage remains modest. Find out whether its backing device is accumulating requests faster than it completes them.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-dns-resolution.html">
+            <span class="library-number text-mono">20</span>
+            <span><strong>Trace a Linux hostname lookup through NSS</strong><span class="library-summary">A hostname works with a DNS utility but fails in an application. Linux programs that use the system resolver can consult several sources in an order defined by the hosts database configuration.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-listening-ports.html">
+            <span class="library-number text-mono">21</span>
+            <span><strong>Find a listener that clients cannot reach</strong><span class="library-summary">A service claims it started on port 8080, yet remote requests fail immediately. Inspect its socket address and protocol before treating the failure as a routing problem.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-systemd-overrides.html">
+            <span class="library-number text-mono">22</span>
+            <span><strong>Find the effective settings of a systemd unit</strong><span class="library-summary">The packaged unit file lists one restart policy but the running service behaves differently. Systemd combines the base unit with drop-ins, and its loaded configuration may lag behind files on disk.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-timers.html">
+            <span class="library-number text-mono">23</span>
+            <span><strong>Investigate a missed systemd timer</strong><span class="library-summary">A scheduled report did not arrive. Separate the timer’s decision to activate a unit from the service’s ability to finish its work.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-cron.html">
+            <span class="library-number text-mono">24</span>
+            <span><strong>Debug cron jobs that work in a terminal</strong><span class="library-summary">A nightly script works when run interactively but silently fails in cron. The scheduler starts it under a specific account with a smaller environment and potentially a different shell.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-archives.html">
+            <span class="library-number text-mono">25</span>
+            <span><strong>Inspect a tar archive before restoring a backup</strong><span class="library-summary">A backup is useful only if its layout, permissions and expected files match the restore plan. Listing the archive first avoids writing over an active application tree.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-mounts.html">
+            <span class="library-number text-mono">26</span>
+            <span><strong>Trace a path through bind mounts and filesystems</strong><span class="library-summary">A service writes successfully but operators cannot see its output from the host. The same path string can resolve to a different mount inside a private namespace.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-lvm.html">
+            <span class="library-number text-mono">27</span>
+            <span><strong>Map an LVM volume from disk to filesystem</strong><span class="library-summary">A virtual disk was expanded but the application still sees the old capacity. Linux storage may involve a partition, physical volume, volume group, logical volume and filesystem.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-file-limits.html">
+            <span class="library-number text-mono">28</span>
+            <span><strong>Diagnose too many open files</strong><span class="library-summary">A busy service rejects new connections but the host has ample memory. Determine whether the process has exhausted its descriptor allowance or the host is under system-wide file pressure.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-time-sync.html">
+            <span class="library-number text-mono">29</span>
+            <span><strong>Investigate time drift between Linux hosts</strong><span class="library-summary">Two services appear to process a request in reverse order. Check the time source and timestamp formatting on both machines before inferring an impossible event sequence.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-shell-errors.html">
+            <span class="library-number text-mono">30</span>
+            <span><strong>Catch a failed command hidden in a Bash pipeline</strong><span class="library-summary">A nightly export reports success even if its first stage fails. By default Bash uses the final command’s exit status as the pipeline status.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-log-rotation.html">
+            <span class="library-number text-mono">31</span>
+            <span><strong>Diagnose a log that stopped updating after rotation</strong><span class="library-summary">A service remains healthy but its current log file is empty. A writer can continue using the inode it opened before a rename, even after a replacement file appears at the original path.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-package-history.html">
+            <span class="library-number text-mono">32</span>
+            <span><strong>Correlate package changes with an incident</strong><span class="library-summary">A regression started after a maintenance window. Establish what actually changed and whether the affected process started before or after the update.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-boot-time.html">
+            <span class="library-number text-mono">33</span>
+            <span><strong>Find the critical path of a slow Linux boot</strong><span class="library-summary">A machine takes two minutes to become usable. Services start concurrently, so adding every duration in the boot report substantially overestimates the real startup delay.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-socket-states.html">
+            <span class="library-number text-mono">34</span>
+            <span><strong>Interpret accumulating TCP socket states</strong><span class="library-summary">A service shows thousands of sockets after a client traffic spike. Different TCP states point to different owners and cleanup mechanisms, so start by separating them.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/linux-swap.html">
+            <span class="library-number text-mono">35</span>
+            <span><strong>Distinguish old swap usage from active thrashing</strong><span class="library-summary">Swap remains half full after a busy overnight job. Allocated swap can persist long after memory pressure has passed, particularly for pages that the application rarely touches.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+        </ol>
+      </section>
+      <section class="library-group" id="expert" data-level="Expert">
+        <h2>Expert</h2>
+        <ol start="36">
+          <li><a href="../guides/linux-pressure-stalls.html">
+            <span class="library-number text-mono">36</span>
+            <span><strong>Measure contention with Linux pressure stall information</strong><span class="library-summary">Two servers have similar utilization but very different tail latency. Pressure stall information measures the time tasks are delayed by CPU, memory or I/O contention.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-cpu-quota.html">
+            <span class="library-number text-mono">37</span>
+            <span><strong>Detect cgroup v2 CPU throttling</strong><span class="library-summary">A container is slow despite idle host cores. A CPU quota can stop runnable work once the group consumes its budget within a scheduling period.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-memory-events.html">
+            <span class="library-number text-mono">38</span>
+            <span><strong>Distinguish cgroup OOM kills from host exhaustion</strong><span class="library-summary">A process disappeared while host memory graphs looked healthy. Under cgroup v2 a workload can run out of memory within its own hierarchy long before the machine exhausts RAM.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-numa.html">
+            <span class="library-number text-mono">39</span>
+            <span><strong>Diagnose poor NUMA locality</strong><span class="library-summary">A database slows after moving to a multi-socket server. Memory access can cost more when worker threads run on a different NUMA node from the pages they use most often.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-io-limits.html">
+            <span class="library-number text-mono">40</span>
+            <span><strong>Find a hidden cgroup I/O limit</strong><span class="library-summary">A batch job reads at a constant rate even when the disk is idle. A bandwidth or IOPS limit on a cgroup can impose a ceiling independently of device capacity.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-scheduler-delay.html">
+            <span class="library-number text-mono">41</span>
+            <span><strong>Measure scheduler delay for a single Linux thread</strong><span class="library-summary">A service has one latency-sensitive event loop among many workers. Host CPU averages can hide a thread that spends substantial time ready to run but waiting for a CPU.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-tcp-retransmits.html">
+            <span class="library-number text-mono">42</span>
+            <span><strong>Separate TCP retransmissions from application delay</strong><span class="library-summary">A client times out intermittently while the server reports short processing times. TCP can hide packet loss from the application by retransmitting bytes, increasing elapsed time without increasing handler duration.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-listen-backlog.html">
+            <span class="library-number text-mono">43</span>
+            <span><strong>Identify TCP accept queue pressure</strong><span class="library-summary">During bursts, new clients fail while established connections remain healthy. A listening socket queues completed connections until the application accepts them. This queue is distinct from incomplete TCP handshakes.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-policy-routing.html">
+            <span class="library-number text-mono">44</span>
+            <span><strong>Explain unexpected routes with policy routing rules</strong><span class="library-summary">A dual-homed server sends replies through a different interface than expected. Checking only the main routing table can miss rules that select tables by source, mark or incoming interface.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-namespaces.html">
+            <span class="library-number text-mono">45</span>
+            <span><strong>Compare host and container network namespaces</strong><span class="library-summary">A host listener exists but a container cannot connect to localhost. Loopback, sockets and routing tables belong to a network namespace, which may be shared by several processes.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-writeback.html">
+            <span class="library-number text-mono">46</span>
+            <span><strong>Trace latency spikes during dirty page writeback</strong><span class="library-summary">A workload performs many fast buffered writes followed by periodic stalls. The kernel can initially accept writes into memory and later slow writers when dirty pages accumulate faster than storage drains them.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-mount-propagation.html">
+            <span class="library-number text-mono">47</span>
+            <span><strong>Trace missing mounts across namespaces</strong><span class="library-summary">A newly mounted filesystem is visible to a host process but absent from a container that already shares its parent directory. Mount propagation controls whether later mount events cross that boundary.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-zombies.html">
+            <span class="library-number text-mono">48</span>
+            <span><strong>Diagnose zombie accumulation and PID limits</strong><span class="library-summary">A worker pool stops creating processes while CPU and memory remain available. A terminated child can retain a process table entry until its parent collects the exit status.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-systemd-dependencies.html">
+            <span class="library-number text-mono">49</span>
+            <span><strong>Explain a systemd dependency that starts too early</strong><span class="library-summary">An application starts before a supporting service is usable even though its unit lists that service as a dependency. Activation requirements and ordering constraints are separate parts of the dependency graph.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/linux-memory-maps.html">
+            <span class="library-number text-mono">50</span>
+            <span><strong>Find the mappings behind unexpected resident memory</strong><span class="library-summary">A process reports a modest managed heap while its resident set keeps increasing. Native allocations, mapped files and shared regions can sit outside the runtime’s heap accounting.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+        </ol>
+      </section>
+    </main>
+    <script defer src="library.js"></script>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>
