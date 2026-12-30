@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta name="referrer" content="no-referrer" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SLO / Error Budget Calculator | NixKube</title>
@@ -15,7 +16,7 @@
       <div class="container nav">
         <a href="../index.html" class="brand" aria-label="NixKube home"><span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span></a>
         <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
-          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../about.html">about</a>
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
         </nav>
         <a href="./subnet-calculator.html" class="button button-secondary nav-cta text-mono">next tool</a>
         <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle theme">theme: dark</button>
@@ -89,7 +90,12 @@
     </main>
 
     <footer class="site-footer"><div class="container footer-bottom text-mono"><span>© 2026 nixkube</span><span>built for people who read the logs first</span></div></footer>
-    <script src="../script.js"></script>
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
     <script>
       const sloForm = document.getElementById('sloForm');
       const sloPeriod = document.getElementById('sloPeriod');
@@ -115,7 +121,7 @@
         return parts.join(' ');
       }
 
-      function calculateSlo() {
+      function calculateSlo(userAction = false) {
         const target = Number(document.getElementById('sloTarget').value);
         const days = sloPeriod.value === 'custom' ? Number(customPeriod.value) : Number(sloPeriod.value);
         const observed = Number(document.getElementById('observedDowntime').value);
@@ -137,19 +143,20 @@
           ? `The observed downtime exceeds the budget by ${formatDuration(observed - allowed)}.`
           : `Your service can spend ${formatDuration(remaining)} more downtime in this period.`;
         sloResult.classList.remove('error');
+        if (userAction) window.nixkubeAnalytics?.track('slo_calculated');
       }
 
       sloPeriod.addEventListener('change', () => {
         customPeriodField.hidden = sloPeriod.value !== 'custom';
-        calculateSlo();
+        calculateSlo(true);
       });
-      sloForm.addEventListener('submit', (event) => { event.preventDefault(); calculateSlo(); });
+      sloForm.addEventListener('submit', (event) => { event.preventDefault(); calculateSlo(true); });
       document.getElementById('sloExample').addEventListener('click', () => {
         document.getElementById('sloTarget').value = '99.95';
         sloPeriod.value = '30';
         customPeriodField.hidden = true;
         document.getElementById('observedDowntime').value = '18';
-        calculateSlo();
+        calculateSlo(true);
       });
       calculateSlo();
     </script>

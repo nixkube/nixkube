@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta name="referrer" content="no-referrer" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Docs | NixKube</title>
@@ -22,7 +23,7 @@
           <a href="../index.html#tools">tools</a>
           <a href="../index.html#labs">labs</a>
           <a href="../ai-infrastructure.html">ai infrastructure</a>
-          <a href="../about.html">about</a>
+          <a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
         </nav>
 
         <a href="../index.html#tools" class="button button-secondary nav-cta text-mono">open tools</a>
@@ -45,41 +46,41 @@
       <section class="section" style="padding-top: 1rem;">
         <div class="container">
           <div class="guide-grid">
-            <article class="guide-card">
+            <a class="guide-card guide-card-link" href="../guides/linux-file-permissions.html">
               <div class="guide-card-header">
                 <span>linux</span>
                 <span class="badge beginner">beginner</span>
               </div>
               <div class="guide-card-body">
-                <h3><a href="../guides/linux-file-permissions.html">Linux File Permissions, Properly Explained</a></h3>
+                <h3>Linux File Permissions, Properly Explained</h3>
                 <p>Understand mode bits, ownership, umask, and ACLs without the confusion that comes from reading the man page too late.</p>
                 <div class="guide-meta text-mono"><span>6 min</span><span>read</span></div>
               </div>
-            </article>
+            </a>
 
-            <article class="guide-card">
+            <a class="guide-card guide-card-link" href="../guides/kubernetes-crashloopbackoff.html">
               <div class="guide-card-header">
                 <span>kubernetes</span>
                 <span class="badge intermediate">intermediate</span>
               </div>
               <div class="guide-card-body">
-                <h3><a href="../guides/kubernetes-crashloopbackoff.html">Debugging CrashLoopBackOff in Kubernetes</a></h3>
+                <h3>Debugging CrashLoopBackOff in Kubernetes</h3>
                 <p>Learn how to validate pod restarts, container exit codes, readiness probes, and the logs that actually reveal the root cause.</p>
                 <div class="guide-meta text-mono"><span>8 min</span><span>read</span></div>
               </div>
-            </article>
+            </a>
 
-            <article class="guide-card">
+            <a class="guide-card guide-card-link" href="../guides/github-actions-pipeline.html">
               <div class="guide-card-header">
                 <span>devops</span>
                 <span class="badge beginner">beginner</span>
               </div>
               <div class="guide-card-body">
-                <h3><a href="../guides/github-actions-pipeline.html">Your First GitHub Actions Pipeline</a></h3>
+                <h3>Your First GitHub Actions Pipeline</h3>
                 <p>Turn a commit-triggered workflow into a reliable CI/CD process with tests, linting, and deployment guards.</p>
                 <div class="guide-meta text-mono"><span>10 min</span><span>read</span></div>
               </div>
-            </article>
+            </a>
           </div>
         </div>
       </section>
@@ -93,34 +94,34 @@
             </div>
           </div>
           <div class="topic-grid">
-            <article class="topic-card" id="linux">
+            <a class="topic-card topic-card-link" id="linux" href="../guides/linux-file-permissions.html">
               <div class="topic-icon text-mono">$_</div>
               <span class="label text-mono">linux notes</span>
               <h3>Linux</h3>
               <p>systemd, networking, permissions, package issues, and shell reliability.</p>
               <span class="read-more text-mono">12 articles</span>
-            </article>
-            <article class="topic-card" id="kubernetes">
+            </a>
+            <a class="topic-card topic-card-link" id="kubernetes" href="../guides/kubernetes-crashloopbackoff.html">
               <div class="topic-icon text-mono">⎈</div>
               <span class="label text-mono">k8s notes</span>
               <h3>Kubernetes</h3>
               <p>workloads, ingress, storage, debugging, and cluster operations.</p>
               <span class="read-more text-mono">15 articles</span>
-            </article>
-            <article class="topic-card" id="devops">
+            </a>
+            <a class="topic-card topic-card-link" id="devops" href="../guides/github-actions-pipeline.html">
               <div class="topic-icon text-mono">∞</div>
               <span class="label text-mono">devops notes</span>
               <h3>DevOps</h3>
               <p>CI/CD, delivery pipelines, automation, and release flow architecture.</p>
               <span class="read-more text-mono">9 articles</span>
-            </article>
-            <article class="topic-card" id="sre">
+            </a>
+            <a class="topic-card topic-card-link" id="sre" href="../tools/slo-calculator.html">
               <div class="topic-icon text-mono">◎</div>
               <span class="label text-mono">sre notes</span>
               <h3>SRE</h3>
               <p>SLIs, SLOs, alert quality, and incident management playbooks.</p>
               <span class="read-more text-mono">7 articles</span>
-            </article>
+            </a>
             <article class="topic-card" id="cybersecurity">
               <div class="topic-icon text-mono">⌁</div>
               <span class="label text-mono">security notes</span>
@@ -169,6 +170,11 @@
       </div>
     </footer>
 
-    <script src="../script.js"></script>
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
   </body>
 </html>

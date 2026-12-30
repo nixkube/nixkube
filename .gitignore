@@ -1,0 +1,26 @@
+# Local machine and development files
+.DS_Store
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+secrets.*
+*.log
+*.log.*
+logs/
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*

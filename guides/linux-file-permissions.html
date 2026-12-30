@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta name="referrer" content="no-referrer" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Linux File Permissions, Properly Explained | NixKube</title>
@@ -11,17 +12,18 @@
     <link rel="stylesheet" href="../styles.css" />
     <style>
       .article-shell { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; }
-      .article-body, .article-sidebar { background: rgba(148,163,184,0.02); border: 1px solid var(--line); border-radius: 22px; }
-      .article-body { padding: clamp(1.5rem, 3vw, 2.5rem); }
+      .article-body, .article-sidebar { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+      .article-body { min-width: 0; overflow-wrap: anywhere; padding: clamp(1.5rem, 3vw, 2.5rem); }
       .article-sidebar { padding: 1.25rem; height: fit-content; position: sticky; top: 100px; }
       .article-meta { color: var(--muted); font-size: 0.8rem; font-family: "JetBrains Mono", monospace; }
       .article-body h2 { margin-top: 2rem; font-size: clamp(1.5rem, 2vw, 2rem); letter-spacing: -0.05em; }
       .article-body p, .article-body li { color: var(--muted-strong); }
-      .article-body code { font-family: "JetBrains Mono", monospace; background: rgba(148,163,184,0.08); padding: 0.12rem 0.35rem; border-radius: 6px; }
-      .article-body pre { background: #091821; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; overflow-x: auto; }
+      .article-body code { font-family: "JetBrains Mono", monospace; }
+      .article-body :not(pre) > code { background: var(--inset); padding: 0.12rem 0.35rem; border-radius: 6px; }
+      .article-body pre { background: var(--code-bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; overflow-x: auto; }
       .related-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
       .related-list a { color: var(--text); }
-      @media (max-width: 980px) { .article-shell { grid-template-columns: 1fr; } .article-sidebar { position: static; } }
+      @media (max-width: 980px) { .article-shell { grid-template-columns: minmax(0, 1fr); } .article-sidebar { position: static; } }
     </style>
   </head>
   <body>
@@ -31,7 +33,7 @@
           <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
         </a>
         <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
-          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../about.html">about</a>
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
         </nav>
         <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
         <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
@@ -116,6 +118,11 @@ $ getfacl /srv/releases</code></pre>
       </div>
     </footer>
 
-    <script src="../script.js"></script>
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
   </body>
 </html>
