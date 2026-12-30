@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kubernetes Architecture Explorer | NixKube</title>
+    <meta name="description" content="Explore Kubernetes architecture through 14 interactive diagrams, from kubectl apply to traffic routing and recovery." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="architecture.css" />
+  </head>
+  <body class="explorer">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="opening">
+        <div class="container intro-grid">
+          <div class="intro-copy">
+            <a class="map-kicker" href="../docs/index.html#kubernetes">← Kubernetes / Visual architecture</a>
+            <h1>Kubernetes<br>Architecture<br><em>Explorer</em></h1>
+            <p>From one manifest to a running application. Follow the decisions, machines and network paths that bring a cluster to life.</p>
+            <a class="button button-primary" href="#step-1">Start exploring <span aria-hidden="true">↓</span></a>
+            <span class="map-kicker">14 chapters</span>
+          </div>
+          <svg id="art" viewBox="0 0 780 740" role="img" aria-label="An isometric control plane connected to three worker servers"></svg>
+        </div>
+      </section>
+      <div class="journey container">
+        <div class="stage">
+          <div class="console" id="console">
+            <div class="map-row">
+              <label for="jump" class="map-kicker" id="position">01 / 14</label>
+              <select id="jump" aria-label="Jump to chapter"></select>
+              <button id="pause" aria-label="Pause motion" title="Pause motion">Ⅱ</button>
+            </div>
+            <progress id="reading" max="14" value="1" aria-label="Reading progress"></progress>
+            <div class="viewport">
+              <svg id="map" viewBox="0 0 820 600" role="group" aria-label="Interactive architecture diagram"></svg>
+              <aside id="detail" aria-live="polite" hidden>
+                <button id="dismiss" aria-label="Close component description">×</button>
+                <strong id="component"></strong><p id="explanation"></p>
+              </aside>
+            </div>
+            <div class="legend"><span>API &amp; control</span><span>App traffic</span><span>Local / DNS</span></div>
+            <div class="map-row controls">
+              <button id="prev">Previous</button>
+              <button id="next">Next</button>
+              <button id="replay">Replay</button>
+              <button id="full">View Full Architecture</button>
+            </div>
+          </div>
+          <p class="map-help">Select a component for details · ← → chapters · Esc close</p>
+        </div>
+        <div class="chapters">
+          <section id="step-1" class="chapter" tabindex="-1" aria-labelledby="title-1">
+            <div>
+              <span class="map-kicker">01 / Cluster</span>
+              <h2 id="title-1">What is a Kubernetes cluster?</h2>
+              <p>A cluster brings machines under one system of control. Imagine running a small web app called <code>catalog</code>. You want two copies available, even when one machine needs maintenance.</p>
+              <p>You describe the outcome in Kubernetes objects. The cluster keeps comparing that request with what is actually running.</p>
+              <div class="lesson"><b>Desired state</b>2 replicas of catalog</div>
+              <a href="https://kubernetes.io/docs/concepts/overview/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-2" class="chapter" tabindex="-1" aria-labelledby="title-2">
+            <div>
+              <span class="map-kicker">02 / Cluster</span>
+              <h2 id="title-2">Two kinds of work</h2>
+              <p>The <b>control plane</b> stores the cluster’s state and makes decisions. <b>Worker nodes</b> provide the CPU, memory and network where application Pods run.</p>
+              <p>Controllers, the scheduler and node agents exchange state through the API server. The diagram separates their roles. A real installation can run several control-plane instances.</p>
+              <div class="lesson"><b>Control loop</b>Observe → decide → report</div>
+              <a href="https://kubernetes.io/docs/concepts/overview/components/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-3" class="chapter" tabindex="-1" aria-labelledby="title-3">
+            <div>
+              <span class="map-kicker">03 / API</span>
+              <h2 id="title-3">Submit the desired state</h2>
+              <p>Your manifest describes a Deployment named <code>catalog</code>, its container image and two replicas. <code>kubectl</code> reads your selected context and sends API requests over HTTPS.</p>
+              <p>The API server is the cluster’s front door. An accepted write can finish well before the first Pod is ready to receive traffic.</p>
+              <div class="lesson"><b>Example request</b>kubectl apply -f catalog.yaml</div>
+              <a href="https://kubernetes.io/docs/concepts/overview/kubernetes-api/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-4" class="chapter" tabindex="-1" aria-labelledby="title-4">
+            <div>
+              <span class="map-kicker">04 / API</span>
+              <h2 id="title-4">Who can change the cluster?</h2>
+              <p>The API server authenticates the caller, checks authorization for the requested action and runs applicable admission checks. Admission can change the object or reject it.</p>
+              <p>For this accepted write, the API server persists the resulting Deployment in <b>etcd</b>. Controllers observe it through the API. They never need direct access to the database.</p>
+              <div class="lesson"><b>Write path</b>Identity → permission → admission → storage</div>
+              <a href="https://kubernetes.io/docs/concepts/security/controlling-access/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-5" class="chapter" tabindex="-1" aria-labelledby="title-5">
+            <div>
+              <span class="map-kicker">05 / Control plane</span>
+              <h2 id="title-5">Turn two replicas into two Pods</h2>
+              <p>The Deployment controller watches the API and creates or updates a <b>ReplicaSet</b>. The ReplicaSet controller sees a target of two and requests the missing Pod objects.</p>
+              <p>Both controllers use the API server. If the two objects already exist and count toward the target, another pass does not create two more. This repeated comparison is reconciliation.</p>
+              <div class="lesson"><b>Ownership</b>Deployment → ReplicaSet → Pods</div>
+              <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-6" class="chapter" tabindex="-1" aria-labelledby="title-6">
+            <div>
+              <span class="map-kicker">06 / Control plane</span>
+              <h2 id="title-6">Choose a home for each Pod</h2>
+              <p>The scheduler watches for Pods without a node assignment. It filters nodes using constraints such as resource requests and required affinity, then scores the candidates.</p>
+              <p>Suppose worker A has room for the first Pod. The scheduler records the binding through the API server. It does not start containers. Without a feasible node, the Pod stays unscheduled.</p>
+              <div class="lesson"><b>Placement decision</b>catalog-a → worker A</div>
+              <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-7" class="chapter" tabindex="-1" aria-labelledby="title-7">
+            <div>
+              <span class="map-kicker">07 / Worker A</span>
+              <h2 id="title-7">Hand the Pod to the kubelet</h2>
+              <p>The <b>kubelet</b> on worker A watches for Pods assigned to its node. It asks a runtime such as containerd to prepare the Pod through the Container Runtime Interface (CRI).</p>
+              <p>The runtime manages local execution. The kubelet reports the observed Pod status back through the API, where other components can see it.</p>
+              <div class="lesson"><b>Local interface</b>kubelet → CRI → runtime</div>
+              <a href="https://kubernetes.io/docs/concepts/containers/cri/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-8" class="chapter" tabindex="-1" aria-labelledby="title-8">
+            <div>
+              <span class="map-kicker">08 / Worker A</span>
+              <h2 id="title-8">Prepare the network and image</h2>
+              <p>In a typical Linux cluster, the runtime prepares a Pod sandbox and invokes a CNI plugin to set up networking. An ordinary Pod gets a network namespace and an IP address.</p>
+              <p>The kubelet ensures the image is available through the runtime’s image service. Pull policy and the local cache determine whether a registry download is needed. The runtime creates and starts the container.</p>
+              <div class="lesson"><b>Two failure points</b>Sandbox setup · image pull</div>
+              <a href="https://kubernetes.io/docs/concepts/services-networking/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-9" class="chapter" tabindex="-1" aria-labelledby="title-9">
+            <div>
+              <span class="map-kicker">09 / Pod</span>
+              <h2 id="title-9">Inside the application Pod</h2>
+              <p>A <b>Pod</b> is the scheduling unit. Its containers share an IP address and port space. Our app listens on port 8080. An optional sidecar can reach it over <code>localhost</code>.</p>
+              <p>A container runs a process from an image with its own writable layer. Two containers can also mount the same declared volume. Select the application to inspect the process inside.</p>
+              <div class="lesson"><b>Inside catalog-a</b>Pod IP · shared ports · separate processes</div>
+              <a href="https://kubernetes.io/docs/concepts/workloads/pods/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-10" class="chapter" tabindex="-1" aria-labelledby="title-10">
+            <div>
+              <span class="map-kicker">10 / Network</span>
+              <h2 id="title-10">Find a changing set of Pods</h2>
+              <p>A client asks CoreDNS for the name of a normal ClusterIP Service. The answer is a stable virtual IP. The EndpointSlice controller publishes matching backends and their readiness through the API.</p>
+              <p>kube-proxy watches Services and EndpointSlices and programs the node’s forwarding rules. Alternative data planes can replace kube-proxy. Those rules direct a connection to an eligible endpoint. DNS and the API server do not relay the request.</p>
+              <div class="lesson"><b>Service lookup</b>catalog.default.svc → ClusterIP → Pod IP</div>
+              <a href="https://kubernetes.io/docs/concepts/services-networking/service/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-11" class="chapter" tabindex="-1" aria-labelledby="title-11">
+            <div>
+              <span class="map-kicker">11 / Network</span>
+              <h2 id="title-11">Bring a request in from outside</h2>
+              <p>An Ingress resource describes HTTP routes. An Ingress controller configures a proxy or load balancer to implement them. Here a request for <code>/catalog</code> reaches the proxy and then a ready backend.</p>
+              <p>Some proxies use endpoint addresses directly. Others use the Service IP. Another option is a Service of type LoadBalancer with a supported implementation. The application bytes stay on the data path.</p>
+              <div class="lesson"><b>One possible route</b>Client → load balancer → proxy → Pod</div>
+              <a href="https://kubernetes.io/docs/concepts/services-networking/ingress/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-12" class="chapter" tabindex="-1" aria-labelledby="title-12">
+            <div>
+              <span class="map-kicker">12 / Recovery</span>
+              <h2 id="title-12">What happens when something fails?</h2>
+              <p>If the process exits, the kubelet can restart the container within the same Pod according to its restart policy. Repeated failures can lead to backoff.</p>
+              <p>A failed node is different. Heartbeats stop, readiness changes and affected Pods can be evicted after a delay. The ReplicaSet controller requests replacements and the scheduler finds eligible nodes. A replacement has a new UID and may have a new IP.</p>
+              <div class="lesson"><b>Failure boundary</b>Restart a container · replace a Pod</div>
+              <a href="https://kubernetes.io/docs/concepts/architecture/nodes/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-13" class="chapter" tabindex="-1" aria-labelledby="title-13">
+            <div>
+              <span class="map-kicker">13 / Availability</span>
+              <h2 id="title-13">Scale and roll out safely</h2>
+              <p>Increase the target from two to three. The controllers request more Pods and the scheduler places them where capacity allows. Spread constraints can distribute replicas across failure zones.</p>
+              <p>Changing the image creates a new ReplicaSet. A rolling Deployment balances extra Pods and temporary unavailability with <code>maxSurge</code> and <code>maxUnavailable</code>. Readiness, spare capacity and a resilient control plane all matter.</p>
+              <div class="lesson"><b>Example rollout</b>2 existing + 1 surge → ready → retire old</div>
+              <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+          <section id="step-14" class="chapter" tabindex="-1" aria-labelledby="title-14">
+            <div>
+              <span class="map-kicker">14 / Recap</span>
+              <h2 id="title-14">Follow both paths</h2>
+              <p>Follow the teal path from kubectl. The API server persists state in etcd, controllers request Pods, the scheduler binds them and kubelets coordinate local execution. Status returns through the API.</p>
+              <p>Now follow the amber path. A client reaches the edge and a ready Pod through the application data plane. Changes to the API update routing configuration independently of these requests.</p>
+              <div class="lesson"><b>Explore the map</b>Select any component to inspect its role.</div>
+              <a href="https://kubernetes.io/docs/concepts/overview/components/" class="link-arrow">Kubernetes documentation ↗</a>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="container finish">
+        <a class="button button-secondary" href="#step-1">Replay from start ↑</a>
+        <a class="button button-primary" href="../docs/index.html#kubernetes">Back to Kubernetes →</a>
+      </div>
+    </main>
+    <dialog id="overview" aria-label="Full Kubernetes architecture"></dialog>
+    <script defer src="architecture.js"></script>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

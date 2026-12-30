@@ -53,7 +53,7 @@ function updateActiveNavigation() {
     const label = link.textContent.trim().toLowerCase();
     let active = false;
 
-    if (label === 'learn') active = path.includes('/docs/') || path.includes('/guides/');
+    if (label === 'learn') active = path.includes('/learn/') || path.includes('/docs/') || path.includes('/guides/');
     if (label === 'tools') active = path.includes('/tools/') || (isHome && hash === '#tools');
     if (label === 'labs') active = isHome && hash === '#labs';
     if (label === 'ai infrastructure') active = file === 'ai-infrastructure.html';
