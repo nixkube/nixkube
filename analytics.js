@@ -13,6 +13,7 @@
   // Only known static routes can become page locations. Never forward a query or fragment.
   const routes = new Set([
     '/', '/index.html', '/about.html', '/privacy.html', '/ai-infrastructure.html',
+    '/learn/kubernetes-architecture.html',
     '/ai-copilot.html', '/incident-analyzer.html', '/docs/', '/docs/index.html',
     '/guides/github-actions-pipeline.html', '/guides/kubernetes-crashloopbackoff.html',
     '/guides/linux-file-permissions.html', '/tools/cron-builder.html',
