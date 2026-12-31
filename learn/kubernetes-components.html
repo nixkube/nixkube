@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="icon" href="../assets/brand/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kubernetes Visual Learning | NixKube</title>
+    <meta name="description" content="Learn Kubernetes fundamentals, control plane components, worker nodes and workloads through 22 illustrated lessons and interactive simulations." />
+    <link rel="canonical" href="https://nixkube.com/learn/kubernetes-components.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NixKube" />
+    <meta property="og:url" content="https://nixkube.com/learn/kubernetes-components.html" />
+    <meta property="og:title" content="Kubernetes Visual Learning | NixKube" />
+    <meta property="og:description" content="Learn Kubernetes fundamentals, control plane components, worker nodes and workloads through 22 illustrated lessons and interactive simulations." />
+    <meta property="og:image" content="https://nixkube.com/assets/brand/logo-512.png" />
+    <meta property="og:image:alt" content="NixKube logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kubernetes Visual Learning | NixKube" />
+    <meta name="twitter:description" content="Learn Kubernetes fundamentals, control plane components, worker nodes and workloads through 22 illustrated lessons and interactive simulations." />
+    <meta name="twitter:image" content="https://nixkube.com/assets/brand/logo-512.png" />
+    <meta name="twitter:image:alt" content="NixKube logo" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../learn/components.css" />
+    <link rel="stylesheet" href="journey.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="../index.html" class="brand" aria-label="NixKube home">
+          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
+          <a href="../docs/index.html">learn</a><a href="../index.html#tools">tools</a><a href="../index.html#labs">labs</a><a href="../ai-infrastructure.html">ai infrastructure</a><a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+        </nav>
+        <a href="../docs/index.html" class="button button-secondary nav-cta text-mono">learning hub</a>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="container visual">
+      <a class="link-arrow" href="../docs/kubernetes.html">← Kubernetes library</a>
+      <h1>Kubernetes <em>Visual Learning</em></h1>
+      <nav aria-label="Learning modules" class="modules">
+        <a href="#fundamentals">A · Kubernetes Fundamentals</a>
+        <a href="#control-plane">B · Control Plane</a>
+        <a href="#data-plane">C · Data Plane and Node Components</a>
+        <a href="#workloads">D · Workload Resources</a>
+      </nav>
+      <div class="journey-grid">
+        <aside id="lab" hidden aria-label="Interactive model">
+          <div class="lab-head"><span id="progress"></span><select id="jump" aria-label="Choose concept"></select>
+            <button id="hold" aria-label="Pause motion">Ⅱ</button>
+            <button id="expand" aria-label="Full screen">⤢</button></div>
+          <svg id="diagram" viewBox="0 0 600 315" role="group" aria-label="Explore the components"></svg>
+          <div class="lab-dock">
+            <section id="inspector" aria-label="Component details" hidden>
+              <button data-close id="dismiss" hidden>Close</button>
+              <div id="tip" role="tooltip"></div>
+              <div id="expanded"></div>
+            </section>
+          <div class="lab-controls">
+            <output id="result" aria-live="polite"></output>
+            <label id="storage" hidden><input id="bound" type="checkbox" checked> Bind volume to claim 0</label>
+            <label id="scale" hidden>Replicas <input id="replicas" type="range" min="2" max="4" value="2"></label>
+            <div id="actions">
+              <button id="previous" aria-label="Previous lesson">←</button>
+              <button id="advance"></button>
+              <button id="next" aria-label="Next lesson">→</button>
+            </div>
+            <div class="transport"><small>Simulation · <span id="channel"></span></small><button id="reset">Reset</button><button id="replay">Replay</button></div>
+          </div>
+          </div>
+        </aside>
+        <div class="lessons">
+          <section id="fundamentals" aria-label="Kubernetes Fundamentals">
+            <article id="container" data-scene="Image,Runtime,Container">
+              <span class="text-mono">A / Kubernetes Fundamentals</span>
+              <h2>Container</h2>
+              <p class="definition">A container runs an application process in an isolated environment.</p>
+              <p>It packages dependencies so the same build works across machines. The runtime starts a container from an image inside a Pod.</p>
+              <blockquote>Run an NGINX image to serve a website.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>ImagePullBackOff means the image could not be retrieved. Check the image reference and registry access.</p></details>
+              <div class="command"><small>Inspect pod details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe pods &lt;pod-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/containers/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="pod" data-scene="Pod,App,Sidecar">
+              <span class="text-mono">A / Kubernetes Fundamentals</span>
+              <h2>Pod</h2>
+              <p class="definition">A Pod is the smallest unit Kubernetes schedules together.</p>
+              <p>It keeps cooperating containers on one machine so they can share a network and volumes. The kubelet asks the runtime to start each container in the Pod’s shared environment.</p>
+              <blockquote>A web server writes logs to a shared volume and a sidecar forwards them.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>A failing sidecar can keep the Pod unready. Check each container’s status.</p></details>
+              <div class="command"><small>Inspect pod details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe pods &lt;pod-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/workloads/pods/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="node" data-scene="Node,Pod A,Pod B">
+              <span class="text-mono">A / Kubernetes Fundamentals</span>
+              <h2>Node</h2>
+              <p class="definition">A node is a physical or virtual machine in a cluster.</p>
+              <p>It supplies CPU and memory so Pods have somewhere to run. The kubelet reports conditions and available capacity to the API server. The scheduler uses these reports when placing Pods.</p>
+              <blockquote>A small VM hosts two web Pods.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>A NotReady condition can indicate kubelet or network problems. Inspect node conditions.</p></details>
+              <div class="command"><small>Inspect node details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe nodes &lt;node-name&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/architecture/nodes/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="cluster" data-scene="Control plane,Worker A,Worker B">
+              <span class="text-mono">A / Kubernetes Fundamentals</span>
+              <h2>Cluster</h2>
+              <p class="definition">A cluster is a group of machines managed by one Kubernetes control plane.</p>
+              <p>It lets you manage workloads across machines as a single system. The control plane records desired state and workers run assigned Pods.</p>
+              <blockquote>Spread a web application across two workers.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>An unreachable API may indicate the wrong context or a network outage.</p></details>
+              <div class="command"><small>Inspect node details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe nodes &lt;node-name&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/overview/components/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="namespace" data-scene="Cluster,Test · web,Prod · web">
+              <span class="text-mono">A / Kubernetes Fundamentals</span>
+              <h2>Namespace</h2>
+              <p class="definition">A namespace is a named scope for resources within a cluster.</p>
+              <p>It separates names so teams can reuse them without collisions. The API looks up namespaced objects by namespace and name. Nodes remain cluster-wide.</p>
+              <blockquote>Both test and production can have a Service named web.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>NotFound can mean the command targeted a different namespace. Namespaces alone do not isolate traffic.</p></details>
+              <div class="command"><small>List namespace names and status</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl get namespaces</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/">Kubernetes documentation ↗</a>
+            </article>
+          </section>
+          <section id="control-plane" aria-label="Control Plane">
+            <article id="api-server" data-scene="kubectl,API server,etcd">
+              <span class="text-mono">B / Control Plane</span>
+              <h2>API Server</h2>
+              <p class="definition">The API server is the front door for Kubernetes requests.</p>
+              <p>It gives users and controllers a consistent way to read and change cluster state. It authenticates requests, checks permissions and validates writes before persisting state in etcd.</p>
+              <blockquote>A developer submits a Deployment through kubectl.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>Forbidden usually means the caller lacks permission. A successful list only confirms access to that resource.</p></details>
+              <div class="command"><small>List namespace names and status</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl get namespaces</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/overview/kubernetes-api/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="etcd" data-scene="API server,etcd,Stored state">
+              <span class="text-mono">B / Control Plane</span>
+              <h2>etcd</h2>
+              <p class="definition">etcd is the control plane’s distributed key-value database.</p>
+              <p>It keeps cluster state consistent when multiple API servers handle requests. The API server stores objects in etcd. A majority of members must agree on writes.</p>
+              <blockquote>A saved Deployment retains its replica count after an API server restarts.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>Loss of quorum stalls writes. Reading a Deployment shows API state and cannot diagnose etcd health directly.</p></details>
+              <div class="command"><small>Inspect deployment details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe deployments &lt;deployment-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/overview/components/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="scheduler" data-scene="Pod,Worker A,Worker B">
+              <span class="text-mono">B / Control Plane</span>
+              <h2>Scheduler</h2>
+              <p class="definition">The scheduler chooses a node for a Pod that needs a home.</p>
+              <p>It avoids placements that cannot meet the Pod’s requirements. It filters unsuitable nodes, scores the remaining candidates and records a binding through the API.</p>
+              <blockquote>Place a Pod requesting two CPUs on a worker with room for it.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>Pending Pods with FailedScheduling events may have requests larger than any available node.</p></details>
+              <div class="command"><small>Inspect pod details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe pods &lt;pod-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="controller-manager" data-scene="Desired,Controller,Actual">
+              <span class="text-mono">B / Control Plane</span>
+              <h2>Controller Manager</h2>
+              <p class="definition">The controller manager runs control loops that reconcile cluster resources.</p>
+              <p>It automates repairs so operators do not have to replace lost Pods manually. Controllers watch the API and submit changes when observed state differs from desired state.</p>
+              <blockquote>A ReplicaSet controller creates a Pod after one disappears.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>If replicas stay below target, inspect events for creation failures such as quota restrictions.</p></details>
+              <div class="command"><small>Inspect replicaset details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe replicasets &lt;replicaset-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/overview/components/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="cloud-controller-manager" data-scene="Service,Cloud API,External IP">
+              <span class="text-mono">B / Control Plane</span>
+              <h2>Cloud Controller Manager</h2>
+              <p class="definition">This optional component connects Kubernetes to a cloud provider’s APIs.</p>
+              <p>It lets Kubernetes request provider-specific infrastructure without embedding provider logic in the core. A cloud service controller can watch LoadBalancer Services and request external load balancers.</p>
+              <blockquote>Expose a storefront using a provider-managed address.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>A pending external IP can indicate provider permissions or quota problems. Some clusters use separate load balancer controllers.</p></details>
+              <div class="command"><small>Inspect service details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe services &lt;service-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/architecture/cloud-controller/">Kubernetes documentation ↗</a>
+            </article>
+          </section>
+          <section id="data-plane" aria-label="Data Plane and Node Components">
+            <article id="worker-nodes" data-scene="Scheduler,Frontend,Consumer">
+              <span class="text-mono">C / Data Plane and Node Components</span>
+              <h2>Worker nodes</h2>
+              <p class="definition">Worker nodes are machines that run application Pods.</p>
+              <p>They distribute compute demand across the cluster. Each worker uses a kubelet and container runtime to operate Pods assigned by the control plane.</p>
+              <blockquote>Run the frontend on one worker and a queue consumer on another.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>Pods concentrating on one worker may indicate placement constraints. Compare node names in wide output.</p></details>
+              <div class="command"><small>Compare Pod addresses and assigned nodes</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl get pods -n &lt;namespace&gt; -o wide</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/architecture/nodes/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="kubelet" data-scene="Pod spec,Kubelet,Runtime">
+              <span class="text-mono">C / Data Plane and Node Components</span>
+              <h2>Kubelet</h2>
+              <p class="definition">The kubelet is the agent that manages Pods on a node.</p>
+              <p>It keeps local containers aligned with their Pod specifications. It watches assignments, calls the runtime, runs probes and reports status to the API server.</p>
+              <blockquote>Restart a failed application container according to its restart policy.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>Stale node heartbeats can indicate kubelet failure or loss of API connectivity.</p></details>
+              <div class="command"><small>Inspect node details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe nodes &lt;node-name&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/overview/components/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="container-runtime" data-scene="Kubelet,CRI,containerd">
+              <span class="text-mono">C / Data Plane and Node Components</span>
+              <h2>Container runtime</h2>
+              <p class="definition">A container runtime is the software that starts and stops containers.</p>
+              <p>It turns container images into running processes on a worker. The kubelet uses the Container Runtime Interface (CRI) to communicate with a runtime such as containerd.</p>
+              <blockquote>containerd pulls an image and starts a web server.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>Runtime connection failures can prevent Pod sandbox creation. Node details show the reported runtime version.</p></details>
+              <div class="command"><small>Inspect node details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe nodes &lt;node-name&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/containers/cri/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="cni" data-scene="Runtime,CNI plugin,Pod IP">
+              <span class="text-mono">C / Data Plane and Node Components</span>
+              <h2>CNI</h2>
+              <p class="definition">The Container Network Interface is a standard for attaching containers to networks.</p>
+              <p>It lets clusters use different networking implementations. In a typical Linux cluster the runtime calls CNI plugins to configure a Pod’s network interface and IP address.</p>
+              <blockquote>Assign a new Pod an address from the node’s Pod network.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>FailedCreatePodSandBox events mentioning IP allocation may indicate an exhausted address pool.</p></details>
+              <div class="command"><small>Inspect pod details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe pods &lt;pod-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/services-networking/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="kube-proxy" data-scene="Service,Rules,Backend">
+              <span class="text-mono">C / Data Plane and Node Components</span>
+              <h2>Kube-proxy</h2>
+              <p class="definition">Kube-proxy is a node-level implementation of Kubernetes Service forwarding.</p>
+              <p>It lets clients use a stable Service address as backend Pods change. It watches Services and EndpointSlices and programs forwarding rules. Some network plugins replace it.</p>
+              <blockquote>Send a new web connection to a ready backend.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>A Service with no usable endpoints may have a selector mismatch. Check EndpointSlice conditions.</p></details>
+              <div class="command"><small>Inspect backend addresses and readiness</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl get endpointslices -n &lt;namespace&gt; -o yaml</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/services-networking/service/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="coredns" data-scene="Client,CoreDNS,Service IP">
+              <span class="text-mono">C / Data Plane and Node Components</span>
+              <h2>CoreDNS</h2>
+              <p class="definition">CoreDNS is a common cluster add-on that answers DNS queries for Kubernetes names.</p>
+              <p>It lets Pods find Services without hardcoding IP addresses. The DNS plugin watches Kubernetes records and answers queries for ordinary ClusterIP Services with their virtual IPs.</p>
+              <blockquote>A frontend looks up the catalog Service in the shop namespace.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>NXDOMAIN may mean a misspelled name or wrong namespace. The DNS Service is often named kube-dns even with CoreDNS.</p></details>
+              <div class="command"><small>Find the cluster DNS Service</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl get services -n kube-system</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/">Kubernetes documentation ↗</a>
+            </article>
+          </section>
+          <section id="workloads" aria-label="Workload Resources">
+            <article id="deployment" data-scene="Deployment,ReplicaSet,Pods">
+              <span class="text-mono">D / Workload Resources</span>
+              <h2>Deployment</h2>
+              <p class="definition">A Deployment manages updates and scaling for a set of interchangeable Pods.</p>
+              <p>It keeps stateless applications running at the requested size. Its controller manages ReplicaSets that create or remove Pods to match the desired count.</p>
+              <blockquote>Scale a storefront from two replicas to four before a sale.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>If available replicas lag, check rollout conditions, image pulls and readiness probes.</p></details>
+              <div class="command"><small>Inspect deployment details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe deployments &lt;deployment-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="replicaset" data-scene="ReplicaSet,Web A,Web B">
+              <span class="text-mono">D / Workload Resources</span>
+              <h2>ReplicaSet</h2>
+              <p class="definition">A ReplicaSet maintains a target number of matching Pods.</p>
+              <p>It replaces lost replicas so one failure need not reduce capacity permanently. The controller counts matching active Pods and creates replacements from a template when needed.</p>
+              <blockquote>A web Pod disappears and a replacement gets a new identity.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>A replacement stuck Pending may lack scheduling capacity. A container restart alone does not imply Pod replacement.</p></details>
+              <div class="command"><small>Inspect replicaset details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe replicasets &lt;replicaset-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="statefulset" data-scene="StatefulSet,db-0,db-1">
+              <span class="text-mono">D / Workload Resources</span>
+              <h2>StatefulSet</h2>
+              <p class="definition">A StatefulSet manages Pods with predictable identities.</p>
+              <p>It helps stateful applications reconnect to the right storage after replacement. Each ordinal keeps its name and can reuse its own persistent claim from a volume claim template.</p>
+              <blockquote>A replacement db-0 reconnects to the disk for db-0.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>An unbound claim can block startup and delay later ordinals under ordered creation.</p></details>
+              <div class="command"><small>Inspect statefulset details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe statefulsets &lt;statefulset-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="daemonset" data-scene="DaemonSet,Agent A,Agent B">
+              <span class="text-mono">D / Workload Resources</span>
+              <h2>DaemonSet</h2>
+              <p class="definition">A DaemonSet runs a copy of a Pod on each eligible node.</p>
+              <p>It provides node-local services as the cluster grows. The controller identifies eligible nodes and creates Pods targeting those nodes.</p>
+              <blockquote>Collect logs on every worker with one agent per machine.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>A missing agent may indicate a node selector mismatch or an untolerated taint.</p></details>
+              <div class="command"><small>Inspect daemonset details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe daemonsets &lt;daemonset-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="job" data-scene="Job,Pod,Complete">
+              <span class="text-mono">D / Workload Resources</span>
+              <h2>Job</h2>
+              <p class="definition">A Job runs Pods until a specified number of completions succeeds.</p>
+              <p>It tracks finite work and can retry failures. The Job controller starts Pods and tracks successful exits subject to retry limits.</p>
+              <blockquote>Process a daily export once and exit.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>BackoffLimitExceeded means repeated failures exhausted the retry budget. Inspect failed Pods.</p></details>
+              <div class="command"><small>Inspect job details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe jobs &lt;job-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/workloads/controllers/job/">Kubernetes documentation ↗</a>
+            </article>
+            <article id="cronjob" data-scene="Schedule,Job,Pod">
+              <span class="text-mono">D / Workload Resources</span>
+              <h2>CronJob</h2>
+              <p class="definition">A CronJob creates Jobs on a recurring schedule.</p>
+              <p>It automates repeated work without a dedicated timer process in your app. At each scheduled time the controller can create a Job that runs its own Pods.</p>
+              <blockquote>Start a database export every night at midnight.</blockquote>
+              <details><summary>How to troubleshoot</summary><p>Missing runs may reflect suspension, deadlines or concurrency policy. Design tasks to tolerate duplicate starts.</p></details>
+              <div class="command"><small>Inspect cronjob details and recent events</small>
+                <div><button aria-label="Copy command" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><code>kubectl describe cronjobs &lt;cronjob-name&gt; -n &lt;namespace&gt;</code></div>
+                <span role="status"></span>
+              </div>
+              <a class="link-arrow" href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">Kubernetes documentation ↗</a>
+            </article>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script defer src="architecture-art.js"></script>
+    <script defer src="journey.js"></script>
+    <script defer src="components.js"></script>
+    <footer class="site-footer">
+      <div class="container footer-bottom text-mono">
+        <span>© 2026 nixkube</span>
+        <span>built for people who read the logs first</span>
+      </div>
+    </footer>
+
+    <div class="container privacy-controls">
+      <a href="../privacy.html">Privacy policy</a>
+      <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
+    </div>
+    <script defer src="../analytics.js"></script>
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

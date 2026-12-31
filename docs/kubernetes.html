@@ -9,25 +9,26 @@
     <link rel="icon" href="../favicon.svg" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Top 50 Kubernetes articles | NixKube</title>
-    <meta name="description" content="Explore 50 practical Kubernetes articles, from first steps to advanced troubleshooting." />
+    <title>Kubernetes Learning Library | NixKube</title>
+    <meta name="description" content="Explore Kubernetes through interactive diagrams, component simulations, a kubectl cheat sheet and 50 hands-on articles." />
     <link rel="canonical" href="https://nixkube.com/docs/kubernetes.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NixKube" />
     <meta property="og:url" content="https://nixkube.com/docs/kubernetes.html" />
-    <meta property="og:title" content="Top 50 Kubernetes articles | NixKube" />
-    <meta property="og:description" content="Explore 50 practical Kubernetes articles, from first steps to advanced troubleshooting." />
+    <meta property="og:title" content="Kubernetes Learning Library | NixKube" />
+    <meta property="og:description" content="Explore Kubernetes through interactive diagrams, component simulations, a kubectl cheat sheet and 50 hands-on articles." />
     <meta property="og:image" content="https://nixkube.com/assets/brand/logo-512.png" />
     <meta property="og:image:alt" content="NixKube logo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Top 50 Kubernetes articles | NixKube" />
-    <meta name="twitter:description" content="Explore 50 practical Kubernetes articles, from first steps to advanced troubleshooting." />
+    <meta name="twitter:title" content="Kubernetes Learning Library | NixKube" />
+    <meta name="twitter:description" content="Explore Kubernetes through interactive diagrams, component simulations, a kubectl cheat sheet and 50 hands-on articles." />
     <meta name="twitter:image" content="https://nixkube.com/assets/brand/logo-512.png" />
     <meta name="twitter:image:alt" content="NixKube logo" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../learn/components.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -45,20 +46,27 @@
       </div>
     </header>
 
-    <main class="container library" id="main-content">
+    <main class="container library kube" id="main-content">
       <a class="link-arrow" href="index.html#topics">← Browse by topic</a>
-      <h1>Top 50 Kubernetes articles</h1>
-      <p>Explore 50 practical Kubernetes articles, from first steps to advanced troubleshooting.</p>
-      <div class="topic-resources">
-        <a href="../learn/kubernetes-architecture.html">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></svg>
-          <span>Visual Architecture</span>
-        </a>
-        <a href="../tools/kubectl-cheatsheet.html">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>
-          <span>Kubectl Cheat Sheet</span>
-        </a>
+      <h1>Kubernetes Learning Library</h1>
+      <p>Explore Kubernetes through interactive diagrams, component simulations, a kubectl cheat sheet and 50 hands-on articles.</p>
+<div class="destinations">
+        <a href="../learn/kubernetes-architecture.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg><strong>Visual Architecture</strong><small>Follow a deployment ↗</small></a>
+        <a href="../learn/kubernetes-components.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg><strong>Visual Learning</strong><small>Explore 22 concepts ↗</small></a>
+        <a href="../tools/kubectl-cheatsheet.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l7 7-7 7M12 19h10"/></svg><strong>Kubectl Cheat Sheet</strong><small>Find a command ↗</small></a>
+        <a href="#articles"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M3 10h18M3 16h12M3 22h8"/></svg><strong>Article Library</strong><small>Browse 50 articles ↗</small></a>
       </div>
+      <h2 id="articles">Article Library</h2>
+      <nav class="topics" aria-label="Article topics">
+        <a href="#topic-0">Getting Started · 4</a>
+        <a href="#topic-1">Architecture and Components · 6</a>
+        <a href="#topic-2">Workloads and Controllers · 9</a>
+        <a href="#topic-3">Networking · 5</a>
+        <a href="#topic-4">Storage and Configuration · 5</a>
+        <a href="#topic-5">Scheduling and Scaling · 9</a>
+        <a href="#topic-6">Security · 2</a>
+        <a href="#topic-7">Troubleshooting and SRE · 10</a>
+      </nav>
       <div class="library-controls" hidden>
         <label>Search articles<input type="search" id="articleQuery" placeholder="Search titles and descriptions" autocomplete="off"></label>
         <label>Difficulty<select id="articleLevel">
@@ -68,10 +76,10 @@
         <button type="button" class="button button-secondary" id="articleClear">Show all</button>
       </div>
       <p class="text-mono" id="articleCount" role="status">50 articles · 15 beginner · 20 intermediate · 15 expert</p>
-      <section class="library-group" id="beginner" data-level="Beginner">
-        <h2>Beginner</h2>
-        <ol start="1">
-          <li><a href="../guides/kubernetes-contexts.html">
+      <section class="library-group" id="topic-0">
+        <h2>Getting Started <small>4</small></h2>
+        <ol>
+          <li id="beginner"><a href="../guides/kubernetes-contexts.html">
             <span class="library-number text-mono">01</span>
             <span><strong>Verify your kubectl context before an investigation</strong><span class="library-summary">Two clusters can contain a namespace and service with identical names. A successful command against the wrong cluster can produce convincing but irrelevant evidence.</span></span>
             <span class="badge beginner">Beginner</span>
@@ -91,90 +99,100 @@
             <span><strong>Use labels and selectors to find related resources</strong><span class="library-summary">A namespace contains several versions of an application. Resource names often contain generated suffixes while labels describe the logical application and version.</span></span>
             <span class="badge beginner">Beginner</span>
           </a></li>
-          <li><a href="../guides/kubernetes-deployments.html">
-            <span class="library-number text-mono">05</span>
-            <span><strong>Understand Deployments, ReplicaSets and pods</strong><span class="library-summary">Deleting a pod appears to have no effect because another immediately replaces it. Find the controller responsible for keeping the desired number of replicas running.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-services.html">
-            <span class="library-number text-mono">06</span>
-            <span><strong>Follow a Kubernetes Service to its backends</strong><span class="library-summary">Clients call a stable service name while pods are replaced. To understand where requests can go, inspect the Service definition and the endpoint records built for it.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-logs.html">
-            <span class="library-number text-mono">07</span>
-            <span><strong>Choose the right container logs</strong><span class="library-summary">A pod runs an application and a sidecar. An unqualified log command may show the proxy while the application failure remains invisible.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-events.html">
-            <span class="library-number text-mono">08</span>
-            <span><strong>Reconstruct a failure from Kubernetes events</strong><span class="library-summary">A pod is healthy again by the time you investigate. Events can preserve useful scheduling, image pull and probe information after the visible symptom disappears.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-configmaps.html">
-            <span class="library-number text-mono">09</span>
-            <span><strong>Trace configuration from a ConfigMap to a pod</strong><span class="library-summary">A configuration change is visible in the API but the application still uses an old setting. How the pod consumes the ConfigMap determines when the change can appear.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-secret-references.html">
-            <span class="library-number text-mono">10</span>
-            <span><strong>Check Secret references without printing values</strong><span class="library-summary">A pod fails to start after a configuration rollout. Verify names and references while keeping credential contents out of terminals, tickets and chat transcripts.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-resources.html">
-            <span class="library-number text-mono">11</span>
-            <span><strong>Read container requests and limits</strong><span class="library-summary">A team describes a pod as having one CPU. Establish whether that number describes a scheduling request, an enforced limit or observed consumption.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-probes.html">
-            <span class="library-number text-mono">12</span>
-            <span><strong>Distinguish readiness, liveness and startup probes</strong><span class="library-summary">A pod disappears from traffic without restarting. Health probes have different consequences, so identify which check failed before changing thresholds.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-volumes.html">
-            <span class="library-number text-mono">13</span>
-            <span><strong>Follow a volume mount to a persistent claim</strong><span class="library-summary">A workload stores files under /data. Determine whether that path is backed by a persistent claim, an ephemeral volume or the writable container layer.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-jobs.html">
-            <span class="library-number text-mono">14</span>
-            <span><strong>Read Job completion and failure status</strong><span class="library-summary">A batch pod is no longer running. For a finite task, a clean exit can be the intended outcome rather than an availability problem.</span></span>
-            <span class="badge beginner">Beginner</span>
-          </a></li>
+        </ol>
+      </section>
+      <section class="library-group" id="topic-1">
+        <h2>Architecture and Components <small>6</small></h2>
+        <ol>
           <li><a href="../guides/kubernetes-nodes.html">
-            <span class="library-number text-mono">15</span>
+            <span class="library-number text-mono">05</span>
             <span><strong>Read node conditions and capacity</strong><span class="library-summary">A cluster has many nodes but only a few accept new workloads. The node’s advertised capacity, scheduling status and current conditions describe different constraints.</span></span>
             <span class="badge beginner">Beginner</span>
           </a></li>
+          <li><a href="../guides/kubernetes-admission.html">
+            <span class="library-number text-mono">06</span>
+            <span><strong>Diagnose a failing admission webhook</strong><span class="library-summary">Deployments fail to create pods across several namespaces even though existing workloads serve traffic. An admission webhook can reject or delay API writes before a pod object exists.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-field-ownership.html">
+            <span class="library-number text-mono">07</span>
+            <span><strong>Read server-side apply ownership conflicts</strong><span class="library-summary">A declarative deployment tool refuses to change a field that another controller manages. Server-side apply records ownership so incompatible changes can be surfaced instead of silently overwriting another writer.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-custom-resources.html">
+            <span class="library-number text-mono">08</span>
+            <span><strong>Diagnose a custom resource that never reconciles</strong><span class="library-summary">The API accepts a custom resource but its expected infrastructure never appears. Registering the resource type and running the controller that acts on it are separate responsibilities.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-leader-election.html">
+            <span class="library-number text-mono">09</span>
+            <span><strong>Inspect controller leadership through Lease objects</strong><span class="library-summary">Two controller replicas are running but only one processes work. Many controllers use a coordination Lease to elect an active participant and keep other replicas available for failover.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-finalizers.html">
+            <span class="library-number text-mono">10</span>
+            <span><strong>Trace an object stuck in Terminating</strong><span class="library-summary">An object remains visible after deletion was requested. Finalizers let controllers complete cleanup before the API removes the object, often protecting resources outside the cluster.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
         </ol>
       </section>
-      <section class="library-group" id="intermediate" data-level="Intermediate">
-        <h2>Intermediate</h2>
-        <ol start="16">
-          <li><a href="../guides/kubernetes-crashloopbackoff.html">
-            <span class="library-number text-mono">16</span>
-            <span><strong>Debugging CrashLoopBackOff in Kubernetes</strong><span class="library-summary">Use previous logs, termination details and probe events to explain repeated container exits.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-pending.html">
-            <span class="library-number text-mono">17</span>
-            <span><strong>Diagnose pods stuck in Pending</strong><span class="library-summary">A new replica stays Pending while its siblings run. First determine whether scheduling has completed. Pending includes both waiting for placement and some work performed after a node is selected.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-image-pull.html">
-            <span class="library-number text-mono">18</span>
-            <span><strong>Troubleshoot ImagePullBackOff</strong><span class="library-summary">A rollout stops before application logs exist. The node runtime must obtain the image before the process can start, so look at pull events and the exact admitted image reference.</span></span>
-            <span class="badge intermediate">Intermediate</span>
+      <section class="library-group" id="topic-2">
+        <h2>Workloads and Controllers <small>9</small></h2>
+        <ol>
+          <li><a href="../guides/kubernetes-deployments.html">
+            <span class="library-number text-mono">11</span>
+            <span><strong>Understand Deployments, ReplicaSets and pods</strong><span class="library-summary">Deleting a pod appears to have no effect because another immediately replaces it. Find the controller responsible for keeping the desired number of replicas running.</span></span>
+            <span class="badge beginner">Beginner</span>
           </a></li>
           <li><a href="../guides/kubernetes-init-containers.html">
-            <span class="library-number text-mono">19</span>
+            <span class="library-number text-mono">12</span>
             <span><strong>Find the initialization step blocking startup</strong><span class="library-summary">A pod shows Init:0/2 for several minutes. Standard init containers run in order and must complete before application containers start.</span></span>
             <span class="badge intermediate">Intermediate</span>
           </a></li>
+          <li><a href="../guides/kubernetes-jobs.html">
+            <span class="library-number text-mono">13</span>
+            <span><strong>Read Job completion and failure status</strong><span class="library-summary">A batch pod is no longer running. For a finite task, a clean exit can be the intended outcome rather than an availability problem.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-cronjobs.html">
+            <span class="library-number text-mono">14</span>
+            <span><strong>Diagnose skipped and overlapping CronJobs</strong><span class="library-summary">A scheduled reconciliation did not run at its usual time. Separate the schedule calculation from Job creation and from execution of the child pods.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-statefulsets.html">
+            <span class="library-number text-mono">15</span>
+            <span><strong>Investigate a StatefulSet blocked on one ordinal</strong><span class="library-summary">A StatefulSet creates its first pod but higher ordinals never appear. Stable identities and ordered startup can turn one unhealthy member into a visible deployment-wide delay.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-daemonsets.html">
+            <span class="library-number text-mono">16</span>
+            <span><strong>Find why a DaemonSet skips a node</strong><span class="library-summary">A monitoring agent runs on most nodes but is missing from a new pool. Desired DaemonSet count depends on eligible nodes, not simply the size of the cluster.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
           <li><a href="../guides/kubernetes-rollouts.html">
-            <span class="library-number text-mono">20</span>
+            <span class="library-number text-mono">17</span>
             <span><strong>Read Deployment rollout progress</strong><span class="library-summary">A release dashboard says an update started, but clients still reach the previous version. Compare the controller’s observed state with the amount of traffic-ready capacity.</span></span>
             <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-rollout-history.html">
+            <span class="library-number text-mono">18</span>
+            <span><strong>Compare deployment revisions without rolling back</strong><span class="library-summary">Error rates increased shortly after a release. Establish which changes actually affected the pod template and which running pods belong to each revision.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-termination.html">
+            <span class="library-number text-mono">19</span>
+            <span><strong>Investigate requests lost during pod termination</strong><span class="library-summary">Clients see brief errors only during rolling updates. Endpoint propagation and application shutdown progress independently, leaving a window in which proxies can still route requests to a terminating pod.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+        </ol>
+      </section>
+      <section class="library-group" id="topic-3">
+        <h2>Networking <small>5</small></h2>
+        <ol>
+          <li><a href="../guides/kubernetes-services.html">
+            <span class="library-number text-mono">20</span>
+            <span><strong>Follow a Kubernetes Service to its backends</strong><span class="library-summary">Clients call a stable service name while pods are replaced. To understand where requests can go, inspect the Service definition and the endpoint records built for it.</span></span>
+            <span class="badge beginner">Beginner</span>
           </a></li>
           <li><a href="../guides/kubernetes-service-endpoints.html">
             <span class="library-number text-mono">21</span>
@@ -191,144 +209,159 @@
             <span><strong>Trace an Ingress route to a Service port</strong><span class="library-summary">A public path returns 404 or 502 while the backend pod appears healthy. Work inward from the host and path to the Service and its endpoints.</span></span>
             <span class="badge intermediate">Intermediate</span>
           </a></li>
-          <li><a href="../guides/kubernetes-statefulsets.html">
-            <span class="library-number text-mono">24</span>
-            <span><strong>Investigate a StatefulSet blocked on one ordinal</strong><span class="library-summary">A StatefulSet creates its first pod but higher ordinals never appear. Stable identities and ordered startup can turn one unhealthy member into a visible deployment-wide delay.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-daemonsets.html">
-            <span class="library-number text-mono">25</span>
-            <span><strong>Find why a DaemonSet skips a node</strong><span class="library-summary">A monitoring agent runs on most nodes but is missing from a new pool. Desired DaemonSet count depends on eligible nodes, not simply the size of the cluster.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-cronjobs.html">
-            <span class="library-number text-mono">26</span>
-            <span><strong>Diagnose skipped and overlapping CronJobs</strong><span class="library-summary">A scheduled reconciliation did not run at its usual time. Separate the schedule calculation from Job creation and from execution of the child pods.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-quota.html">
-            <span class="library-number text-mono">27</span>
-            <span><strong>Distinguish namespace quota from node capacity</strong><span class="library-summary">A Deployment exists but its expected pods never appear. Admission may reject pod creation before the scheduler has any object to place.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-hpa.html">
-            <span class="library-number text-mono">28</span>
-            <span><strong>Read HorizontalPodAutoscaler decisions</strong><span class="library-summary">Traffic increased but replica count stayed flat. Inspect the metric target and controller conditions before assuming autoscaling failed.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-rbac.html">
-            <span class="library-number text-mono">29</span>
-            <span><strong>Explain a Forbidden response with kubectl auth can-i</strong><span class="library-summary">A user can list pods but cannot read their logs. Authorization checks distinguish verbs, resources, subresources and namespaces.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
           <li><a href="../guides/kubernetes-network-policy.html">
-            <span class="library-number text-mono">30</span>
+            <span class="library-number text-mono">24</span>
             <span><strong>Reason about NetworkPolicy in both directions</strong><span class="library-summary">Two healthy pods cannot communicate after a namespace policy rollout. Analyze source egress and destination ingress independently and identify which policies select each pod.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-pvc-pending.html">
-            <span class="library-number text-mono">31</span>
-            <span><strong>Diagnose a PersistentVolumeClaim that stays Pending</strong><span class="library-summary">A stateful application waits on storage. A pending claim can represent normal delayed binding or a failed provisioning request, depending on the StorageClass.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-taints.html">
-            <span class="library-number text-mono">32</span>
-            <span><strong>Explain why a toleration did not place a pod</strong><span class="library-summary">A team adds a toleration for a dedicated node pool, yet the pod lands elsewhere or remains Pending. Tolerations remove specific scheduling barriers without expressing a preference for that pool.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-evidence.html">
-            <span class="library-number text-mono">33</span>
-            <span><strong>Build an incident timeline before a pod disappears</strong><span class="library-summary">An autoscaler frequently replaces pods during incidents. Names alone are insufficient when new instances can reuse an identity, especially for StatefulSets.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-rollout-history.html">
-            <span class="library-number text-mono">34</span>
-            <span><strong>Compare deployment revisions without rolling back</strong><span class="library-summary">Error rates increased shortly after a release. Establish which changes actually affected the pod template and which running pods belong to each revision.</span></span>
-            <span class="badge intermediate">Intermediate</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-evictions.html">
-            <span class="library-number text-mono">35</span>
-            <span><strong>Distinguish node-pressure eviction from a container restart</strong><span class="library-summary">A workload looks healthy now but a previous pod shows Evicted. Determine whether the kubelet removed an entire pod to reclaim node resources or a container exited within an existing pod.</span></span>
             <span class="badge intermediate">Intermediate</span>
           </a></li>
         </ol>
       </section>
-      <section class="library-group" id="expert" data-level="Expert">
-        <h2>Expert</h2>
-        <ol start="36">
-          <li><a href="../guides/kubernetes-disruption-budgets.html">
-            <span class="library-number text-mono">36</span>
-            <span><strong>Explain why a PodDisruptionBudget blocks maintenance</strong><span class="library-summary">A planned drain cannot evict a pod even though the workload has several replicas. The eviction API considers the health of the pods selected by the applicable budget.</span></span>
-            <span class="badge expert">Expert</span>
+      <section class="library-group" id="topic-4">
+        <h2>Storage and Configuration <small>5</small></h2>
+        <ol>
+          <li><a href="../guides/kubernetes-configmaps.html">
+            <span class="library-number text-mono">25</span>
+            <span><strong>Trace configuration from a ConfigMap to a pod</strong><span class="library-summary">A configuration change is visible in the API but the application still uses an old setting. How the pod consumes the ConfigMap determines when the change can appear.</span></span>
+            <span class="badge beginner">Beginner</span>
           </a></li>
-          <li><a href="../guides/kubernetes-topology-spread.html">
-            <span class="library-number text-mono">37</span>
-            <span><strong>Debug uneven placement across failure zones</strong><span class="library-summary">A replica remains pending after the loss of a zone. A hard topology spread constraint may prevent the scheduler from concentrating more replicas in the remaining domains.</span></span>
-            <span class="badge expert">Expert</span>
+          <li><a href="../guides/kubernetes-volumes.html">
+            <span class="library-number text-mono">26</span>
+            <span><strong>Follow a volume mount to a persistent claim</strong><span class="library-summary">A workload stores files under /data. Determine whether that path is backed by a persistent claim, an ephemeral volume or the writable container layer.</span></span>
+            <span class="badge beginner">Beginner</span>
           </a></li>
-          <li><a href="../guides/kubernetes-rollout-deadlock.html">
-            <span class="library-number text-mono">38</span>
-            <span><strong>Find a rollout deadlock between surge and quota</strong><span class="library-summary">A Deployment has four healthy old replicas, no updated replicas and a stalled rollout. The release strategy may require spare capacity that the namespace cannot admit.</span></span>
-            <span class="badge expert">Expert</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-termination.html">
-            <span class="library-number text-mono">39</span>
-            <span><strong>Investigate requests lost during pod termination</strong><span class="library-summary">Clients see brief errors only during rolling updates. Endpoint propagation and application shutdown progress independently, leaving a window in which proxies can still route requests to a terminating pod.</span></span>
-            <span class="badge expert">Expert</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-finalizers.html">
-            <span class="library-number text-mono">40</span>
-            <span><strong>Trace an object stuck in Terminating</strong><span class="library-summary">An object remains visible after deletion was requested. Finalizers let controllers complete cleanup before the API removes the object, often protecting resources outside the cluster.</span></span>
-            <span class="badge expert">Expert</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-admission.html">
-            <span class="library-number text-mono">41</span>
-            <span><strong>Diagnose a failing admission webhook</strong><span class="library-summary">Deployments fail to create pods across several namespaces even though existing workloads serve traffic. An admission webhook can reject or delay API writes before a pod object exists.</span></span>
-            <span class="badge expert">Expert</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-field-ownership.html">
-            <span class="library-number text-mono">42</span>
-            <span><strong>Read server-side apply ownership conflicts</strong><span class="library-summary">A declarative deployment tool refuses to change a field that another controller manages. Server-side apply records ownership so incompatible changes can be surfaced instead of silently overwriting another writer.</span></span>
-            <span class="badge expert">Expert</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-custom-resources.html">
-            <span class="library-number text-mono">43</span>
-            <span><strong>Diagnose a custom resource that never reconciles</strong><span class="library-summary">The API accepts a custom resource but its expected infrastructure never appears. Registering the resource type and running the controller that acts on it are separate responsibilities.</span></span>
-            <span class="badge expert">Expert</span>
-          </a></li>
-          <li><a href="../guides/kubernetes-leader-election.html">
-            <span class="library-number text-mono">44</span>
-            <span><strong>Inspect controller leadership through Lease objects</strong><span class="library-summary">Two controller replicas are running but only one processes work. Many controllers use a coordination Lease to elect an active participant and keep other replicas available for failover.</span></span>
-            <span class="badge expert">Expert</span>
+          <li><a href="../guides/kubernetes-pvc-pending.html">
+            <span class="library-number text-mono">27</span>
+            <span><strong>Diagnose a PersistentVolumeClaim that stays Pending</strong><span class="library-summary">A stateful application waits on storage. A pending claim can represent normal delayed binding or a failed provisioning request, depending on the StorageClass.</span></span>
+            <span class="badge intermediate">Intermediate</span>
           </a></li>
           <li><a href="../guides/kubernetes-storage-topology.html">
-            <span class="library-number text-mono">45</span>
+            <span class="library-number text-mono">28</span>
             <span><strong>Trace persistent volume node affinity conflicts</strong><span class="library-summary">A pod using an existing volume cannot move to another zone. A bound volume may carry node affinity that restricts where the scheduler can place its consumer.</span></span>
             <span class="badge expert">Expert</span>
           </a></li>
           <li><a href="../guides/kubernetes-volume-attachment.html">
-            <span class="library-number text-mono">46</span>
+            <span class="library-number text-mono">29</span>
             <span><strong>Investigate a volume stuck on the previous node</strong><span class="library-summary">A replacement pod is scheduled, but its disk cannot attach. Distinguish a storage attachment conflict from an earlier claim binding or scheduling failure.</span></span>
             <span class="badge expert">Expert</span>
           </a></li>
+        </ol>
+      </section>
+      <section class="library-group" id="topic-5">
+        <h2>Scheduling and Scaling <small>9</small></h2>
+        <ol>
+          <li><a href="../guides/kubernetes-resources.html">
+            <span class="library-number text-mono">30</span>
+            <span><strong>Read container requests and limits</strong><span class="library-summary">A team describes a pod as having one CPU. Establish whether that number describes a scheduling request, an enforced limit or observed consumption.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-pending.html">
+            <span class="library-number text-mono">31</span>
+            <span><strong>Diagnose pods stuck in Pending</strong><span class="library-summary">A new replica stays Pending while its siblings run. First determine whether scheduling has completed. Pending includes both waiting for placement and some work performed after a node is selected.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-quota.html">
+            <span class="library-number text-mono">32</span>
+            <span><strong>Distinguish namespace quota from node capacity</strong><span class="library-summary">A Deployment exists but its expected pods never appear. Admission may reject pod creation before the scheduler has any object to place.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-hpa.html">
+            <span class="library-number text-mono">33</span>
+            <span><strong>Read HorizontalPodAutoscaler decisions</strong><span class="library-summary">Traffic increased but replica count stayed flat. Inspect the metric target and controller conditions before assuming autoscaling failed.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-taints.html">
+            <span class="library-number text-mono">34</span>
+            <span><strong>Explain why a toleration did not place a pod</strong><span class="library-summary">A team adds a toleration for a dedicated node pool, yet the pod lands elsewhere or remains Pending. Tolerations remove specific scheduling barriers without expressing a preference for that pool.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-topology-spread.html">
+            <span class="library-number text-mono">35</span>
+            <span><strong>Debug uneven placement across failure zones</strong><span class="library-summary">A replica remains pending after the loss of a zone. A hard topology spread constraint may prevent the scheduler from concentrating more replicas in the remaining domains.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
           <li><a href="../guides/kubernetes-autoscaling-limits.html">
-            <span class="library-number text-mono">47</span>
+            <span class="library-number text-mono">36</span>
             <span><strong>Explain why a pending pod does not trigger scale-up</strong><span class="library-summary">A cluster autoscaler is installed yet an unschedulable workload remains pending. A new node helps only if an available node group can produce a node that fits the pod.</span></span>
             <span class="badge expert">Expert</span>
           </a></li>
           <li><a href="../guides/kubernetes-priority.html">
-            <span class="library-number text-mono">48</span>
+            <span class="library-number text-mono">37</span>
             <span><strong>Analyze scheduling priority and preemption</strong><span class="library-summary">A high-priority workload stays unscheduled even while lower-priority pods consume cluster capacity. Preemption can help only when removing eligible victims makes a node feasible.</span></span>
             <span class="badge expert">Expert</span>
           </a></li>
-          <li><a href="../guides/kubernetes-api-latency.html">
-            <span class="library-number text-mono">49</span>
-            <span><strong>Separate slow API requests from slow reconciliation</strong><span class="library-summary">A delivery tool reports a slow deployment. Establish whether the client waited for API responses or an accepted change waited for a controller to converge.</span></span>
+          <li><a href="../guides/kubernetes-resource-qos.html">
+            <span class="library-number text-mono">38</span>
+            <span><strong>Interpret pod QoS during memory pressure</strong><span class="library-summary">Several workloads share a node under memory pressure. The QoS class provides context, but eviction ranking depends on actual usage, requests and priority as well as the resource under pressure.</span></span>
             <span class="badge expert">Expert</span>
           </a></li>
-          <li><a href="../guides/kubernetes-resource-qos.html">
+        </ol>
+      </section>
+      <section class="library-group" id="topic-6">
+        <h2>Security <small>2</small></h2>
+        <ol>
+          <li><a href="../guides/kubernetes-secret-references.html">
+            <span class="library-number text-mono">39</span>
+            <span><strong>Check Secret references without printing values</strong><span class="library-summary">A pod fails to start after a configuration rollout. Verify names and references while keeping credential contents out of terminals, tickets and chat transcripts.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-rbac.html">
+            <span class="library-number text-mono">40</span>
+            <span><strong>Explain a Forbidden response with kubectl auth can-i</strong><span class="library-summary">A user can list pods but cannot read their logs. Authorization checks distinguish verbs, resources, subresources and namespaces.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+        </ol>
+      </section>
+      <section class="library-group" id="topic-7">
+        <h2>Troubleshooting and SRE <small>10</small></h2>
+        <ol>
+          <li><a href="../guides/kubernetes-logs.html">
+            <span class="library-number text-mono">41</span>
+            <span><strong>Choose the right container logs</strong><span class="library-summary">A pod runs an application and a sidecar. An unqualified log command may show the proxy while the application failure remains invisible.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-events.html">
+            <span class="library-number text-mono">42</span>
+            <span><strong>Reconstruct a failure from Kubernetes events</strong><span class="library-summary">A pod is healthy again by the time you investigate. Events can preserve useful scheduling, image pull and probe information after the visible symptom disappears.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-probes.html">
+            <span class="library-number text-mono">43</span>
+            <span><strong>Distinguish readiness, liveness and startup probes</strong><span class="library-summary">A pod disappears from traffic without restarting. Health probes have different consequences, so identify which check failed before changing thresholds.</span></span>
+            <span class="badge beginner">Beginner</span>
+          </a></li>
+          <li id="intermediate"><a href="../guides/kubernetes-crashloopbackoff.html">
+            <span class="library-number text-mono">44</span>
+            <span><strong>Debugging CrashLoopBackOff in Kubernetes</strong><span class="library-summary">Use previous logs, termination details and probe events to explain repeated container exits.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-image-pull.html">
+            <span class="library-number text-mono">45</span>
+            <span><strong>Troubleshoot ImagePullBackOff</strong><span class="library-summary">A rollout stops before application logs exist. The node runtime must obtain the image before the process can start, so look at pull events and the exact admitted image reference.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-evidence.html">
+            <span class="library-number text-mono">46</span>
+            <span><strong>Build an incident timeline before a pod disappears</strong><span class="library-summary">An autoscaler frequently replaces pods during incidents. Names alone are insufficient when new instances can reuse an identity, especially for StatefulSets.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-evictions.html">
+            <span class="library-number text-mono">47</span>
+            <span><strong>Distinguish node-pressure eviction from a container restart</strong><span class="library-summary">A workload looks healthy now but a previous pod shows Evicted. Determine whether the kubelet removed an entire pod to reclaim node resources or a container exited within an existing pod.</span></span>
+            <span class="badge intermediate">Intermediate</span>
+          </a></li>
+          <li id="expert"><a href="../guides/kubernetes-disruption-budgets.html">
+            <span class="library-number text-mono">48</span>
+            <span><strong>Explain why a PodDisruptionBudget blocks maintenance</strong><span class="library-summary">A planned drain cannot evict a pod even though the workload has several replicas. The eviction API considers the health of the pods selected by the applicable budget.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-rollout-deadlock.html">
+            <span class="library-number text-mono">49</span>
+            <span><strong>Find a rollout deadlock between surge and quota</strong><span class="library-summary">A Deployment has four healthy old replicas, no updated replicas and a stalled rollout. The release strategy may require spare capacity that the namespace cannot admit.</span></span>
+            <span class="badge expert">Expert</span>
+          </a></li>
+          <li><a href="../guides/kubernetes-api-latency.html">
             <span class="library-number text-mono">50</span>
-            <span><strong>Interpret pod QoS during memory pressure</strong><span class="library-summary">Several workloads share a node under memory pressure. The QoS class provides context, but eviction ranking depends on actual usage, requests and priority as well as the resource under pressure.</span></span>
+            <span><strong>Separate slow API requests from slow reconciliation</strong><span class="library-summary">A delivery tool reports a slow deployment. Establish whether the client waited for API responses or an accepted change waited for a controller to converge.</span></span>
             <span class="badge expert">Expert</span>
           </a></li>
         </ol>

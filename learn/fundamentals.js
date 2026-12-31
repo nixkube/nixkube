@@ -3,7 +3,7 @@
   const el = id => document.getElementById(id);
   const map = el('cluster');
   const picker = el('chapter-menu');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = journey.reduced;
 
   // A scene names the components in focus, independent paths, and a plain-language caption.
   const scene = (focus, paths, caption) => ({focus: focus.split(' '), paths: paths.split(' '), caption});
@@ -190,10 +190,11 @@
     if (id==='service') icon = '<ellipse rx="87" ry="54" stroke="var(--green)" stroke-width="4" stroke-dasharray="10 7" fill="var(--glass)"/>'+slab(47,10,0,ink,true);
     if (id==='pods') icon = [-2,-1,0,1,2].map(i =>
       '<g class="replica" transform="translate('+i*87+' 0)"><g class="cube">'+slab(36,32,-16,'currentColor',true)+'</g></g>').join('');
-    return `<g transform="translate(${x} ${y})" data-part="${id}">
+    return `<g transform="translate(${x} ${y})" data-part="${id}" data-unit="${id}" data-label="${title.replace('|',' ')}" aria-label="${title.replace('|',' ')}">
+      <rect x="-49" y="-40" width="98" height="94" fill="transparent"/><g class="unit-body">
       <g class="zoom"><ellipse rx="45" ry="31" class="halo" fill="${ink}"/>
         <g transform="scale(.51)">${icon}</g></g>
-      ${title.split('|').map((line,i)=>label(line,0,43+i*19,id==='cloud'?'cloud-name':i?'minor':'')).join('')}</g>`;
+      ${title.split('|').map((line,i)=>label(line,0,43+i*19,id==='cloud'?'cloud-name':i?'minor':'')).join('')}</g></g>`;
   }
   function layer(y,height,kind,title,subtitle) {
     return `<g class="boundary ${kind}" transform="translate(103 ${y})" style="color:${color(kind)}">
@@ -202,7 +203,7 @@
   }
   const palette = ['blue','green','purple','local','orange'];
   map.innerHTML = `<title id="scene-title"></title><desc id="scene-desc"></desc>` + grid('fabric') +
-    '<g text-anchor="middle">' +
+    '<g class="lens" text-anchor="middle">' +
     layer(5,192,'blue','CONTROL PLANE','Decides and manages cluster state') +
     layer(211,327,'green','DATA PLANE — Worker Nodes &amp; Application Workloads','Runs workloads and carries application traffic') +
     '<defs>'+palette.map(k=>`<marker id="tip-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${color(k)}"/></marker>`).join('')+'</defs>' +
@@ -247,10 +248,21 @@
   });
   const parts = [...map.querySelectorAll(':scope > g > [data-part]')];
   const paths = [...map.querySelectorAll('[data-path]')];
+  const engine=architectureInspector(map,false);
+  const ends={
+    submit:'cli api',store:'api db',control:'ctrl api',bind:'sched api',cloudLink:'cloud api',
+    nodeWatch:'api worker0',nodeReport:'worker0 api',watch:'api agent',report:'agent api',
+    proxyWatch:'api proxy',cri:'agent runtime',network:'runtime cni',start:'runtime pods',
+    request:'client service',deliver:'service pods',query:'client dns',answer:'dns client',
+    fault:'worker2 pods',restore:'worker1 pods',grow:'worker1 pods',mount:'pods storage'
+  };
+  paths.forEach(path=>path.dataset.ends=ends[path.dataset.path]);
+  engine.bind();
   const workerParts = ['agent','runtime','proxy','cni','others'];
-  let current = -1, phase = 0, timer, paused = reduce.matches;
+  let current = -1, phase = 0, paused = reduce.matches;
+  const playback=journey.playback(engine,4200,()=>paint((phase+1)%(lessons[current].length-6)));
   function paint(n) {
-    clearTimeout(timer);
+    playback.stop();
     phase = n;
     const frames = lessons[current].slice(6);
     const {focus,paths:active,caption} = frames[n];
@@ -279,16 +291,21 @@
       part.classList.toggle('spot', focus.includes(id));
       part.classList.toggle('primary', focus.includes(id) && id===emphasis && id!=='workers');
     }
-    paths.forEach(path => path.classList.toggle('live',active.includes(path.dataset.path)));
+    paths.forEach(path=>{
+      path.classList.toggle('live',active.includes(path.dataset.path));
+      const unavailable=path.dataset.ends.split(' ').some(key=>map.querySelector('[data-unit="'+key+'"]').closest('.away'));
+      path.classList.toggle('blocked',unavailable || (path.classList.contains('orange') && !active.includes(path.dataset.path)));
+    });
     sections[current].querySelectorAll('.frames button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)));
     el('signal').textContent = frames.length>1 ? (n+1)+'/'+frames.length+' · '+caption : caption;
     el('scene-title').textContent = lessons[current][1];
     el('scene-desc').textContent = 'Control plane: decides and manages cluster state. Data plane: runs workloads and carries application traffic. '+caption+'. '+lessons[current][3];
-    if (!paused && frames.length>1) timer = setTimeout(()=>paint((phase+1)%frames.length), 4200);
+    if (!paused && frames.length>1) playback.start();
   }
 
   function setPaused(value) {
     paused = value;
+    engine.pause(value);
     el('motion').textContent = paused ? 'Play' : 'Pause';
     el('basic').classList.toggle('frozen', paused);
     if (current>=0) paint(phase);
@@ -300,7 +317,9 @@
   el('enlarge').onclick = () => {
     wasPaused = paused;
     setPaused(true);
+    engine.clear();
     pan.append(map);
+    dialog.append(engine.panel);
     dialog.showModal();
     const target = map.querySelector('.primary:not(.away)') || map.querySelector('.spot:not(.away)');
     const box = target?.getBoundingClientRect();
@@ -311,15 +330,20 @@
   };
   el('close-map').onclick = () => dialog.close();
   dialog.onclose = () => {
+    engine.clear();
     atlas.append(map);
+    atlas.closest(".console").append(engine.panel);
     setPaused(wasPaused);
     el('enlarge').focus({preventScroll:true});
   };
   el('motion').onclick = () => setPaused(!paused);
-  reduce.onchange = () => setPaused(reduce.matches);
+  reduce.addEventListener('change',()=>setPaused(reduce.matches));
 
+  el('again').onclick=()=>{engine.clear();setPaused(reduce.matches);paint(0);};
+  el('restart').onclick=()=>{engine.clear();go(0);setPaused(reduce.matches);paint(0);};
   function show(i) {
     if (current===i) return;
+    engine.clear();
     current = i;
     picker.value = String(i);
     el('progress').value = i+1;
@@ -345,22 +369,14 @@
       go(current+(event.key==='ArrowRight'?1:-1));
     }
   });
-  let scheduled = false;
-  function update() {
-    scheduled = false;
-    if (dialog.open) return;
-    const margin = parseFloat(getComputedStyle(sections[0]).scrollMarginTop);
-    const line = margin+(innerHeight-margin)*.4;
-    let i = 0;
-    while (i+1<sections.length && sections[i+1].getBoundingClientRect().top<=line) i++;
+  const update=journey.scroll(sections,(i,p)=>{
+    if(dialog.open) return;
     show(i);
-  }
-  function schedule() {
-    if (!scheduled) requestAnimationFrame(update);
-    scheduled = true;
-  }
-  addEventListener('resize',schedule);
-  addEventListener('scroll',schedule,{passive:true});
+    const frames=lessons[i].length-6;
+    const next=journey.phase(p,frames);
+    if(!paused && !engine.active && phase!==next) paint(next);
+    engine.camera(p,1,.018);
+  });
   function followLink() {
     const i = sections.findIndex(section=>'#'+section.id===location.hash);
     if (i>=0) go(i);

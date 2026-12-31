@@ -29,6 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="architecture.css" />
+    <link rel="stylesheet" href="journey.css" />
   </head>
   <body class="explorer">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -54,6 +55,7 @@
       <div id="basic">
         <div class="container basic-title">
           <h1>Kubernetes Architecture Explorer</h1>
+          <a class="link-arrow" href="kubernetes-components.html">Visual Learning ↗</a>
           <a href="../docs/kubernetes.html" class="link-arrow">Kubernetes library ↗</a>
         </div>
         <div class="journey container">
@@ -63,7 +65,7 @@
                 <label for="chapter-menu" class="map-kicker" id="counter"></label>
                 <select id="chapter-menu" aria-label="Jump to chapter"></select>
                 <button id="enlarge" aria-label="Enlarge diagram" title="Enlarge diagram">⤢</button>
-                <button id="motion">Pause</button>
+                <button id="again" aria-label="Replay chapter" title="Replay chapter">↻</button><button id="restart" aria-label="Reset journey" title="Reset journey">↤</button><button id="motion">Pause</button>
               </div>
               <progress id="progress" max="19" value="1" aria-label="Chapter progress"></progress>
               <div class="flow-key" aria-label="Connection legend">
@@ -100,7 +102,7 @@
             <a class="button button-primary" href="#step-1">Start exploring <span aria-hidden="true">↓</span></a>
             <span class="map-kicker">14 chapters</span>
           </div>
-          <svg id="art" viewBox="0 0 780 740" role="img" aria-label="An isometric control plane connected to three worker servers"></svg>
+          <div class="diagram-host"><svg id="art" viewBox="0 0 780 740" role="img" aria-label="An isometric control plane connected to three worker servers"></svg></div>
         </div>
       </section>
       <div class="journey container">
@@ -109,22 +111,19 @@
             <div class="map-row">
               <label for="jump" class="map-kicker" id="position">01 / 14</label>
               <select id="jump" aria-label="Jump to chapter"></select>
+              <button id="big" aria-label="Enlarge this scene" title="Enlarge this scene">⤢</button>
               <button id="pause" aria-label="Pause motion" title="Pause motion">Ⅱ</button>
             </div>
             <progress id="reading" max="14" value="1" aria-label="Reading progress"></progress>
             <div class="viewport">
               <svg id="map" viewBox="0 0 820 600" role="group" aria-label="Interactive architecture diagram"></svg>
-              <aside id="detail" aria-live="polite" hidden>
-                <button id="dismiss" aria-label="Close component description">×</button>
-                <strong id="component"></strong><p id="explanation"></p>
-              </aside>
             </div>
-            <div class="legend"><span>API &amp; control</span><span>App traffic</span><span>Local / DNS</span></div>
+            <div class="flow-key"><span>Control</span><span>App</span><span>DNS</span><span>Runtime</span><span>Recovery</span></div>
             <div class="map-row controls">
               <button id="prev">Previous</button>
               <button id="next">Next</button>
-              <button id="replay">Replay</button>
-              <button id="full">View Full Architecture</button>
+              <button id="outside" hidden>Pod</button><button id="reset">Reset</button><button id="replay">Replay</button>
+              <button id="full">Overview</button>
             </div>
           </div>
           <p class="map-help">Select a component for details · ← → chapters · Esc close</p>
@@ -254,6 +253,8 @@
             <div>
               <span class="map-kicker">13 / Availability</span>
               <h2 id="title-13">Scale and roll out safely</h2>
+              <button class="button button-secondary" id="autoscale">Explore autoscaling</button>
+              <p>A HorizontalPodAutoscaler adjusts the Deployment’s replica target through its scale interface as metrics change. Node autoscaling can add capacity when eligible Pods cannot fit. Watch the two loops independently with <code>kubectl get hpa</code> and <code>kubectl get nodes</code>.</p>
               <p>Increase the target from two to three. The controllers request more Pods and the scheduler places them where capacity allows. Spread constraints can distribute replicas across failure zones.</p>
               <p>Changing the image creates a new ReplicaSet. A rolling Deployment balances extra Pods and temporary unavailability with <code>maxSurge</code> and <code>maxUnavailable</code>. Readiness, spare capacity and a resilient control plane all matter.</p>
               <div class="lesson"><b>Example rollout</b>2 existing + 1 surge → ready → retire old</div>
@@ -264,8 +265,10 @@
             <div>
               <span class="map-kicker">14 / Recap</span>
               <h2 id="title-14">Follow both paths</h2>
-              <p>Follow the teal path from kubectl. The API server persists state in etcd, controllers request Pods, the scheduler binds them and kubelets coordinate local execution. Status returns through the API.</p>
-              <p>Now follow the amber path. A client reaches the edge and a ready Pod through the application data plane. Changes to the API update routing configuration independently of these requests.</p>
+              <button class="button button-secondary" id="quorum">Explore etcd quorum</button>
+              <p>For high availability, distribute API servers behind a load balancer. Scheduler and controller manager replicas use leader election. Three voting etcd members tolerate one loss because two can still commit writes. Losing a majority stalls writes even when existing Pods continue to serve.</p>
+              <p>Follow the blue path from kubectl. The API server persists state in etcd, controllers request Pods, the scheduler binds them and kubelets coordinate local execution. Status returns through the API.</p>
+              <p>Now follow the green path. A client reaches the edge and a ready Pod through the application data plane. Changes to the API update routing configuration independently of these requests.</p>
               <div class="lesson"><b>Explore the map</b>Select any component to inspect its role.</div>
               <a href="https://kubernetes.io/docs/concepts/overview/components/" class="link-arrow">Kubernetes documentation ↗</a>
             </div>
@@ -278,8 +281,11 @@
       </div>
     <dialog id="overview" aria-label="Full Kubernetes architecture"></dialog>
       </template>
+      <div class="container finish"><a class="link-arrow" href="kubernetes-components.html">Explore components with Visual Learning →</a></div>
     </main>
     <script src="architecture-art.js"></script>
+    <script src="journey.js"></script>
+    <script src="architecture-info.js"></script>
     <script src="explorer.js"></script>
     <footer class="site-footer">
       <div class="container footer-bottom text-mono">
