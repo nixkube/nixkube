@@ -27,30 +27,41 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=3" />
   </head>
   <body>
     <header class="site-header">
       <div class="container nav">
-        <a href="../index.html" class="brand" aria-label="NixKube home">
-          <span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span>
-        </a>
-
+        <a href="/" class="brand" aria-label="NixKube home"><span class="brand-mark">nix</span>kube<span class="brand-cursor" aria-hidden="true"></span></a>
         <nav class="nav-links text-mono" id="navLinks" aria-label="Primary navigation">
-          <a href="../docs/index.html" aria-current="page">learn</a>
-          <a href="../index.html#tools">tools</a>
-          <a href="../index.html#labs">labs</a>
-          <a href="../ai-infrastructure.html">ai infrastructure</a>
-          <a href="../ai-copilot.html">AI Copilot</a><a href="../incident-analyzer.html">Incident Analyzer</a><a href="../about.html">about</a>
+          <div class="learn-menu">
+            <a href="/docs/index.html">learn</a>
+            <button id="learnToggle" type="button" aria-label="Learning topics" aria-expanded="false" aria-controls="learnTopics">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </button>
+            <div id="learnTopics" hidden>
+              <a href="/docs/linux.html">Linux</a>
+              <a href="/docs/kubernetes.html">Kubernetes</a>
+            </div>
+          </div>
+          <a href="/index.html#tools">tools</a>
+          <a href="/index.html#labs">labs</a>
+          <a href="/ai-infrastructure.html">ai infrastructure</a>
+          <a href="/ai-copilot.html">AI Copilot</a>
+          <a href="/incident-analyzer.html">Incident Analyzer</a>
+          <a href="/about.html">about</a>
         </nav>
-
-        <a href="../index.html#tools" class="button button-secondary nav-cta text-mono">open tools</a>
-        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle theme">theme: dark</button>
-        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-          menu
-        </button>
+        <button class="theme-toggle text-mono" type="button" id="themeToggle" aria-label="Toggle color theme">theme: dark</button>
+        <button class="nav-toggle text-mono" type="button" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">menu</button>
       </div>
     </header>
+    <nav class="container breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Learn</li>
+      </ol>
+    </nav>
+    <script type="application/ld+json" id="breadcrumb-data">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nixkube.com/"},{"@type":"ListItem","position":2,"name":"Learn"}]}</script>
 
     <main>
       <section class="section" id="topics">
@@ -64,37 +75,47 @@
           <section class="topic-group">
             <h2>Operating systems and orchestration</h2>
             <div class="topic-grid">
-              <article class="topic-card resource-card">
-                <a class="topic-card-link" href="linux.html">
+              <article class="topic-card resource-card" id="linux">
+                <div class="topic-card-link">
                   <div class="topic-icon text-mono">$_</div>
                   <span class="label text-mono">linux notes</span>
                   <h3>Linux</h3>
                   <p>From the shell and file permissions to cgroups, storage and performance.</p>
-                  <span class="read-more text-mono">50 articles →</span>
-                </a>
+                </div>
                 <div class="topic-resources">
+                  <a href="linux.html">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M3 10h18M3 16h12M3 22h8"/></svg>
+                    <span>Article Library<small>Browse <span data-count="linux">50</span> articles</small></span>
+                  </a>
                   <a href="../tools/rhel-cheatsheet.html">
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>
                     <span>Linux Cheat Sheet<small>RHEL 6 / 7 / 8 / 9</small></span>
                   </a>
                 </div>
               </article>
-              <article class="topic-card resource-card">
-                <a class="topic-card-link" href="kubernetes.html">
+              <article class="topic-card resource-card" id="kubernetes">
+                <div class="topic-card-link">
                   <div class="topic-icon text-mono">⎈</div>
                   <span class="label text-mono">k8s notes</span>
-                  <h3>Kubernetes</h3>
+                  <h3><a href="kubernetes.html">Kubernetes</a></h3>
                   <p>From your first pod to scheduling, controller failures and safe recovery.</p>
-                  <span class="read-more text-mono">50 articles →</span>
-                </a>
+                </div>
                 <div class="topic-resources">
                   <a href="../learn/kubernetes-architecture.html">
-                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></svg>
-                    <span>Visual Architecture</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg>
+                    <span>Visual Architecture<small>Follow a deployment</small></span>
+                  </a>
+                  <a href="../learn/kubernetes-components.html">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>
+                    <span>Visual Learning<small>Explore <span data-count="concepts">22</span> concepts</small></span>
                   </a>
                   <a href="../tools/kubectl-cheatsheet.html">
-                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>
-                    <span>Kubectl Cheat Sheet</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l7 7-7 7M12 19h10"/></svg>
+                    <span>Kubectl Cheat Sheet<small>Find a command</small></span>
+                  </a>
+                  <a href="kubernetes.html#articles">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M3 10h18M3 16h12M3 22h8"/></svg>
+                    <span>Article Library<small>Browse <span data-count="kubernetes">50</span> articles</small></span>
                   </a>
                 </div>
               </article>
@@ -125,16 +146,6 @@
                 <span class="status-badge planned text-mono">planned learning path</span>
               </article>
             </div>
-          </section>
-          <section class="topic-list" id="linux" tabindex="-1" aria-labelledby="linux-heading">
-            <h2 id="linux-heading">Linux</h2>
-            <p><a href="linux.html">Browse all 50 Linux articles by difficulty →</a></p>
-            <a class="link-arrow" href="#topics">← All topics</a>
-          </section>
-          <section class="topic-list" id="kubernetes" tabindex="-1" aria-labelledby="kubernetes-heading">
-            <h2 id="kubernetes-heading">Kubernetes</h2>
-            <p><a href="kubernetes.html">Browse all 50 Kubernetes articles by difficulty →</a></p>
-            <a class="link-arrow" href="#topics">← All topics</a>
           </section>
           <section class="topic-list" id="devops" tabindex="-1" aria-labelledby="devops-heading">
             <h2 id="devops-heading">DevOps</h2>
@@ -175,18 +186,6 @@
                 <h3>Linux File Permissions, Properly Explained</h3>
                 <p>Understand mode bits, ownership, umask, and ACLs without the confusion that comes from reading the man page too late.</p>
                 <div class="guide-meta text-mono"><span>6 min</span><span>read</span></div>
-              </div>
-            </a>
-
-            <a class="guide-card guide-card-link" href="../learn/kubernetes-architecture.html">
-              <div class="guide-card-header">
-                <span>kubernetes</span>
-                <span class="badge beginner">beginner</span>
-              </div>
-              <div class="guide-card-body">
-                <h3>Visual Architecture</h3>
-                <p>Follow a Deployment from kubectl to a running Pod and trace a request through the cluster.</p>
-                <div class="guide-meta text-mono"><span>14 chapters</span><span>interactive</span></div>
               </div>
             </a>
 
@@ -259,6 +258,6 @@
       <button type="button" id="analyticsSettings" hidden>Analytics settings</button>
     </div>
     <script defer src="../analytics.js"></script>
-    <script src="../script.js?v=2"></script>
+    <script src="../script.js?v=3"></script>
   </body>
 </html>

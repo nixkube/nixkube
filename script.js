@@ -1,7 +1,6 @@
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 const themeToggle = document.getElementById('themeToggle');
-const primaryNav = document.getElementById('navLinks');
 
 const root = document.documentElement;
 let savedTheme = 'dark';
@@ -28,40 +27,98 @@ if (themeToggle) {
 }
 
 if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('is-open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
+  const group = navLinks.querySelector('.learn-menu');
+  const toggle = document.getElementById('learnToggle');
+  const topics = document.getElementById('learnTopics');
+  const links = [...topics.querySelectorAll('a')];
+  const mobile = matchMedia('(max-width: 980px)');
+  let pinned = false;
 
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
+  function disclose(open, lock = false) {
+    topics.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    pinned = open && lock;
+  }
+
+  function menu(open) {
+    navLinks.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    if (!open) disclose(false);
+  }
+
+  navToggle.addEventListener('click', () => {
+    const open = !navLinks.classList.contains('is-open');
+    menu(open);
+    if (open && mobile.matches) group.querySelector('a').focus();
+  });
+  mobile.addEventListener('change', () => menu(false));
+  group.addEventListener('pointerenter', event => {
+    if (!mobile.matches && event.pointerType === 'mouse' && !pinned) disclose(true);
+  });
+  group.addEventListener('pointerleave', () => {
+    if (!mobile.matches && !pinned && !topics.contains(document.activeElement)) disclose(false);
+  });
+  toggle.addEventListener('click', () => disclose(!pinned, true));
+  group.addEventListener('keydown', event => {
+    const index = links.indexOf(event.target);
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    disclose(true, true);
+    const last = links.length - 1;
+    if (event.key === 'Home') links[0].focus();
+    if (event.key === 'End') links[last].focus();
+    if (event.key === 'ArrowDown') links[(index + 1) % links.length].focus();
+    if (event.key === 'ArrowUp') links[index <= 0 ? last : index - 1].focus();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (!topics.hidden) {
+      disclose(false);
+      toggle.focus();
+    } else if (navLinks.classList.contains('is-open')) {
+      menu(false);
+      navToggle.focus();
+    } else return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+  function outside(event) {
+    if (!group.contains(event.target)) disclose(false);
+    if (!navLinks.contains(event.target) && !navToggle.contains(event.target)) menu(false);
+  }
+  document.addEventListener('click', outside);
+  document.addEventListener('focusin', outside);
+  navLinks.addEventListener('click', event => {
+    if (event.target.closest('a')) menu(false);
   });
 }
 
+// The advanced workflow shares the default explorer's canonical URL.
+if (location.pathname.endsWith('/learn/kubernetes-architecture.html') &&
+    new URLSearchParams(location.search).get('mode') === 'advanced') {
+  const current = document.querySelector('.breadcrumbs [aria-current]');
+  const data = document.getElementById('breadcrumb-data');
+  current.textContent = 'Advanced Architecture';
+  const schema = JSON.parse(data.textContent);
+  schema.itemListElement.at(-1).name = current.textContent;
+  data.textContent = JSON.stringify(schema);
+}
+
 function updateActiveNavigation() {
-  if (!primaryNav) return;
-
-  const path = window.location.pathname.replace(/\/+$/, '');
-  const file = path.split('/').pop() || 'index.html';
-  const hash = window.location.hash;
-  const isHome = file === 'index.html' && !path.includes('/docs/') && !path.includes('/guides/') && !path.includes('/tools/');
-
-  primaryNav.querySelectorAll('a').forEach((link) => {
-    const label = link.textContent.trim().toLowerCase();
-    let active = false;
-
-    if (label === 'learn') active = path.includes('/learn/') || path.includes('/docs/') || path.includes('/guides/');
-    if (label === 'tools') active = path.includes('/tools/') || (isHome && hash === '#tools');
-    if (label === 'labs') active = isHome && hash === '#labs';
-    if (label === 'ai infrastructure') active = file === 'ai-infrastructure.html';
-    if (label === 'incident analyzer') active = file === 'incident-analyzer.html';
-    if (label === 'about') active = file === 'about.html';
-
+  const path = location.pathname.replace(/index\.html$/, '');
+  const learn = /^\/(docs|guides|learn)\//.test(path);
+  const linux = /^\/(docs|guides)\/linux[.-]/.test(path) || path.endsWith('/rhel-cheatsheet.html');
+  const kubernetes = /^\/(docs|guides|learn)\/kubernetes[.-]/.test(path) || path.endsWith('/kubectl-cheatsheet.html');
+  navLinks.querySelectorAll('a').forEach(link => {
+    const target = link.pathname.replace(/index\.html$/, '');
+    const exact = target === path && (!link.hash || link.hash === location.hash);
+    const active = exact || (target === '/docs/' && learn) ||
+      (link.hash === '#tools' && path.startsWith('/tools/')) ||
+      (target === '/docs/linux.html' && linux) ||
+      (target === '/docs/kubernetes.html' && kubernetes);
     link.classList.toggle('active', active);
-    if (active) link.setAttribute('aria-current', 'page');
+    if (exact) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
 }
